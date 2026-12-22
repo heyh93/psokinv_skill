@@ -1,0 +1,84 @@
+{
+  "single_line": "model top-edge projection directed along strike",
+  "classification": "dominant area-weighted strike/dip slip, 45-degree sectors",
+  "symbol_side": "normal and reverse fronts use the right-hand dip side",
+  "models": {
+    "uniform_pso": {
+      "type": "sinistral",
+      "rake_deg": 43.0,
+      "sf": "-Sf0.4i/0.2i+S+l",
+      "endpoints_lonlat": [
+        [
+          46.2332435057251,
+          34.612951242202605
+        ],
+        [
+          46.09224116976065,
+          34.627263432637115
+        ]
+      ]
+    },
+    "distributed_pso": {
+      "type": "sinistral",
+      "rake_deg": 19.798138931338656,
+      "sf": "-Sf0.4i/0.2i+S+l",
+      "endpoints_lonlat": [
+        [
+          46.299793224737165,
+          34.5996604325199
+        ],
+        [
+          46.02375869120076,
+          34.627678353206235
+        ]
+      ]
+    },
+    "uniform_bayes": {
+      "type": "sinistral",
+      "rake_deg": 5.440620604850063,
+      "sf": "-Sf0.4i/0.2i+S+l",
+      "endpoints_lonlat": [
+        [
+          46.239902184512026,
+          34.62274056741173
+        ],
+        [
+          46.147134791381234,
+          34.62054477869643
+        ]
+      ]
+    },
+    "distributed_bayes": {
+      "type": "sinistral",
+      "rake_deg": 10.185347885542498,
+      "sf": "-Sf0.4i/0.2i+S+l",
+      "endpoints_lonlat": [
+        [
+          46.30806682170243,
+          34.622238262449535
+        ],
+        [
+          46.079116985957675,
+          34.61681894271229
+        ]
+      ]
+    }
+  },
+  "tracks": {
+    "T72": {
+      "flight_heading_deg": -12.000000000000002,
+      "ground_look_azimuth_deg": 78.0,
+      "heading_source": "data/T72.azi.grd"
+    },
+    "T174": {
+      "flight_heading_deg": -10.676056499943599,
+      "ground_look_azimuth_deg": 79.3239435000564,
+      "heading_source": "data/T174.azi.grd"
+    },
+    "T6": {
+      "flight_heading_deg": -170.23812117211298,
+      "ground_look_azimuth_deg": 279.761878827887,
+      "heading_source": "data/T6.azi.grd"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "native_grids": [
+    {
+      "model": "uniform_pso",
+      "track": "T72",
+      "valid_pixels": 2286734,
+      "residual_identity_max_error_m": 2.7116045311914583e-09
+    },
+    {
+      "model": "uniform_pso",
+      "track": "T174",
+      "valid_pixels": 2985408,
+      "residual_identity_max_error_m": 3.713824373030583e-09
+    },
+    {
+      "model": "uniform_pso",
+      "track": "T6",
+      "valid_pixels": 1847321,
+      "residual_identity_max_error_m": 3.777793827763887e-09
+    },
+    {
+      "model": "distributed_pso",
+      "track": "T72",
+      "valid_pixels": 2286734,
+      "residual_identity_max_error_m": 3.542942758616441e-09
+    },
+    {
+      "model": "distributed_pso",
+      "track": "T174",
+      "valid_pixels": 2985408,
+      "residual_identity_max_error_m": 3.5415183008424833e-09
+    },
+    {
+      "model": "distributed_pso",
+      "track": "T6",
+      "valid_pixels": 1847321,
+      "residual_identity_max_error_m": 3.7187354307022247e-09
+    },
+    {
+      "model": "uniform_bayes",
+      "track": "T72",
+      "valid_pixels": 2286734,
+      "residual_identity_max_error_m": 3.49956764955639e-09
+    },
+    {
+      "model": "uniform_bayes",
+      "track": "T174",
+      "valid_pixels": 2985408,
+      "residual_identity_max_error_m": 3.1387933779880584e-09
+    },
+    {
+      "model": "uniform_bayes",
+      "track": "T6",
+      "valid_pixels": 1847321,
+      "residual_identity_max_error_m": 2.314930344637922e-09
+    },
+    {
+      "model": "distributed_bayes",
+      "track": "T72",
+      "valid_pixels": 2286734,
+      "residual_identity_max_error_m": 4.11990518089933e-09
+    },
+    {
+      "model": "distributed_bayes",
+      "track": "T174",
+      "valid_pixels": 2985408,
+      "residual_identity_max_error_m": 3.4456645384151052e-09
+    },
+    {
+      "model": "distributed_bayes",
+      "track": "T6",
+      "valid_pixels": 1847321,
+      "residual_identity_max_error_m": 3.152240121706562e-09
+    }
+  ],
+  "selected_branch": "bayes",
+  "sampled_uniform_recomputed_rms_m": {
+    "pso": 0.0076736238980161684,
+    "bayes": 0.006236578129345871
+  },
+  "distributed_observations_unchanged": true,
+  "bayesian_diagnostics_passed": false,
+  "numerical_modules": {
+    "psokinv": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
+    "psmest": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py"
+  },
+  "warnings": [
+    "贝叶斯采样未通过预设混合诊断，参数区间供探索。",
+    "pso 的几何参数接近搜索边界，见模型参数 JSON。"
+  ],
+  "runtime_hashes_unchanged": true,
+  "prepared_inputs_unchanged": true,
+  "source_inputs_unchanged": true
+}

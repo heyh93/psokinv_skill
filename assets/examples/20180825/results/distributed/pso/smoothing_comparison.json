@@ -1,0 +1,52 @@
+[
+  {
+    "alpha": 0.1,
+    "result": "distributed/pso/slip_alpha_0.1",
+    "rms_m": 0.0062675917912409325,
+    "roughness": 0.15597882007265637,
+    "patches": 306,
+    "max_slip_m": 1.1447372106557083,
+    "moment_nm": 9.837075648218353e+17,
+    "mw": 5.928577340783527
+  },
+  {
+    "alpha": 0.5,
+    "result": "distributed/pso/slip_alpha_0.5",
+    "rms_m": 0.006273022543342254,
+    "roughness": 0.08032030909745165,
+    "patches": 306,
+    "max_slip_m": 0.6072513831656836,
+    "moment_nm": 9.81191790825714e+17,
+    "mw": 5.927835937340057
+  },
+  {
+    "alpha": 1,
+    "result": "distributed/pso/slip_alpha_1",
+    "rms_m": 0.006276590155977166,
+    "roughness": 0.06094013081137513,
+    "patches": 306,
+    "max_slip_m": 0.5073862480940785,
+    "moment_nm": 9.890698875048568e+17,
+    "mw": 5.93015131990224
+  },
+  {
+    "alpha": 3,
+    "result": "distributed/pso/slip_alpha_3",
+    "rms_m": 0.0062940619826881315,
+    "roughness": 0.04338738656899156,
+    "patches": 306,
+    "max_slip_m": 0.3609714101531471,
+    "moment_nm": 1.008913768539568e+18,
+    "mw": 5.935902699230422
+  },
+  {
+    "alpha": 10,
+    "result": "distributed/pso/slip_alpha_10",
+    "rms_m": 0.006379008629170656,
+    "roughness": 0.02935615536826978,
+    "patches": 306,
+    "max_slip_m": 0.24428690324374183,
+    "moment_nm": 1.0744265923022303e+18,
+    "mw": 5.954117832453843
+  }
+]

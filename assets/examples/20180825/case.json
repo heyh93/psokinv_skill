@@ -1,0 +1,202 @@
+{
+  "schema_version": 2,
+  "event": "20180825_Mw6p0",
+  "event_utc": "2018-08-25T22:13:25.6Z",
+  "catalog_mw": 6,
+  "data_root": "data",
+  "data_preparation": "T6 20180822–20180903；T72 20180820–20180901；T174 20180821–20180827。使用各轨 20180825EQ 中 ERA5、相干性≥0.3、两轮 GMT N6r 的校正相位，沿用示例原生网格及入射角/航向角；T6 北界 34.77°N。将相位纬度顺序翻为北到南以匹配示例几何，未插值或改变相位值",
+  "phase_unit": "radian",
+  "geometry_unit": "degree",
+  "wavelength_m": 0.05546576,
+  "looking_direction": "right",
+  "utm_zone": "38N",
+  "lambda_pa": 32000000000,
+  "mu_pa": 32000000000,
+  "tracks": [
+    {
+      "name": "T72",
+      "phase": "T72.phs.grd",
+      "incidence": "T72.inc.grd",
+      "azimuth": "T72.azi.grd",
+      "expected_samples": 2226
+    },
+    {
+      "name": "T174",
+      "phase": "T174.phs.grd",
+      "incidence": "T174.inc.grd",
+      "azimuth": "T174.azi.grd",
+      "expected_samples": 2911
+    },
+    {
+      "name": "T6",
+      "phase": "T6.phs.grd",
+      "incidence": "T6.inc.grd",
+      "azimuth": "T6.azi.grd",
+      "expected_samples": 1833,
+      "geographic_bounds": [
+        45.96027777777777,
+        34.44,
+        46.4,
+        34.77
+      ],
+      "sampling_offset_pixels": [
+        1,
+        16
+      ],
+      "original_pixel_origin": [
+        431,
+        0
+      ]
+    }
+  ],
+  "sampling": {
+    "algorithm": "UNIFORM",
+    "min_block": 32,
+    "max_block": 32,
+    "split_variance": 0.5,
+    "reject_variance": 628,
+    "minimum_valid_fraction": 0.5,
+    "stride_rows": 32,
+    "stride_columns": 32,
+    "offset_pixels": [
+      16,
+      16
+    ]
+  },
+  "uniform": {
+    "rake_basis_deg": [
+      -77.0,
+      43.0
+    ],
+    "rake_flag": 1,
+    "particles": 320,
+    "restarts": 4,
+    "pso_iterations": 60,
+    "simplex_iterations": 2000,
+    "particle_distance_stop": 0.05,
+    "batch": 32,
+    "seeds": [
+      20261111,
+      20180825,
+      20261112
+    ],
+    "magnitude_range": [
+      5.501,
+      6.501
+    ],
+    "background_mode": "disabled",
+    "geometry": {
+      "strike": [
+        267.29562,
+        237.29562,
+        297.29562
+      ],
+      "dip": [
+        86.0,
+        66.0,
+        89.9
+      ],
+      "width": [
+        12.01927,
+        2.0,
+        36.05781
+      ],
+      "length": [
+        15.024087,
+        2.0,
+        45.072262
+      ],
+      "top_depth": [
+        10.005004,
+        0.2,
+        20.086455
+      ],
+      "x": [
+        613.689469,
+        588.689469,
+        638.689469
+      ],
+      "y": [
+        3830.493762,
+        3805.493762,
+        3855.493762
+      ]
+    }
+  },
+  "distributed": {
+    "background_mode": "disabled",
+    "patch_candidates_km": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "target_patch_count": [
+      200,
+      400
+    ],
+    "extension_factor": 1.8,
+    "padding_km": 12,
+    "top_depth_km": 0,
+    "rake_half_range_deg": 30,
+    "max_slip_basis_m": 3,
+    "alphas": [
+      0.1,
+      0.5,
+      1,
+      3,
+      10
+    ],
+    "boundary_flags_R_L_U_B": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "implementation": "original",
+  "event_location": {
+    "longitude_deg": 46.24,
+    "latitude_deg": 34.61
+  },
+  "preprocessing": {
+    "mode": "prepared",
+    "cut": "n"
+  },
+  "catalogs": {
+    "gcmt_event_id": "C201808252213A",
+    "usgs_event_id": "us1000ghda",
+    "online": false
+  },
+  "bayesian": {
+    "enabled": true,
+    "max_points_per_track": 300,
+    "max_noise_points_per_track": 1000,
+    "variogram_bins": 24,
+    "noise_exclusion_radius_km": 10,
+    "covariance_seed": 20261208,
+    "nwalkers": 40,
+    "nsteps": 12000,
+    "burnin": 3000,
+    "seeds": [
+      20261208,
+      20261209
+    ],
+    "map_starts": 3,
+    "map_max_iterations": 1800,
+    "initial_spread_fraction": 0.003
+  },
+  "parameter_sources": {
+    "event_location": "GCMT online reference epicenter C201808252213A from https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk",
+    "utm_zone": "UTM zone of the event location",
+    "uniform.magnitude_range": "GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk, Mw ±0.5; constraint disabled",
+    "uniform.rake_basis_deg": "GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk, nodal plane 2 ±60°",
+    "uniform.geometry.strike": "GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk, nodal plane 2; converted from true north to UTM grid north, ±30°",
+    "uniform.geometry.dip": "GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk, nodal plane 2; ±20°, limited to 0.1–89.9°",
+    "uniform.geometry.width": "Heuristic size estimate from GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk; 0.1–3 times nominal, minimum 2 km",
+    "uniform.geometry.length": "Heuristic size estimate from GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk; 0.1–3 times nominal, minimum 2 km",
+    "uniform.geometry.top_depth": "GCMT C201808252213A in https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk, nodal plane 2; GCMT centroid depth 16 km converted using half the down-dip vertical extent, with a 5 km centroid-depth margin and the width/dip bounds",
+    "uniform.geometry": "generic single-fault search bounds; x/y within ±25 km of event_location in UTM 38N; generated during init-case for x, y",
+    "bayesian.noise_exclusion_radius_km": "10 km carried over from the previous 2018-08-25 reference experiment"
+  }
+}

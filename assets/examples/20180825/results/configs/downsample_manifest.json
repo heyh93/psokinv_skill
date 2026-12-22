@@ -1,0 +1,21 @@
+{
+  "algorithm": "UNIFORM",
+  "per_track": [
+    {
+      "track": "T72",
+      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg",
+      "sha256": "781598feee9455af76b95be58a4c2eec451b5fc4164143ffbf9ebd6b35b34263"
+    },
+    {
+      "track": "T174",
+      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg",
+      "sha256": "fb1cf9862b3323507b8de087fc2be729827006d0bd1d6a7905616f18f2f73d96"
+    },
+    {
+      "track": "T6",
+      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg",
+      "sha256": "4d99d81a340d7a5ec3125cad8a4534b11089bb9b04b545179ebde5363dd2d80f"
+    }
+  ],
+  "reason": "Tracks may have distinct native-lattice offsets; execute individual configs"
+}

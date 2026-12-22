@@ -1,0 +1,28 @@
+{
+  "requested_algorithm": "UNIFORM",
+  "actual_cli_algorithm": "UNIFORM",
+  "total_points": 6970,
+  "samples": [
+    {
+      "track": "T72",
+      "path": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T72_UNIFORM_UTM_38N.inp",
+      "points": 2226,
+      "expected_points": 2226,
+      "matches_reference": true
+    },
+    {
+      "track": "T174",
+      "path": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T174_UNIFORM_UTM_38N.inp",
+      "points": 2911,
+      "expected_points": 2911,
+      "matches_reference": true
+    },
+    {
+      "track": "T6",
+      "path": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T6_UNIFORM_UTM_38N.inp",
+      "points": 1833,
+      "expected_points": 1833,
+      "matches_reference": true
+    }
+  ]
+}

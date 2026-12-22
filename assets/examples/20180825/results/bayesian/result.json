@@ -1,0 +1,132 @@
+{
+  "method": "VCM Gaussian profile likelihood with fixed plug-in covariance and uniform box geometry prior",
+  "sampler": "two-half complementary affine-invariant stretch move; unchanged extension base class",
+  "subset_points": 900,
+  "full_sample_points": 6970,
+  "full_sample_rms_m": 0.006236578129345871,
+  "weighted_chi2": 524.866906696831,
+  "baseline_pso_same_subset_chi2": 701.2133859569365,
+  "baseline_pso_geometry_gls_chi2": 721.3650977104651,
+  "map_geometry": [
+    609.4122604372105,
+    3831.7344727056884,
+    267.6817569151442,
+    83.39903119691044,
+    1.9838147331617078,
+    13.31629924783729,
+    8.508699834121773
+  ],
+  "parameter_labels": [
+    "x(km)",
+    "y(km)",
+    "strike(deg)",
+    "dip(deg)",
+    "depth(km)",
+    "width(km)",
+    "length(km)"
+  ],
+  "strike_quantile_reference_deg": null,
+  "parameter_quantiles": {
+    "x(km)": {
+      "p2_5": 603.6076036147603,
+      "p16": 605.3076342568111,
+      "median": 606.1240667227255,
+      "p84": 609.5922298860542,
+      "p97_5": 609.8581025836198
+    },
+    "y(km)": {
+      "p2_5": 3829.9187424282386,
+      "p16": 3830.8335603446735,
+      "median": 3831.613723526491,
+      "p84": 3831.9143074851504,
+      "p97_5": 3832.3252178397465
+    },
+    "strike(deg)": {
+      "p2_5": 262.69655366386434,
+      "p16": 265.9825178689506,
+      "median": 272.8825633159987,
+      "p84": 287.1644473297357,
+      "p97_5": 293.7460923487928
+    },
+    "dip(deg)": {
+      "p2_5": 66.18489537317133,
+      "p16": 67.51479860376567,
+      "median": 74.85430420041524,
+      "p84": 84.62079705942335,
+      "p97_5": 88.46286664998942
+    },
+    "depth(km)": {
+      "p2_5": 0.46261463323499064,
+      "p16": 1.2615898767494709,
+      "median": 2.011273477498233,
+      "p84": 2.723258961364773,
+      "p97_5": 4.348393550500557
+    },
+    "width(km)": {
+      "p2_5": 4.4801132974719025,
+      "p16": 9.781026455872926,
+      "median": 15.6658274344014,
+      "p84": 25.514219774870355,
+      "p97_5": 33.843329011626224
+    },
+    "length(km)": {
+      "p2_5": 2.052397309802605,
+      "p16": 2.398634588679939,
+      "median": 7.903915440429145,
+      "p84": 9.890167685553358,
+      "p97_5": 25.46298479023661
+    }
+  },
+  "diagnostics": {
+    "split_rhat_ensemble_means": [
+      2.5505124243582373,
+      1.432569258861118,
+      2.1334946688812924,
+      2.0580769679328164,
+      1.06292235169533,
+      1.1246613005963773,
+      1.5249866352319836
+    ],
+    "integrated_autocorr_steps": [
+      542.5080055059934,
+      494.6688828488586,
+      599.124928614799,
+      611.9326500098368,
+      417.6760318568705,
+      396.86830788398134,
+      763.1912999183286
+    ],
+    "approximate_effective_samples": [
+      1327.1693554613282,
+      1455.5190855212722,
+      1201.7526989983023,
+      1176.6000719007654,
+      1723.8240767589223,
+      1814.2038194959157,
+      943.406980762293
+    ],
+    "postburn_steps_per_autocorr": [
+      16.589616943266602,
+      18.193988569015904,
+      15.02190873747878,
+      14.70750089875957,
+      21.547800959486526,
+      22.67754774369895,
+      11.792587259528663
+    ],
+    "converged": false,
+    "caveat": "Ensemble walkers are dependent; ESS is approximate. Multi-mode coverage and fixed covariance uncertainty are not established.",
+    "acceptance_by_ensemble": [
+      0.2131611111111111,
+      0.19390000000000002
+    ]
+  },
+  "noise_hyperparameters_sampled": false,
+  "slip_parameters_sampled": false,
+  "posterior_scope": "Local initialization around weighted MAP; fixed-covariance profile pseudo-posterior, not full slip marginalization",
+  "distributed_scope": "Original unweighted psmest on the full original sample set, conditional on MAP geometry for the Bayesian branch; VCM is not applied to distributed solve",
+  "source_extensions": {
+    "insar_vcm.py": "ee33f9a90d2e102ae1b1122e7bbc38d965c0d1800d4237200580383886bee34f",
+    "psokinv_bayes.py": "f59790ce17fcda134590e770b3e343c32717747eee09c171c8f327e362121d2a"
+  }
+}

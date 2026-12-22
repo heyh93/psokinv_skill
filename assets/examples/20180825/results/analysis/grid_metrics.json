@@ -1,0 +1,154 @@
+{
+  "uniform_pso": {
+    "T72": {
+      "n": 2286734,
+      "rms_m": 0.008531632950870033,
+      "bias_m": 0.002637352339070634,
+      "corr": 0.8826682667054299,
+      "native_grid_shape": [
+        1476,
+        1603
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T174": {
+      "n": 2985408,
+      "rms_m": 0.006152347117852776,
+      "bias_m": -0.0007262097651087884,
+      "corr": 0.8262902238846253,
+      "native_grid_shape": [
+        1566,
+        1927
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T6": {
+      "n": 1847321,
+      "rms_m": 0.008787145084126778,
+      "bias_m": 0.0006532952346169858,
+      "corr": -0.014855136314638353,
+      "native_grid_shape": [
+        1189,
+        1584
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    }
+  },
+  "distributed_pso": {
+    "T72": {
+      "n": 2286734,
+      "rms_m": 0.006213217106099855,
+      "bias_m": 0.001852387036103886,
+      "corr": 0.900932393177233,
+      "native_grid_shape": [
+        1476,
+        1603
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T174": {
+      "n": 2985408,
+      "rms_m": 0.005711097708559542,
+      "bias_m": -0.0013420135087949827,
+      "corr": 0.8332133718038824,
+      "native_grid_shape": [
+        1566,
+        1927
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T6": {
+      "n": 1847321,
+      "rms_m": 0.007337518655226625,
+      "bias_m": 0.0021215601289627907,
+      "corr": 0.5504044945585657,
+      "native_grid_shape": [
+        1189,
+        1584
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    }
+  },
+  "uniform_bayes": {
+    "T72": {
+      "n": 2286734,
+      "rms_m": 0.007930939575689407,
+      "bias_m": 0.0035487871513867723,
+      "corr": 0.8594155153297552,
+      "native_grid_shape": [
+        1476,
+        1603
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T174": {
+      "n": 2985408,
+      "rms_m": 0.005339465508555486,
+      "bias_m": 7.447089856433087e-06,
+      "corr": 0.849455540325759,
+      "native_grid_shape": [
+        1566,
+        1927
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T6": {
+      "n": 1847321,
+      "rms_m": 0.005215720849961623,
+      "bias_m": 0.0012651791573431849,
+      "corr": 0.8070422623632985,
+      "native_grid_shape": [
+        1189,
+        1584
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    }
+  },
+  "distributed_bayes": {
+    "T72": {
+      "n": 2286734,
+      "rms_m": 0.007394266733083002,
+      "bias_m": 0.0035585140910375746,
+      "corr": 0.8766447917548875,
+      "native_grid_shape": [
+        1476,
+        1603
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T174": {
+      "n": 2985408,
+      "rms_m": 0.004943120549198258,
+      "bias_m": 6.3129179114777465e-06,
+      "corr": 0.8684453426387528,
+      "native_grid_shape": [
+        1566,
+        1927
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    },
+    "T6": {
+      "n": 1847321,
+      "rms_m": 0.005626661431878137,
+      "bias_m": 0.0012737615579633027,
+      "corr": 0.7616499691410684,
+      "native_grid_shape": [
+        1189,
+        1584
+      ],
+      "metric_stride": 1,
+      "background_mode": "disabled"
+    }
+  }
+}

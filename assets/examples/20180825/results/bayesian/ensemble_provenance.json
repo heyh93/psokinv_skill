@@ -1,0 +1,24 @@
+{
+  "run": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work",
+  "chains": {
+    "ensemble_20261208.npz": {
+      "sha256": "d91885b9edde3e56bc4f9563077e2b07130825746fb6cd26fb9422f51af3e74b",
+      "shape": [
+        12000,
+        40,
+        7
+      ],
+      "burnin": 3000
+    },
+    "ensemble_20261209.npz": {
+      "sha256": "d0f009d2d2ac70932a2e3a063fad2c9cce9f3b5096dd27119d813fe0fab09c05",
+      "shape": [
+        12000,
+        40,
+        7
+      ],
+      "burnin": 3000
+    }
+  },
+  "diagnostics_passed": false
+}

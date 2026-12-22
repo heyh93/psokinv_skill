@@ -1,0 +1,91 @@
+{
+  "created": "2026-12-07",
+  "implementation": "original",
+  "default_uniform_entry": "original/psokinv.py",
+  "default_distributed_entry": "original/psmest.py",
+  "files": [
+    {
+      "path": "original/gen_psdsmcfg.py",
+      "source": "archive/psokinv_python_20261207/gen_psdsmcfg.py",
+      "sha256": "5fbf739a5f32d8f1d66d5b9283850c45b84e1bc97183c30caa13956f77620677",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/gen_psokinvcfg.py",
+      "source": "archive/psokinv_python_20261207/gen_psokinvcfg.py",
+      "sha256": "76b1bed8a61c9ba4692a5db3a2e7d13ac99dc2bcaaa34cfe58963c88f55c9029",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/gen_smcfg.py",
+      "source": "archive/psokinv_python_20261207/gen_smcfg.py",
+      "sha256": "363a8469a3e26f89788944079214309b7e657b800e55b647663e3b19550e8f8b",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/pdsm.py",
+      "source": "archive/psokinv_python_20261207/pdsm.py",
+      "sha256": "a33cd8a3e5a01dd96bc01236c1d6a5f38d3958d4e9548058793e5dc54ae05828",
+      "variant": "0.5.0: record QUAD supports for covariance propagation",
+      "upstream_sha256": "dab8346ab6d2e6ae2e585e33b7ca9f4a3cad020600a288892a12dc295ec0f6d2",
+      "modification": "Separate direct native-pixel UNIFORM from existing QUAD; preserve collected inversion and forward solvers",
+      "previous_sha256": "ec98751e430221cabc3578cc34dd796b0be1e177b26eb68b5443dfbbea7fefd0"
+    },
+    {
+      "path": "original/pokada.py",
+      "source": "archive/psokinv_python_20261207/pokada.py",
+      "sha256": "3fe2172d2efe30cbde37c8970bbbb7d026b2c0834970d7740034fcecad12da66",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/pokada_cupy.py",
+      "source": "archive/psokinv_python_20261207/pokada_cupy.py",
+      "sha256": "ad3730be46a01fd8a942c05f6f9f25612049604b1a5c9d60972e4fcb009936b5",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/pslog.py",
+      "source": "archive/psokinv_python_20261207/pslog.py",
+      "sha256": "f2389deafcba1bdf87353a2e8ccccdd9dd1ca41bfd0c30b6d9b971099d208828",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/psmest.py",
+      "source": "archive/psokinv_python_20261207/psmest.py",
+      "sha256": "6b149b140c0f289bb2b1dbd863bb48895e0913028da12079dc8155dfd3ed65c9",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/psokinv.py",
+      "source": "archive/psokinv_python_20261207/psokinv.py",
+      "sha256": "e0f5c172fee9b717e88c8562c057d8256c35e3da7221af6d6b9488febe31902b",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/py_insarfitting_LOSSIM.py",
+      "source": "archive/psokinv_python_20261207/py_insarfitting_LOSSIM.py",
+      "sha256": "b9e558daf433abafc2eaed3e38e09893f0d1f0190f398ea48876efed26a44b99",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "original/utm_conversion.py",
+      "source": "archive/psokinv_python_20261207/utm_conversion.py",
+      "sha256": "de85a7d3a3d41c01a13b862ceba0e42eea46aee30e3bed2e2c7ffd3c88679a7b",
+      "variant": "original_collected_20261207"
+    },
+    {
+      "path": "extensions/psokinv_bayes.py",
+      "source": "archive/psokinv_bayes_20261208/psokinv_bayes.py",
+      "sha256": "f59790ce17fcda134590e770b3e343c32717747eee09c171c8f327e362121d2a",
+      "variant": "original_bayesian_extension_20261208"
+    },
+    {
+      "path": "extensions/insar_vcm.py",
+      "source": "archive/psokinv_bayes_20261208/insar_vcm.py",
+      "sha256": "ee33f9a90d2e102ae1b1122e7bbc38d965c0d1800d4237200580383886bee34f",
+      "variant": "original_bayesian_extension_20261208"
+    }
+  ],
+  "bayesian_extensions_collected": "2026-12-08",
+  "release": "0.6.2"
+}

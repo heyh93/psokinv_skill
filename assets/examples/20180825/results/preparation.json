@@ -1,0 +1,109 @@
+{
+  "created": "2026-12-22T02:14:49.951012+00:00",
+  "case_sha256": "1becabbf912af88dd50202d190595dfaf44685ed995d1bfca32693e481e1a925",
+  "inputs": [
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.phs.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+      "sha256": "a1f6eaa08323277a31e8da3e910e201c10d6bab0c0929b7e7b58e87b8c72e0e8"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.phs.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.rsc",
+      "sha256": "f38b8709625f43ef95f465516d727c794d49afd18b34adcceaecd8b319392920"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.inc.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+      "sha256": "cfa616c77ede5e6d4f285a5c86df4ea069ab3f3c0c01903cc2bdb3af51b8f384"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.inc.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.rsc",
+      "sha256": "a84ea004636af069b8e4aef29faa61119c9ebb974abaca4204de40d9979d8bcc"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.azi.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+      "sha256": "b36c5873fbb31258b701638f200c2e841f3003eef5e36fe78e9d5f2e7c66541d"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T72.azi.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.rsc",
+      "sha256": "a84ea004636af069b8e4aef29faa61119c9ebb974abaca4204de40d9979d8bcc"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.phs.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+      "sha256": "2966a7602a78f364ec49e72f0be8bb5407df1c10bfbcc92685c9df8ac59bbe33"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.phs.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.rsc",
+      "sha256": "cc9daddf01888008b40c3b3f257b484ebb5e5674019aed6233c861fe8940033b"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.inc.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+      "sha256": "5aa9334cba83ea836b845291785f43bb9c049db032cd1c0b0abcd8b8dee4014c"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.inc.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.rsc",
+      "sha256": "dec8ef1c641b760bdf29abbc7e66f1c528ceb44b00d061b3922acebf1c3c5c3e"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.azi.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+      "sha256": "daf2de1dffdafba48284a17a8f1498f8748c2c9def3e228ecf1a74f81572475b"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T174.azi.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.rsc",
+      "sha256": "dec8ef1c641b760bdf29abbc7e66f1c528ceb44b00d061b3922acebf1c3c5c3e"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.phs.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+      "sha256": "64664260991ed2ec7e6d4f34d7218d37cdd0b101f955e4b577ef3fa717714fed"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.phs.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.rsc",
+      "sha256": "049e254d7b7cbc9aab95e41a71bd8adde843bcff4934a10ed4cbc38376d13731"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.inc.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+      "sha256": "049ea00b0c64d5598e7eac73cfaf0c0ee2dd1cf978a50a9a1879eb86fc5228e9"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.inc.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.rsc",
+      "sha256": "28c91732050e722a6b2068358dc609134d88835caebed05b2d84ad2822739d41"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.azi.grd",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+      "sha256": "b581cb1196dbfd79974151f6f280cf9095f31afaa6951ceb4bcffd3df41c767b"
+    },
+    {
+      "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/assets/examples/20180825/data/T6.azi.rsc",
+      "copy": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.rsc",
+      "sha256": "28c91732050e722a6b2068358dc609134d88835caebed05b2d84ad2822739d41"
+    }
+  ],
+  "helper_hashes": {
+    "case_defaults.py": "1d0a3016381a825690e347cfe45a36793738533f308897c02a79fd7705fe0c7d",
+    "gmt_fit_maps.py": "07cf69d38f07a6ec0b6e6ef51449283d74524d68c7a5a3b3c7e96c26fdde3df8",
+    "case_metadata.py": "0f16b15e7107e2039d0c71d9724a0373a7395e015319392fd5aff18775773c5e",
+    "gmt_detrend_v2.sh": "cdaddabbe6274cec27a4da00d417314ee356c9658d6a976f595855cf0a2f5940",
+    "bayesian_workflow.py": "f2da07cc07c63a88f171445081e90ae38f7fc7a3d29d586d457eccc5f8c65275",
+    "render_results.py": "f7c314767b977d7f5531b60182fc0d0a4ad53159d9ab2afe861fcb510143422e",
+    "export_results.py": "7bb0a878e78b14e95fa78bf4634fb1690762d87e78343351243646d996db72ec",
+    "psokinv_workflow.py": "6f30bc7d537227216a38055ecb4c3dc708ad24934ad12f0da9de3d7e323eec43",
+    "preprocess_grids.py": "13e7a0e1f8abc7bc859a3877223b0f29ccf7c2b15da33b5c64babcac2f02227f",
+    "catalog_results.py": "a12d53fb179ac05aa14500e02197280349b61e449c0498ed1f23244b7d3ae6c5",
+    "skill_cli.py": "92cc29679b62a5fe7d99ae7449ab2e2b7006ef0c1b03b3e81a2ba498497ae816"
+  }
+}

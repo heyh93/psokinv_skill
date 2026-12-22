@@ -1,0 +1,52 @@
+{
+  "length_km": 21.0,
+  "width_km": 25.5,
+  "patch_km": 1.5,
+  "along_strike": 14,
+  "along_dip": 17,
+  "patches": 238,
+  "distance_to_target": 0,
+  "rule": "ceil_to_patch(max(factor*uniform_dimension, uniform_dimension+padding))",
+  "target_patch_count": [
+    200,
+    400
+  ],
+  "candidates": [
+    {
+      "length_km": 21.0,
+      "width_km": 25.5,
+      "patch_km": 0.5,
+      "along_strike": 42,
+      "along_dip": 51,
+      "patches": 2142,
+      "distance_to_target": 1742
+    },
+    {
+      "length_km": 21,
+      "width_km": 26,
+      "patch_km": 1,
+      "along_strike": 21,
+      "along_dip": 26,
+      "patches": 546,
+      "distance_to_target": 146
+    },
+    {
+      "length_km": 21.0,
+      "width_km": 25.5,
+      "patch_km": 1.5,
+      "along_strike": 14,
+      "along_dip": 17,
+      "patches": 238,
+      "distance_to_target": 0
+    },
+    {
+      "length_km": 22,
+      "width_km": 26,
+      "patch_km": 2,
+      "along_strike": 11,
+      "along_dip": 13,
+      "patches": 143,
+      "distance_to_target": 57
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "main_events": [
+    {
+      "event_id": "C201808252213A",
+      "main_case": true,
+      "reference_origin_utc": "2018-08-25T22:13:25.6Z",
+      "reference_catalog": "PDEW",
+      "reference_latitude_deg": 34.61,
+      "reference_longitude_deg": 46.24,
+      "reference_depth_km": 10.0,
+      "centroid_time_shift_s": 1.6,
+      "centroid_time_shift_error_s": 0.1,
+      "centroid_latitude_deg": 34.49,
+      "centroid_latitude_error_deg": 0.0,
+      "centroid_longitude_deg": 46.1,
+      "centroid_longitude_error_deg": 0.0,
+      "centroid_depth_km": 16.0,
+      "centroid_depth_error_km": 0.4,
+      "depth_type": "FREE",
+      "mw_gcmt_web": 6.0,
+      "mw_from_ndk_moment": 6.001393683674558,
+      "scalar_moment_Nm": 1.265e+18,
+      "source_half_duration_s": 2.4,
+      "nodal_planes": [
+        {
+          "strike_deg": 359,
+          "dip_deg": 73,
+          "rake_deg": -176
+        },
+        {
+          "strike_deg": 268,
+          "dip_deg": 86,
+          "rake_deg": -17
+        }
+      ],
+      "moment_tensor_Nm": {
+        "Mrr": 6.400000000000001e+16,
+        "Mtt": -1.14e+17,
+        "Mpp": 5e+16,
+        "Mrt": 3.8700000000000006e+17,
+        "Mrp": -1.2e+17,
+        "Mtp": 1.2e+18
+      },
+      "moment_tensor_errors_Nm": {
+        "Mrr": 7000000000000000.0,
+        "Mtt": 7000000000000000.0,
+        "Mpp": 7000000000000000.0,
+        "Mrt": 2.3e+16,
+        "Mrp": 1.9e+16,
+        "Mtp": 7000000000000000.0
+      },
+      "principal_axes": [
+        {
+          "axis": "T",
+          "eigenvalue_Nm": 1.1990000000000003e+18,
+          "plunge_deg": 9,
+          "azimuth_deg": 314
+        },
+        {
+          "axis": "N",
+          "eigenvalue_Nm": 1.3100000000000002e+17,
+          "plunge_deg": 72,
+          "azimuth_deg": 75
+        },
+        {
+          "axis": "P",
+          "eigenvalue_Nm": -1.331e+18,
+          "plunge_deg": 15,
+          "azimuth_deg": 222
+        }
+      ],
+      "ndk_url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2018/aug18.ndk",
+      "web_query_url": "https://www.globalcmt.org/cgi-bin/globalcmt-cgi-bin/CMT5/form?itype=ymd&yr=2018&mo=8&day=25&otype=nd&nday=1&lmw=0&umw=10&lms=0&ums=10&lmb=0&umb=10&llat=33&ulat=36&llon=45&ulon=47&lhd=0&uhd=1000&lts=-9999&uts=9999&lpe1=0&upe1=90&lpe2=0&upe2=90&list=0",
+      "ndk_raw": [
+        "PDEW 2018/08/25 22:13:25.6  34.61   46.24  10.0 0.0 6.0 WESTERN IRAN            ",
+        "C201808252213A   B:154  322  40 S:164  385  50 M:121  183 125 CMT: 1 TRIHD:  2.4",
+        "CENTROID:      1.6 0.1  34.49 0.00   46.10 0.00  16.0  0.4 FREE S-20181030012115",
+        "25  0.064 0.007 -0.114 0.007  0.050 0.007  0.387 0.023 -0.120 0.019  1.200 0.007",
+        "V10   1.199  9 314   0.131 72  75  -1.331 15 222   1.265 359 73 -176 268 86  -17"
+      ]
+    }
+  ],
+  "retrieved_date": "2026-11-17"
+}

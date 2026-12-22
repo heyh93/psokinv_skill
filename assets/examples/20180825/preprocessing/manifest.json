@@ -1,0 +1,145 @@
+{
+  "mode": "prepared",
+  "source_method": "ERA5 plus two GMT N6r detrending passes",
+  "coherence_min": 0.3,
+  "exclusion_rectangle_wesn": [
+    46,
+    46.36,
+    34.47,
+    34.77
+  ],
+  "tracks": {
+    "T72": {
+      "broad": {
+        "bounds_wesn": [
+          45.6,
+          46.55,
+          34.05000000000002,
+          35.20000000000002
+        ],
+        "shape": [
+          4141,
+          3421
+        ],
+        "finite_pixels": 10643269,
+        "background_pixels": 9409291,
+        "background_before_cm": 1.3084483365765656,
+        "background_after_cm": 0.8193373651932834,
+        "max_closure_rad": 9.238719940185547e-07
+      },
+      "local": {
+        "bounds_wesn": [
+          45.885,
+          46.33,
+          34.38000000000002,
+          34.78972222222224
+        ],
+        "shape": [
+          1476,
+          1603
+        ],
+        "finite_pixels": 2286734,
+        "background_pixels": 1065247,
+        "background_before_cm": 0.7988005201522118,
+        "background_after_cm": 0.5677109310470343,
+        "max_closure_rad": 9.5367431640625e-07
+      },
+      "max_two_pass_closure_rad": 1.5795230865478516e-06,
+      "pair": "20180820_20180901",
+      "export_bounds_wesn": [
+        45.885,
+        46.33,
+        34.38000000000002,
+        34.78972222222224
+      ]
+    },
+    "T174": {
+      "broad": {
+        "bounds_wesn": [
+          45.6,
+          46.55,
+          34.05000000000001,
+          35.20000000000001
+        ],
+        "shape": [
+          4141,
+          3421
+        ],
+        "finite_pixels": 13180922,
+        "background_pixels": 11801628,
+        "background_before_cm": 6.623097214587386,
+        "background_after_cm": 0.8289844294345846,
+        "max_closure_rad": 9.5367431640625e-07
+      },
+      "local": {
+        "bounds_wesn": [
+          45.865,
+          46.4,
+          34.35500000000001,
+          34.78972222222223
+        ],
+        "shape": [
+          1566,
+          1927
+        ],
+        "finite_pixels": 2985408,
+        "background_pixels": 1606114,
+        "background_before_cm": 0.5491278646720599,
+        "background_after_cm": 0.3942935264972016,
+        "max_closure_rad": 9.462237358093262e-07
+      },
+      "max_two_pass_closure_rad": 1.8998980522155762e-06,
+      "pair": "20180821_20180827",
+      "export_bounds_wesn": [
+        45.865,
+        46.4,
+        34.35500000000001,
+        34.78972222222223
+      ]
+    },
+    "T6": {
+      "broad": {
+        "bounds_wesn": [
+          45.599999999999994,
+          46.54999999999999,
+          34.05000000000002,
+          35.20000000000002
+        ],
+        "shape": [
+          4141,
+          3421
+        ],
+        "finite_pixels": 11890252,
+        "background_pixels": 10498470,
+        "background_before_cm": 4.872067427058035,
+        "background_after_cm": 0.5285567601159495,
+        "max_closure_rad": 4.76837158203125e-07
+      },
+      "local": {
+        "bounds_wesn": [
+          45.96027777777777,
+          46.39999999999999,
+          34.44000000000001,
+          34.88972222222224
+        ],
+        "shape": [
+          1620,
+          1584
+        ],
+        "finite_pixels": 2529646,
+        "background_pixels": 1137864,
+        "background_before_cm": 0.3908874248581686,
+        "background_after_cm": 0.31474299729318655,
+        "max_closure_rad": 8.940696716308594e-07
+      },
+      "max_two_pass_closure_rad": 9.5367431640625e-07,
+      "pair": "20180822_20180903",
+      "export_bounds_wesn": [
+        45.96027777777777,
+        46.39999999999999,
+        34.44000000000001,
+        34.77000000000002
+      ]
+    }
+  }
+}

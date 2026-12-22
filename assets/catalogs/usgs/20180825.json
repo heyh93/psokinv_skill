@@ -1,0 +1,208 @@
+{
+  "events": [
+    {
+      "case": "20180825",
+      "event_id": "us1000ghda",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us1000ghda/executive",
+      "api_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us1000ghda.geojson",
+      "origin_time_utc": "2018-08-25T22:13:25.620Z",
+      "longitude_deg": 46.2422,
+      "latitude_deg": 34.6111,
+      "depth_km": 10,
+      "depth_type": "operator assigned",
+      "magnitude": 6,
+      "magnitude_type": "mww",
+      "horizontal_error_km": "6",
+      "vertical_error_km": "1.8",
+      "moment_tensors": [
+        {
+          "product_code": "us_1000ghda_mww",
+          "source": "us",
+          "agency": "us",
+          "preferred_weight": 218,
+          "review_status": "reviewed",
+          "magnitude": 6.0,
+          "magnitude_type": "Mww",
+          "derived_depth_km": 13.5,
+          "nodal_planes": [
+            {
+              "strike_deg": 359.61,
+              "dip_deg": 58.88,
+              "rake_deg": -170.72
+            },
+            {
+              "strike_deg": 264.78,
+              "dip_deg": 82.06,
+              "rake_deg": -31.46
+            }
+          ],
+          "scalar_moment_Nm": 1.2e+18,
+          "double_couple_fraction": 0.6509,
+          "tensor_Nm": {
+            "Mrr": -4.02e+16,
+            "Mtt": -1.187e+17,
+            "Mpp": 1.59e+17,
+            "Mrt": 6.587e+17,
+            "Mrp": -2.334e+17,
+            "Mtp": 9.809e+17
+          },
+          "derived_origin_quakeml": {
+            "latitude_deg": 34.872,
+            "longitude_deg": 46.2662,
+            "depth_km": 13.5,
+            "time": "2018-08-25T22:13:26.200Z"
+          },
+          "triggering_origin_properties": {
+            "latitude": "34.6720",
+            "longitude": "46.2662",
+            "depth": "13.5",
+            "eventtime": "2018-08-25T22:13:26.200Z"
+          },
+          "raw_properties": {
+            "beachball-source": "us",
+            "depth": "13.5",
+            "derived-depth": "13.5",
+            "derived-eventtime": "2018-08-25T22:13:26.200Z",
+            "derived-latitude": "34.8720",
+            "derived-longitude": "46.2662",
+            "derived-magnitude": "6.0",
+            "derived-magnitude-type": "Mww",
+            "evaluation-status": "reviewed",
+            "eventParametersPublicID": "quakeml:us.anss.org/eventparameters/1000ghda/1541094681",
+            "eventsource": "us",
+            "eventsourcecode": "1000ghda",
+            "eventtime": "2018-08-25T22:13:26.200Z",
+            "latitude": "34.6720",
+            "longitude": "46.2662",
+            "n-axis-azimuth": "72",
+            "n-axis-length": "2.28839E+17",
+            "n-axis-plunge": "58",
+            "nodal-plane-1-dip": "58.88",
+            "nodal-plane-1-rake": "-170.72",
+            "nodal-plane-1-strike": "359.61",
+            "nodal-plane-2-dip": "82.06",
+            "nodal-plane-2-rake": "-31.46",
+            "nodal-plane-2-strike": "264.78",
+            "original-signature": "MCwCFEb1s4uD6SR2uhx5qfWkTWy054RWAhQfuLUw+23D1yWHCKk/j+JKF9yL3g==",
+            "original-signature-version": "v1",
+            "p-axis-azimuth": "218",
+            "p-axis-length": "-1.31097E+18",
+            "p-axis-plunge": "28",
+            "pdl-client-version": "Version 1.14.1 2018-04-26",
+            "percent-double-couple": "0.6509",
+            "quakeml-publicid": "quakeml:us.anss.org/focalmechanism/1000ghda/mww",
+            "review-status": "reviewed",
+            "scalar-moment": "1.2E+18",
+            "sourcetime-decaytime": "2.48",
+            "sourcetime-duration": "4.96",
+            "sourcetime-risetime": "2.48",
+            "sourcetime-type": "triangle",
+            "t-axis-azimuth": "316",
+            "t-axis-length": "1.08214E+18",
+            "t-axis-plunge": "16",
+            "tensor-mpp": "1.59E+17",
+            "tensor-mrp": "-2.334E+17",
+            "tensor-mrr": "-4.02E+16",
+            "tensor-mrt": "6.587E+17",
+            "tensor-mtp": "9.809E+17",
+            "tensor-mtt": "-1.187E+17"
+          },
+          "quakeml_url": "https://earthquake.usgs.gov/product/moment-tensor/us_1000ghda_mww/us/1541094659040/quakeml.xml",
+          "product_time_utc": "2018-11-01T17:50:59.040Z"
+        },
+        {
+          "product_code": "us_1000ghda_mwb",
+          "source": "us",
+          "agency": "us",
+          "preferred_weight": 159,
+          "review_status": "reviewed",
+          "magnitude": 5.9,
+          "magnitude_type": "Mwb",
+          "derived_depth_km": 14.0,
+          "nodal_planes": [
+            {
+              "strike_deg": 88.51,
+              "dip_deg": 89.13,
+              "rake_deg": 3.68
+            },
+            {
+              "strike_deg": 358.45,
+              "dip_deg": 86.32,
+              "rake_deg": 179.13
+            }
+          ],
+          "scalar_moment_Nm": 9.16e+17,
+          "double_couple_fraction": 0.994,
+          "tensor_Nm": {
+            "Mrr": -950000000000000.0,
+            "Mtt": -4.807e+16,
+            "Mpp": 4.902e+16,
+            "Mrt": 5.838e+16,
+            "Mrp": 1.56e+16,
+            "Mtp": 9.127e+17
+          },
+          "derived_origin_quakeml": {
+            "latitude_deg": 0.0,
+            "longitude_deg": 0.0,
+            "depth_km": 14.0,
+            "time": "1970-01-01T00:00:00.000Z"
+          },
+          "triggering_origin_properties": {
+            "latitude": "34.6447",
+            "longitude": "46.2823",
+            "depth": "10",
+            "eventtime": "2018-08-25T22:13:25.800Z"
+          },
+          "raw_properties": {
+            "beachball-source": "us",
+            "depth": "10",
+            "derived-depth": "14",
+            "derived-eventtime": "1970-01-01T00:00:00.000Z",
+            "derived-latitude": "0.0000",
+            "derived-longitude": "0.0000",
+            "derived-magnitude": "5.9",
+            "derived-magnitude-type": "Mwb",
+            "evaluation-status": "reviewed",
+            "eventParametersPublicID": "quakeml:us.anss.org/eventparameters/1000ghda/1541094681",
+            "eventsource": "us",
+            "eventsourcecode": "1000ghda",
+            "eventtime": "2018-08-25T22:13:25.800Z",
+            "latitude": "34.6447",
+            "longitude": "46.2823",
+            "n-axis-azimuth": "102",
+            "n-axis-length": "-2.74209E+15",
+            "n-axis-plunge": "86",
+            "nodal-plane-1-dip": "89.13",
+            "nodal-plane-1-rake": "3.68",
+            "nodal-plane-1-strike": "88.51",
+            "nodal-plane-2-dip": "86.32",
+            "nodal-plane-2-rake": "179.13",
+            "nodal-plane-2-strike": "358.45",
+            "original-signature": "MC0CFCWSY20eR75lIwIEX2X8jin1s2q1AhUAqLn3s3VZtSHFSLYS1J4+gzqC9/g=",
+            "original-signature-version": "v1",
+            "p-axis-azimuth": "223",
+            "p-axis-length": "-9.14612E+17",
+            "p-axis-plunge": "2",
+            "pdl-client-version": "Version 1.14.1 2018-04-26",
+            "percent-double-couple": "0.994",
+            "quakeml-publicid": "quakeml:us.anss.org/focalmechanism/1000ghda/mwb",
+            "review-status": "reviewed",
+            "scalar-moment": "9.16E+17",
+            "t-axis-azimuth": "314",
+            "t-axis-length": "9.17354E+17",
+            "t-axis-plunge": "3",
+            "tensor-mpp": "4.902E+16",
+            "tensor-mrp": "1.56E+16",
+            "tensor-mrr": "-9.5E+14",
+            "tensor-mrt": "5.838E+16",
+            "tensor-mtp": "9.127E+17",
+            "tensor-mtt": "-4.807E+16"
+          },
+          "quakeml_url": "https://earthquake.usgs.gov/product/moment-tensor/us_1000ghda_mwb/us/1541094659040/quakeml.xml",
+          "product_time_utc": "2018-11-01T17:50:59.040Z"
+        }
+      ]
+    }
+  ],
+  "retrieved_date": "2026-11-17"
+}

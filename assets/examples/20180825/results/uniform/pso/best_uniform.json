@@ -1,0 +1,23 @@
+{
+  "search": 2,
+  "seed": 20180825,
+  "restart": 4,
+  "rms_m": 0.0076736238980161684,
+  "fault_only_rms_m": 0.0076736238980161684,
+  "model_source": "PSO + simplex",
+  "rake_flag": 1,
+  "strike_deg": 276.33921510504126,
+  "dip_deg": 66.00000000305248,
+  "top_depth_km": 1.6013078622994836,
+  "width_km": 14.096098639104913,
+  "length_km": 13.024772169697794,
+  "slip_m": 0.08762087617653332,
+  "rake_deg": 43.0,
+  "moment_nm": 5.147858909234651e+17,
+  "mw": 5.741084423600051,
+  "near_bounds": [
+    "dip"
+  ],
+  "background_mode": "disabled",
+  "background_estimated": false
+}

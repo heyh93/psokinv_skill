@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "event": null,
+  "event_utc": null,
+  "data_root": "data",
+  "data_preparation": null,
+  "phase_unit": "radian",
+  "geometry_unit": "degree",
+  "wavelength_m": null,
+  "looking_direction": null,
+  "utm_zone": null,
+  "lambda_pa": null,
+  "mu_pa": null,
+  "tracks": [
+    {
+      "name": "A",
+      "phase": "A.phs.grd",
+      "incidence": "A.inc.grd",
+      "azimuth": "A.azi.grd"
+    }
+  ],
+  "sampling": {
+    "algorithm": "UNIFORM",
+    "min_block": 32,
+    "max_block": 32,
+    "split_variance": 0.5,
+    "reject_variance": 628,
+    "minimum_valid_fraction": 0.5,
+    "stride_rows": 32,
+    "stride_columns": 32,
+    "offset_pixels": [
+      16,
+      16
+    ]
+  },
+  "uniform": {
+    "rake_basis_deg": [
+      null,
+      null
+    ],
+    "rake_flag": 1,
+    "particles": 320,
+    "restarts": 4,
+    "pso_iterations": 60,
+    "simplex_iterations": 2000,
+    "particle_distance_stop": 0.05,
+    "batch": 32,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "warm_start_simp": null,
+    "magnitude_range": [
+      null,
+      null
+    ],
+    "background_mode": "disabled"
+  },
+  "distributed": {
+    "background_mode": "disabled",
+    "patch_candidates_km": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "target_patch_count": [
+      200,
+      400
+    ],
+    "extension_factor": 1.8,
+    "padding_km": 12,
+    "top_depth_km": 0,
+    "rake_half_range_deg": 30,
+    "max_slip_basis_m": 3,
+    "alphas": [
+      0.1,
+      0.5,
+      1,
+      3,
+      10
+    ],
+    "boundary_flags_R_L_U_B": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "implementation": "original",
+  "preprocessing": {
+    "mode": "longwave",
+    "cut": "n"
+  },
+  "catalogs": {
+    "online": true
+  },
+  "case_purpose": "new-event-template",
+  "bayesian": {
+    "enabled": true,
+    "max_points_per_track": 300,
+    "max_noise_points_per_track": 1000,
+    "variogram_bins": 24,
+    "noise_exclusion_radius_km": 10,
+    "covariance_seed": 20261208,
+    "nwalkers": 40,
+    "nsteps": 12000,
+    "burnin": 3000,
+    "seeds": [
+      20261208,
+      20261209
+    ],
+    "map_starts": 3,
+    "map_max_iterations": 1800,
+    "initial_spread_fraction": 0.003
+  }
+}

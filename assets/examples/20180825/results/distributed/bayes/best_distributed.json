@@ -1,0 +1,22 @@
+{
+  "alpha": 1,
+  "result": "distributed/bayes/slip_alpha_1",
+  "rms_m": 0.005939883299784678,
+  "roughness": 0.1097825177726671,
+  "patches": 238,
+  "max_slip_m": 0.4905221750464703,
+  "moment_nm": 1.2268805346829637e+18,
+  "mw": 5.992534850753672,
+  "minimum_rms_m": 0.005939883299784678,
+  "rms_cutoff_m": 0.005951763066384248,
+  "eligible_alphas": [
+    0.1,
+    0.5,
+    1
+  ],
+  "selection_rule": "Largest alpha with sampled LOS RMS at most 1.002 times the branch minimum",
+  "branch": "bayes",
+  "background_mode": "disabled",
+  "additional_background_subtracted": false,
+  "forward_verification_max_difference_m": 1.3437168044916348e-14
+}

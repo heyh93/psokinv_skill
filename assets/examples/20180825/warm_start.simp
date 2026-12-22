@@ -1,0 +1,5 @@
+# Updated on 2026-11-16
+# UTM ZONE: 38N
+# Number of faults: 1  ModelType: Rectangle
+# x(km) y(km) str(deg) dip(deg) dep(km) wid(km) leng(km) s_slip(m) d_slip(m) o_slip(m)
+610.053541 3831.275171 269.913879 85.191633 3.668802 11.080655 12.024315 0.442494 0.041149 0.000000

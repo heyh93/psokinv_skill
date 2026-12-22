@@ -1,0 +1,22 @@
+{
+  "alpha": 1,
+  "result": "distributed/pso/slip_alpha_1",
+  "rms_m": 0.006276590155977166,
+  "roughness": 0.06094013081137513,
+  "patches": 306,
+  "max_slip_m": 0.5073862480940785,
+  "moment_nm": 9.890698875048568e+17,
+  "mw": 5.93015131990224,
+  "minimum_rms_m": 0.0062675917912409325,
+  "rms_cutoff_m": 0.006280126974823414,
+  "eligible_alphas": [
+    0.1,
+    0.5,
+    1
+  ],
+  "selection_rule": "Largest alpha with sampled LOS RMS at most 1.002 times the branch minimum",
+  "branch": "pso",
+  "background_mode": "disabled",
+  "additional_background_subtracted": false,
+  "forward_verification_max_difference_m": 1.6634913932445095e-14
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software and the scientific references relevant to your analysis."
+type: software
+title: "PSOKINV InSAR Inversion Skill"
+version: "1.0"
+authors:
+  - given-names: "Wanpeng"
+    family-names: "Feng"
+  - given-names: "Yuhao"
+    family-names: "He"

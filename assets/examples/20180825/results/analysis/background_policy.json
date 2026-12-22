@@ -1,0 +1,6 @@
+{
+  "mode": "disabled",
+  "additional_plane_subtracted": false,
+  "background_reestimated": false,
+  "observations": "T6 20180822–20180903；T72 20180820–20180901；T174 20180821–20180827。使用各轨 20180825EQ 中 ERA5、相干性≥0.3、两轮 GMT N6r 的校正相位，沿用示例原生网格及入射角/航向角；T6 北界 34.77°N。将相位纬度顺序翻为北到南以匹配示例几何，未插值或改变相位值"
+}

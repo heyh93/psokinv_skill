@@ -1,0 +1,64 @@
+{
+  "source_case_sha256": "767dbeb18e4d06a2c9cd77d7a87a3e02978c459216d9ab92c4ab67b8491e0da6",
+  "phase_sources": {
+    "T72": {
+      "pair": "20180820_20180901",
+      "master_utc": "2018-08-20T14:50:26.242025Z",
+      "slave_utc": "2018-09-01T14:50:26.691592Z",
+      "corrected_source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/T72/20180825EQ/data/20180820_20180901_T72.corrected.phs.grd",
+      "corrected_sha256": "31444312dd318fa2f7520a8f3b4593878504b0efabe3b2aadc20d0652eb24fb7",
+      "source_rsc": "/mnt/sar7/InSAR/data/earthquakes/2017_IranEQs/T72/ERA5_COR_DIR/geo_20180820_20180901_T72.phs.rsc",
+      "phase_sha256": "a1f6eaa08323277a31e8da3e910e201c10d6bab0c0929b7e7b58e87b8c72e0e8",
+      "valid_nodes": 2286734,
+      "expected_samples": 2226,
+      "closure_rad": 1.5795230865478516e-06
+    },
+    "T174": {
+      "pair": "20180821_20180827",
+      "master_utc": "2018-08-21T14:42:54.278617Z",
+      "slave_utc": "2018-08-27T14:42:12.770553Z",
+      "corrected_source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/T174/20180825EQ/data/20180821_20180827_T174.corrected.phs.grd",
+      "corrected_sha256": "70cb47707ab53c795ddc6a116bbc66f8d066de347fca0463581d208870af74bc",
+      "source_rsc": "/mnt/sar7/InSAR/data/earthquakes/2017_IranEQs/T174/ERA5_COR_DIR/geo_20180821_20180827_T174.phs.rsc",
+      "phase_sha256": "2966a7602a78f364ec49e72f0be8bb5407df1c10bfbcc92685c9df8ac59bbe33",
+      "valid_nodes": 2985408,
+      "expected_samples": 2911,
+      "closure_rad": 1.8998980522155762e-06
+    },
+    "T6": {
+      "pair": "20180822_20180903",
+      "master_utc": "2018-08-22T02:14:06.282179Z",
+      "slave_utc": "2018-09-03T02:14:07.099796Z",
+      "corrected_source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/T6/20180825EQ/data/20180822_20180903_T6.corrected.phs.grd",
+      "corrected_sha256": "0c4721abed645de58ab07645e2f8a04bf81bc0f558d0da2b6a4eeb7b6ec645e9",
+      "source_rsc": "/mnt/sar7/InSAR/data/earthquakes/2017_IranEQs/T6/ERA5_COR_DIR/geo_20180822_20180903_T6.phs.rsc",
+      "phase_sha256": "64664260991ed2ec7e6d4f34d7218d37cdd0b101f955e4b577ef3fa717714fed",
+      "valid_nodes": 1847321,
+      "expected_samples": 1833,
+      "closure_rad": 9.5367431640625e-07
+    }
+  },
+  "geometry_source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/psokinv-agent-skill/psokinv-inversion/assets/examples/20180825_release_0.3.0/data",
+  "sample_order": "north to south, west to east",
+  "phase_conversion": "latitude-axis reversal only",
+  "bundled_files_sha256": {
+    "T174.azi.grd": "daf2de1dffdafba48284a17a8f1498f8748c2c9def3e228ecf1a74f81572475b",
+    "T174.azi.rsc": "dec8ef1c641b760bdf29abbc7e66f1c528ceb44b00d061b3922acebf1c3c5c3e",
+    "T174.inc.grd": "5aa9334cba83ea836b845291785f43bb9c049db032cd1c0b0abcd8b8dee4014c",
+    "T174.inc.rsc": "dec8ef1c641b760bdf29abbc7e66f1c528ceb44b00d061b3922acebf1c3c5c3e",
+    "T174.phs.grd": "2966a7602a78f364ec49e72f0be8bb5407df1c10bfbcc92685c9df8ac59bbe33",
+    "T174.phs.rsc": "cc9daddf01888008b40c3b3f257b484ebb5e5674019aed6233c861fe8940033b",
+    "T6.azi.grd": "b581cb1196dbfd79974151f6f280cf9095f31afaa6951ceb4bcffd3df41c767b",
+    "T6.azi.rsc": "28c91732050e722a6b2068358dc609134d88835caebed05b2d84ad2822739d41",
+    "T6.inc.grd": "049ea00b0c64d5598e7eac73cfaf0c0ee2dd1cf978a50a9a1879eb86fc5228e9",
+    "T6.inc.rsc": "28c91732050e722a6b2068358dc609134d88835caebed05b2d84ad2822739d41",
+    "T6.phs.grd": "64664260991ed2ec7e6d4f34d7218d37cdd0b101f955e4b577ef3fa717714fed",
+    "T6.phs.rsc": "049e254d7b7cbc9aab95e41a71bd8adde843bcff4934a10ed4cbc38376d13731",
+    "T72.azi.grd": "b36c5873fbb31258b701638f200c2e841f3003eef5e36fe78e9d5f2e7c66541d",
+    "T72.azi.rsc": "a84ea004636af069b8e4aef29faa61119c9ebb974abaca4204de40d9979d8bcc",
+    "T72.inc.grd": "cfa616c77ede5e6d4f285a5c86df4ea069ab3f3c0c01903cc2bdb3af51b8f384",
+    "T72.inc.rsc": "a84ea004636af069b8e4aef29faa61119c9ebb974abaca4204de40d9979d8bcc",
+    "T72.phs.grd": "a1f6eaa08323277a31e8da3e910e201c10d6bab0c0929b7e7b58e87b8c72e0e8",
+    "T72.phs.rsc": "f38b8709625f43ef95f465516d727c794d49afd18b34adcceaecd8b319392920"
+  }
+}

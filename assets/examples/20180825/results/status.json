@@ -1,0 +1,849 @@
+{
+  "stage": "complete",
+  "stages": {
+    "preprocess": {
+      "state": "complete",
+      "started": "2026-12-22T02:14:50.075132+00:00",
+      "finished": "2026-12-22T02:14:50.075319+00:00"
+    },
+    "covariance": {
+      "state": "complete",
+      "started": "2026-12-22T02:14:50.076118+00:00",
+      "finished": "2026-12-22T02:14:55.649222+00:00"
+    },
+    "downsample": {
+      "state": "complete",
+      "started": "2026-12-22T02:14:55.650382+00:00",
+      "finished": "2026-12-22T02:14:59.448620+00:00"
+    },
+    "uniform": {
+      "state": "complete",
+      "started": "2026-12-22T02:14:59.449063+00:00",
+      "finished": "2026-12-22T02:16:56.227827+00:00"
+    },
+    "bayesian": {
+      "state": "complete",
+      "started": "2026-12-22T02:16:56.228398+00:00",
+      "finished": "2026-12-22T02:26:15.770453+00:00"
+    },
+    "distributed": {
+      "state": "complete",
+      "started": "2026-12-22T02:26:15.771104+00:00",
+      "finished": "2026-12-22T02:27:09.942298+00:00"
+    },
+    "forward": {
+      "state": "complete",
+      "started": "2026-12-22T02:27:09.942763+00:00",
+      "finished": "2026-12-22T02:29:19.664567+00:00"
+    },
+    "report": {
+      "state": "complete",
+      "started": "2026-12-22T02:29:19.681322+00:00",
+      "finished": "2026-12-22T02:30:18.726708+00:00"
+    },
+    "finalize": {
+      "state": "complete",
+      "started": "2026-12-22T02:30:18.727816+00:00",
+      "finished": "2026-12-22T02:30:18.831541+00:00"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
+        "covariance",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+      ],
+      "log": "logs/covariance.log",
+      "started": "2026-12-22T02:14:50.076293+00:00",
+      "pid": 3979582,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:55.648524+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "--inc",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "--azi",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "--alg",
+        "UNIFORM",
+        "--minb",
+        "32",
+        "--maxb",
+        "32",
+        "--minvar",
+        "0.5",
+        "--maxvar",
+        "628",
+        "--fractor",
+        "0.5",
+        "--zone",
+        "UTM38N",
+        "--lookingdir",
+        "right",
+        "--outname",
+        "T72",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "-o",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg"
+      ],
+      "log": "logs/dsm_generator_T72.log",
+      "started": "2026-12-22T02:14:55.650639+00:00",
+      "pid": 3979641,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:55.769036+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg"
+      ],
+      "log": "logs/downsample_T72.log",
+      "started": "2026-12-22T02:14:55.769395+00:00",
+      "pid": 3979645,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:57.137774+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "--inc",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "--azi",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "--alg",
+        "UNIFORM",
+        "--minb",
+        "32",
+        "--maxb",
+        "32",
+        "--minvar",
+        "0.5",
+        "--maxvar",
+        "628",
+        "--fractor",
+        "0.5",
+        "--zone",
+        "UTM38N",
+        "--lookingdir",
+        "right",
+        "--outname",
+        "T174",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "-o",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg"
+      ],
+      "log": "logs/dsm_generator_T174.log",
+      "started": "2026-12-22T02:14:57.139098+00:00",
+      "pid": 3979666,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:57.264885+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg"
+      ],
+      "log": "logs/downsample_T174.log",
+      "started": "2026-12-22T02:14:57.266221+00:00",
+      "pid": 3979670,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:58.447596+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "--inc",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "--azi",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "--alg",
+        "UNIFORM",
+        "--minb",
+        "32",
+        "--maxb",
+        "32",
+        "--minvar",
+        "0.5",
+        "--maxvar",
+        "628",
+        "--fractor",
+        "0.5",
+        "--zone",
+        "UTM38N",
+        "--lookingdir",
+        "right",
+        "--outname",
+        "T6",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "-o",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg"
+      ],
+      "log": "logs/dsm_generator_T6.log",
+      "started": "2026-12-22T02:14:58.449027+00:00",
+      "pid": 3979699,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:58.566877+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg"
+      ],
+      "log": "logs/downsample_T6.log",
+      "started": "2026-12-22T02:14:58.568311+00:00",
+      "pid": 3979703,
+      "returncode": 0,
+      "finished": "2026-12-22T02:14:59.328493+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psokinvcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/uniform.cfg",
+        "--inp",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T72_UNIFORM_UTM_38N.inp",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T174_UNIFORM_UTM_38N.inp",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T6_UNIFORM_UTM_38N.inp",
+        "--zone",
+        "38N",
+        "--lamda",
+        "32000000000",
+        "--myu",
+        "32000000000",
+        "--particles",
+        "320",
+        "--restarts",
+        "4",
+        "--psoiter",
+        "60",
+        "--disofparts",
+        "0.05",
+        "--simplexiter",
+        "2000",
+        "--rake",
+        "-77.0",
+        "43.0",
+        "--mw",
+        "5.501",
+        "6.501",
+        "--out-simp",
+        "Event.simp",
+        "--out-mat",
+        "Event.mat"
+      ],
+      "log": "logs/uniform_generator.log",
+      "started": "2026-12-22T02:14:59.449870+00:00",
+      "pid": 3979723,
+      "returncode": 0,
+      "finished": "2026-12-22T02:15:00.352723+00:00"
+    },
+    {
+      "search": 1,
+      "seed": 20261111,
+      "warm_start": false,
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/uniform.cfg",
+        "--seed",
+        "20261111",
+        "--batch",
+        "32",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/result",
+        "--moddir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/mod"
+      ],
+      "pid": 3979734,
+      "returncode": 0,
+      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1",
+      "log": "logs/uniform_1.log"
+    },
+    {
+      "search": 2,
+      "seed": 20180825,
+      "warm_start": false,
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/uniform.cfg",
+        "--seed",
+        "20180825",
+        "--batch",
+        "32",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/result",
+        "--moddir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/mod"
+      ],
+      "pid": 3979735,
+      "returncode": 0,
+      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2",
+      "log": "logs/uniform_2.log"
+    },
+    {
+      "search": 3,
+      "seed": 20261112,
+      "warm_start": false,
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/uniform.cfg",
+        "--seed",
+        "20261112",
+        "--batch",
+        "32",
+        "--outdir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/result",
+        "--moddir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/mod"
+      ],
+      "pid": 3979736,
+      "returncode": 0,
+      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3",
+      "log": "logs/uniform_3.log"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
+        "bind-vcm",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+      ],
+      "log": "logs/bind_vcm.log",
+      "started": "2026-12-22T02:16:56.228948+00:00",
+      "pid": 3980680,
+      "returncode": 0,
+      "finished": "2026-12-22T02:16:57.735855+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
+        "sample",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+      ],
+      "log": "logs/bayesian.log",
+      "started": "2026-12-22T02:16:57.736881+00:00",
+      "pid": 3980697,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:15.767911+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_smcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/slip_template.cfg"
+      ],
+      "log": "logs/slip_generator.log",
+      "started": "2026-12-22T02:26:15.771943+00:00",
+      "pid": 3987040,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:16.615583+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_0.1.cfg"
+      ],
+      "log": "logs/slip_pso_alpha_0.1.log",
+      "started": "2026-12-22T02:26:16.655134+00:00",
+      "pid": 3987055,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:23.049929+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_0.5.cfg"
+      ],
+      "log": "logs/slip_pso_alpha_0.5.log",
+      "started": "2026-12-22T02:26:23.065208+00:00",
+      "pid": 3987213,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:32.596309+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_1.cfg"
+      ],
+      "log": "logs/slip_pso_alpha_1.log",
+      "started": "2026-12-22T02:26:32.611989+00:00",
+      "pid": 3987341,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:39.716860+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_3.cfg"
+      ],
+      "log": "logs/slip_pso_alpha_3.log",
+      "started": "2026-12-22T02:26:39.732498+00:00",
+      "pid": 3987440,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:44.227919+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_10.cfg"
+      ],
+      "log": "logs/slip_pso_alpha_10.log",
+      "started": "2026-12-22T02:26:44.243907+00:00",
+      "pid": 3987489,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:48.590874+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_0.1.cfg"
+      ],
+      "log": "logs/slip_bayes_alpha_0.1.log",
+      "started": "2026-12-22T02:26:51.060406+00:00",
+      "pid": 3987600,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:54.385809+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_0.5.cfg"
+      ],
+      "log": "logs/slip_bayes_alpha_0.5.log",
+      "started": "2026-12-22T02:26:54.391662+00:00",
+      "pid": 3987637,
+      "returncode": 0,
+      "finished": "2026-12-22T02:26:57.717311+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_1.cfg"
+      ],
+      "log": "logs/slip_bayes_alpha_1.log",
+      "started": "2026-12-22T02:26:57.723917+00:00",
+      "pid": 3987666,
+      "returncode": 0,
+      "finished": "2026-12-22T02:27:01.047784+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_3.cfg"
+      ],
+      "log": "logs/slip_bayes_alpha_3.log",
+      "started": "2026-12-22T02:27:01.057942+00:00",
+      "pid": 3987694,
+      "returncode": 0,
+      "finished": "2026-12-22T02:27:04.735121+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_10.cfg"
+      ],
+      "log": "logs/slip_bayes_alpha_10.log",
+      "started": "2026-12-22T02:27:04.749630+00:00",
+      "pid": 3987727,
+      "returncode": 0,
+      "finished": "2026-12-22T02:27:08.132214+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T72_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_pso_T72.log",
+      "started": "2026-12-22T02:27:09.943265+00:00",
+      "pid": 3987769,
+      "returncode": 0,
+      "finished": "2026-12-22T02:27:34.641388+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T174_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_pso_T174.log",
+      "started": "2026-12-22T02:27:34.642514+00:00",
+      "pid": 3987954,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:05.841044+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T6_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_pso_T6.log",
+      "started": "2026-12-22T02:28:05.842239+00:00",
+      "pid": 3988189,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:25.619765+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T72_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_pso_T72.log",
+      "started": "2026-12-22T02:28:25.621507+00:00",
+      "pid": 3988344,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:34.320373+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T174_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_pso_T174.log",
+      "started": "2026-12-22T02:28:34.322896+00:00",
+      "pid": 3988433,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:45.888875+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T6_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_pso_T6.log",
+      "started": "2026-12-22T02:28:45.899302+00:00",
+      "pid": 3988540,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:52.610929+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T72_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_bayes_T72.log",
+      "started": "2026-12-22T02:28:52.613704+00:00",
+      "pid": 3988616,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:54.109042+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T174_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_bayes_T174.log",
+      "started": "2026-12-22T02:28:54.111578+00:00",
+      "pid": 3988664,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:56.125353+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T6_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_uniform_bayes_T6.log",
+      "started": "2026-12-22T02:28:56.127978+00:00",
+      "pid": 3988704,
+      "returncode": 0,
+      "finished": "2026-12-22T02:28:57.432129+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T72_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_bayes_T72.log",
+      "started": "2026-12-22T02:28:57.434952+00:00",
+      "pid": 3988745,
+      "returncode": 0,
+      "finished": "2026-12-22T02:29:04.495399+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T174_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_bayes_T174.log",
+      "started": "2026-12-22T02:29:04.498136+00:00",
+      "pid": 3988890,
+      "returncode": 0,
+      "finished": "2026-12-22T02:29:14.176110+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "-lookingdir",
+        "right",
+        "-wavelength",
+        "0.05546576",
+        "-incfile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "-azifile",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "-outsim",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T6_SIM.grd",
+        "-alp",
+        "0.5",
+        "-fp64"
+      ],
+      "log": "logs/forward_distributed_bayes_T6.log",
+      "started": "2026-12-22T02:29:14.180169+00:00",
+      "pid": 3988982,
+      "returncode": 0,
+      "finished": "2026-12-22T02:29:19.661882+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/render_results.py",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+      ],
+      "log": "logs/report.log",
+      "started": "2026-12-22T02:29:19.683742+00:00",
+      "pid": 3989054,
+      "returncode": 0,
+      "finished": "2026-12-22T02:30:18.219104+00:00"
+    }
+  ],
+  "created": "2026-12-22T02:14:49.951696+00:00",
+  "updated": "2026-12-22T02:30:18.831561+00:00",
+  "native_vcm_sha256": "7da3b304f9f2fecf031f0bcf28ccc9579c6bbecf09856648d01f4357bafe1dd5"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "alpha": 0.1,
+    "result": "distributed/bayes/slip_alpha_0.1",
+    "rms_m": 0.005947940290265149,
+    "roughness": 0.25984222686121294,
+    "patches": 238,
+    "max_slip_m": 1.1234562792114073,
+    "moment_nm": 1.2041592906484406e+18,
+    "mw": 5.987122627202468
+  },
+  {
+    "alpha": 0.5,
+    "result": "distributed/bayes/slip_alpha_0.5",
+    "rms_m": 0.005945890083859365,
+    "roughness": 0.13705951785588238,
+    "patches": 238,
+    "max_slip_m": 0.5900576966484946,
+    "moment_nm": 1.2345756220478984e+18,
+    "mw": 5.994345131419482
+  },
+  {
+    "alpha": 1,
+    "result": "distributed/bayes/slip_alpha_1",
+    "rms_m": 0.005939883299784678,
+    "roughness": 0.1097825177726671,
+    "patches": 238,
+    "max_slip_m": 0.4905221750464703,
+    "moment_nm": 1.2268805346829637e+18,
+    "mw": 5.992534850753672
+  },
+  {
+    "alpha": 3,
+    "result": "distributed/bayes/slip_alpha_3",
+    "rms_m": 0.005964360650590417,
+    "roughness": 0.07277675293713648,
+    "patches": 238,
+    "max_slip_m": 0.35198473415800924,
+    "moment_nm": 1.2071405622841595e+18,
+    "mw": 5.987838562208008
+  },
+  {
+    "alpha": 10,
+    "result": "distributed/bayes/slip_alpha_10",
+    "rms_m": 0.0061187061346589505,
+    "roughness": 0.05219269413611652,
+    "patches": 238,
+    "max_slip_m": 0.26500994793486127,
+    "moment_nm": 1.3140569510458716e+18,
+    "mw": 6.012409458596145
+  }
+]

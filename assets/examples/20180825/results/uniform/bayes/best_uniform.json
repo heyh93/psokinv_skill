@@ -1,0 +1,21 @@
+{
+  "rms_m": 0.006236578129345871,
+  "fault_only_rms_m": 0.006236578129345871,
+  "model_source": "VCM profile-likelihood MAP",
+  "rake_flag": 1,
+  "bayesian_converged": false,
+  "weighted_subset_points": 900,
+  "weighted_chi2": 524.866906696831,
+  "strike_deg": 267.6817569151442,
+  "dip_deg": 83.39903119691044,
+  "top_depth_km": 1.983814733161708,
+  "width_km": 13.31629924783729,
+  "length_km": 8.508699834121773,
+  "slip_m": 0.3202097412717093,
+  "rake_deg": 5.440620604850063,
+  "moment_nm": 1.1609974538208243e+18,
+  "mw": 5.976554178193343,
+  "near_bounds": [],
+  "background_mode": "disabled",
+  "background_estimated": false
+}

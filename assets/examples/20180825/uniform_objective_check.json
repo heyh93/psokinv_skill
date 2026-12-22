@@ -1,0 +1,162 @@
+[
+  {
+    "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.6/run01.work/configs/uniform.cfg",
+    "points": 6970,
+    "geometry": [
+      {
+        "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.6/run01.work",
+        "geometry": [
+          609.109839941636,
+          3831.743514055528,
+          268.2274087741688,
+          78.76066527218289,
+          2.9161721019833724,
+          9.520870788439215,
+          8.600473353871758
+        ],
+        "basis": [
+          [
+            0.0,
+            90.0
+          ]
+        ],
+        "inside": true,
+        "obj_cm": 0.5953967170092205,
+        "solver_rms_cm": 0.5953967170092205,
+        "nnls_rms_cm": 0.5953967170092205,
+        "original_slip_rms_cm": 0.5953967170092205,
+        "cgls_slip": [
+          0.4216884642738874,
+          0.08312018930726484
+        ],
+        "nnls_slip": [
+          0.421688464273888,
+          0.08312018930726504
+        ]
+      },
+      {
+        "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work",
+        "geometry": [
+          606.5933966756447,
+          3831.5325160771813,
+          276.33921510504126,
+          66.00000000305248,
+          1.6013078622994836,
+          14.096098639104913,
+          13.024772169697794
+        ],
+        "basis": [
+          [
+            0.0,
+            90.0
+          ]
+        ],
+        "inside": true,
+        "obj_cm": 0.6593325033726721,
+        "solver_rms_cm": 0.6593325033726721,
+        "nnls_rms_cm": 0.6593325033726721,
+        "original_slip_rms_cm": 0.7673623898016169,
+        "cgls_slip": [
+          0.1537757906019765,
+          0.06211723728503239
+        ],
+        "nnls_slip": [
+          0.15377579060197624,
+          0.06211723728503202
+        ]
+      }
+    ]
+  },
+  {
+    "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/uniform.cfg",
+    "points": 6970,
+    "geometry": [
+      {
+        "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.6/run01.work",
+        "geometry": [
+          609.109839941636,
+          3831.743514055528,
+          268.2274087741688,
+          78.76066527218289,
+          2.9161721019833724,
+          9.520870788439215,
+          8.600473353871758
+        ],
+        "basis": [
+          [
+            -77.0,
+            43.0
+          ]
+        ],
+        "inside": true,
+        "obj_cm": 0.8291553408790717,
+        "solver_rms_cm": 0.8291553408790713,
+        "nnls_rms_cm": 0.5953967170092205,
+        "original_slip_rms_cm": 0.5953967170092205,
+        "cgls_slip": [
+          0.0,
+          0.15270172569595597
+        ],
+        "nnls_slip": [
+          0.26188675525200084,
+          0.49603462969845075
+        ]
+      },
+      {
+        "source": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work",
+        "geometry": [
+          606.5933966756447,
+          3831.5325160771813,
+          276.33921510504126,
+          66.00000000305248,
+          1.6013078622994836,
+          14.096098639104913,
+          13.024772169697794
+        ],
+        "basis": [
+          [
+            -77.0,
+            43.0
+          ]
+        ],
+        "inside": true,
+        "obj_cm": 0.7673623898016168,
+        "solver_rms_cm": 0.7673623898016169,
+        "nnls_rms_cm": 0.6593325033726721,
+        "original_slip_rms_cm": 0.7673623898016169,
+        "cgls_slip": [
+          0.0,
+          0.08762087617653332
+        ],
+        "nnls_slip": [
+          0.06864136470515576,
+          0.1891490299887527
+        ]
+      }
+    ]
+  },
+  {
+    "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/covariance/bayesian.cfg",
+    "points": 900,
+    "geometry": [
+      {
+        "model": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.6/run01.work/uniform/pso/best_uniform_full_precision.npy",
+        "weighted_chi2_program": 724.982067210748,
+        "weighted_chi2_nnls": 534.5081072876711,
+        "nnls_slip": [
+          0.2993994987271149,
+          0.49065168585774316
+        ]
+      },
+      {
+        "model": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform_full_precision.npy",
+        "weighted_chi2_program": 721.3650977104651,
+        "weighted_chi2_nnls": 617.0821999722787,
+        "nnls_slip": [
+          0.08490009349921333,
+          0.1664210855384163
+        ]
+      }
+    ]
+  }
+]
