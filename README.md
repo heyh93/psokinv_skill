@@ -2,7 +2,7 @@
 
 [中文](#中文)
 
-**Authors** Wanpeng Feng and Yuhao He
+**Authors** Yuhao He and Wanpeng Feng
 
 PSOKINV InSAR Inversion Skill runs a single-fault earthquake source inversion from co-registered, unwrapped interferograms and viewing-geometry grids. It estimates noise covariance on corrected grids before downsampling, runs separate PSO and Bayesian geometry branches, inverts distributed slip on both geometries, and exports LOS fits, residuals and fault-slip figures.
 
@@ -29,7 +29,7 @@ The 1.0 release updates the packaged documentation and citation metadata. The bu
 
 ## 中文
 
-**版本 1.0 · 作者** Wanpeng Feng、Yuhao He
+**版本 1.0 · 作者** Yuhao He、Wanpeng Feng
 
 PSOKINV InSAR 反演 skill 使用同一轨内已配准的解缠干涉图和观测几何网格开展单断层震源反演。程序在校正后的网格上先估计噪声协方差，再降采样，分别进行 PSO 和贝叶斯几何反演，在两套几何上求分布滑动，并输出 LOS 拟合、残差和断层滑动图。
 
