@@ -1,14 +1,14 @@
 {
   "alpha": 1,
   "result": "distributed/pso/slip_alpha_1",
-  "rms_m": 0.006276590155977166,
-  "roughness": 0.06094013081137513,
-  "patches": 306,
-  "max_slip_m": 0.5073862480940785,
-  "moment_nm": 9.890698875048568e+17,
-  "mw": 5.93015131990224,
-  "minimum_rms_m": 0.0062675917912409325,
-  "rms_cutoff_m": 0.006280126974823414,
+  "rms_m": 0.0054591053539016,
+  "roughness": 0.1266226397127325,
+  "patches": 182,
+  "max_slip_m": 0.5626709715862189,
+  "moment_nm": 1.4095275049484524e+18,
+  "mw": 6.032715703291206,
+  "minimum_rms_m": 0.0054520155307261585,
+  "rms_cutoff_m": 0.0054629195617876105,
   "eligible_alphas": [
     0.1,
     0.5,
@@ -18,5 +18,5 @@
   "branch": "pso",
   "background_mode": "disabled",
   "additional_background_subtracted": false,
-  "forward_verification_max_difference_m": 1.6634913932445095e-14
+  "forward_verification_max_difference_m": 5.329634303330444e-14
 }

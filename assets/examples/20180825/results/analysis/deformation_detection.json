@@ -1,0 +1,149 @@
+{
+  "parameters": {
+    "cell_km": 0.5,
+    "coherence_min": 0.3,
+    "min_valid_fraction": 0.3,
+    "scales_km": [
+      1.25,
+      2.5,
+      5.0
+    ],
+    "search_radius_km": 38,
+    "association_radius_km": 12,
+    "far_field_start_km": 48,
+    "seed_sigma": 4.5,
+    "grow_sigma": 2.2,
+    "min_seed_km2": 1.5,
+    "min_region_km2": 4,
+    "required_tracks": 2,
+    "track_tolerance_km": 4,
+    "close_gap_km": 1.5,
+    "flank_distance_km": 5,
+    "mask_buffer_km": 1,
+    "include_nearby_components_in_mask": true,
+    "event_location": [
+      46.24,
+      34.61
+    ]
+  },
+  "green_bounds_wsen": [
+    45.93199337725853,
+    34.44999417562124,
+    46.384463283232726,
+    34.78803464966086
+  ],
+  "automatic_box_wsen": [
+    45.92108935393216,
+    34.440979518886614,
+    46.395367306559095,
+    34.79704879259952
+  ],
+  "exclusion_bounds_wsen": [
+    45.92108935393216,
+    34.440979518886614,
+    46.395367306559095,
+    34.79704879259952
+  ],
+  "input_stage": "after preliminary long-wavelength correction",
+  "box_padding_km": 1.0,
+  "expanded_bounds_wsen": [
+    45.83385716759002,
+    34.36886178583111,
+    46.48259949290124,
+    34.869161454440984
+  ],
+  "window_padding_km": 8.0,
+  "initial_exclusion_bounds_wsen": [
+    45.99,
+    34.36,
+    46.49,
+    34.86
+  ],
+  "exclusion_source": "automatic",
+  "actual_crop_wsen": [
+    45.83385716759002,
+    34.36886178583111,
+    46.48259949290124,
+    34.869161454440984
+  ],
+  "footprint_area_km2": 873.25,
+  "shared_area_km2": 757.0,
+  "mask_area_km2": 1044.25,
+  "tracks": {
+    "T72": {
+      "candidate_area_km2": 631.25,
+      "phase_source": "preprocessing/detection_pass/T72/corrected.grd",
+      "calibration": [
+        {
+          "scale_km": 1.25,
+          "background_cells": 5802,
+          "background_median_cm": -0.0048749881163900124,
+          "background_mad_sigma_cm": 0.09166660675945842
+        },
+        {
+          "scale_km": 2.5,
+          "background_cells": 4918,
+          "background_median_cm": 0.004050801862735362,
+          "background_mad_sigma_cm": 0.11575658414805974
+        },
+        {
+          "scale_km": 5.0,
+          "background_cells": 3104,
+          "background_median_cm": 0.004303159331464267,
+          "background_mad_sigma_cm": 0.12798026606762566
+        }
+      ],
+      "uses_coherence": true
+    },
+    "T174": {
+      "candidate_area_km2": 461.0,
+      "phase_source": "preprocessing/detection_pass/T174/corrected.grd",
+      "calibration": [
+        {
+          "scale_km": 1.25,
+          "background_cells": 7737,
+          "background_median_cm": 0.004056338240179591,
+          "background_mad_sigma_cm": 0.09289102913552608
+        },
+        {
+          "scale_km": 2.5,
+          "background_cells": 6609,
+          "background_median_cm": 0.010498213653531846,
+          "background_mad_sigma_cm": 0.13289705299736448
+        },
+        {
+          "scale_km": 5.0,
+          "background_cells": 4257,
+          "background_median_cm": 0.024597536633902906,
+          "background_mad_sigma_cm": 0.13987978285181962
+        }
+      ],
+      "uses_coherence": true
+    },
+    "T6": {
+      "candidate_area_km2": 397.25,
+      "phase_source": "preprocessing/detection_pass/T6/corrected.grd",
+      "calibration": [
+        {
+          "scale_km": 1.25,
+          "background_cells": 6275,
+          "background_median_cm": 0.002379951713679218,
+          "background_mad_sigma_cm": 0.042561901781731235
+        },
+        {
+          "scale_km": 2.5,
+          "background_cells": 5317,
+          "background_median_cm": -0.004420666897434866,
+          "background_mad_sigma_cm": 0.06861296084003213
+        },
+        {
+          "scale_km": 5.0,
+          "background_cells": 3366,
+          "background_median_cm": 0.014220721224955317,
+          "background_mad_sigma_cm": 0.10743704564275472
+        }
+      ],
+      "uses_coherence": true
+    }
+  }
+}

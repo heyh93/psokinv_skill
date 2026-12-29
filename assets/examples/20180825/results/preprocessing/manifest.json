@@ -1,0 +1,704 @@
+{
+  "mode": "longwave",
+  "passes": 2,
+  "trend": "GMT N6r",
+  "processing_bounds": [
+    45.74,
+    34.11,
+    46.74,
+    35.11
+  ],
+  "initial_exclusion_bounds": [
+    45.99,
+    34.36,
+    46.49,
+    34.86
+  ],
+  "first_fit_half_width_deg": 0.5,
+  "window_padding_km": 8.0,
+  "second_fit_bounds": [
+    45.83385716759002,
+    34.36886178583111,
+    46.48259949290124,
+    34.869161454440984
+  ],
+  "deformation_bounds": [
+    45.92108935393216,
+    34.440979518886614,
+    46.395367306559095,
+    34.79704879259952
+  ],
+  "cut": "auto",
+  "covariance_sampling_bounds": [
+    45.83385716759002,
+    34.36886178583111,
+    46.48259949290124,
+    34.869161454440984
+  ],
+  "covariance_exclusion_bounds": [
+    45.92108935393216,
+    34.440979518886614,
+    46.395367306559095,
+    34.79704879259952
+  ],
+  "exclusion_source": "automatic",
+  "crop_bounds": [
+    45.83385716759002,
+    34.36886178583111,
+    46.48259949290124,
+    34.869161454440984
+  ],
+  "tracks": [
+    {
+      "track": "T72",
+      "input_bounds": [
+        44.252500000000005,
+        33.30750000000002,
+        46.57138888888889,
+        35.631944444444464
+      ],
+      "processing_bounds": [
+        45.74,
+        34.110000000000014,
+        46.57138888888889,
+        35.110000000000014
+      ],
+      "output_bounds": [
+        45.833888888888886,
+        34.368888888888904,
+        46.4825,
+        34.868888888888904
+      ],
+      "input_shape": [
+        8369,
+        8349
+      ],
+      "processing_shape": [
+        3601,
+        2994
+      ],
+      "output_shape": [
+        1801,
+        2336
+      ],
+      "cropped": true,
+      "covariance_phase": "data/T72.phs.grd",
+      "detection_pass": {
+        "command": [
+          "gmt",
+          "grdtrend",
+          "fit_input.grd",
+          "-N6r",
+          "-Wrobust_weights.grd",
+          "-Ttrend.grd",
+          "-Vi"
+        ],
+        "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/detection_pass/T72/weights.grd",
+        "fit_bounds_wsen": [
+          45.74,
+          34.11,
+          46.74,
+          35.11
+        ],
+        "fit_grid_bounds_wsen": [
+          45.74,
+          34.110000000000014,
+          46.57138888888889,
+          35.110000000000014
+        ],
+        "exclusion_bounds_wsen": [
+          45.99,
+          34.36,
+          46.49,
+          34.86
+        ],
+        "background_points": 5358743,
+        "background_before": {
+          "rms_rad": 2.443937927480964,
+          "std_rad": 2.3598925500126837,
+          "mean_rad": -0.6354051823636501
+        },
+        "background_after": {
+          "rms_rad": 1.537976407052596,
+          "std_rad": 1.5379756436403842,
+          "mean_rad": 0.0015323900804806903
+        },
+        "background_rms_rad_before": 2.443937927480964,
+        "background_rms_rad_after": 1.537976407052596,
+        "input_phase": "input/T72.phs.grd",
+        "corrected_phase": "preprocessing/detection_pass/T72/corrected.grd"
+      },
+      "shared_background_comparison": {
+        "bounds_wsen": [
+          45.83385716759002,
+          34.36886178583111,
+          46.48259949290124,
+          34.869161454440984
+        ],
+        "exclusion_bounds_wsen": [
+          45.92108935393216,
+          34.440979518886614,
+          46.395367306559095,
+          34.79704879259952
+        ],
+        "pixels": 1303770,
+        "raw": {
+          "rms_rad": 1.911276301366457,
+          "std_rad": 1.906412238807923,
+          "mean_rad": 0.13626986419750375
+        },
+        "pass1": {
+          "rms_rad": 1.7138158274675765,
+          "std_rad": 1.6872343521225768,
+          "mean_rad": 0.3006741284112792
+        },
+        "pass2": {
+          "rms_rad": 1.5065963462288927,
+          "std_rad": 1.5065886093700116,
+          "mean_rad": -0.0048283109660527575
+        },
+        "outside_second_fit_window": {
+          "pixels": 4365163,
+          "pass1": {
+            "rms_rad": 1.5394888880915327,
+            "std_rad": 1.5369556318204955,
+            "mean_rad": -0.08828036232687862
+          },
+          "pass2": {
+            "rms_rad": 1.891795060419624,
+            "std_rad": 1.8392104850307427,
+            "mean_rad": -0.4429371765623988
+          }
+        }
+      },
+      "longwave_passes": [
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass1/T72/weights.grd",
+          "fit_bounds_wsen": [
+            45.74,
+            34.11,
+            46.74,
+            35.11
+          ],
+          "fit_grid_bounds_wsen": [
+            45.74,
+            34.110000000000014,
+            46.57138888888889,
+            35.110000000000014
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 5668933,
+          "background_before": {
+            "rms_rad": 2.404139742383596,
+            "std_rad": 2.338839052929031,
+            "mean_rad": -0.5565247392545081
+          },
+          "background_after": {
+            "rms_rad": 1.5812841187775386,
+            "std_rad": 1.5812836834384498,
+            "mean_rad": 0.001173366688738262
+          },
+          "background_rms_rad_before": 2.404139742383596,
+          "background_rms_rad_after": 1.5812841187775386,
+          "pass_number": 1,
+          "input_phase": "input/T72.phs.grd",
+          "corrected_phase": "preprocessing/pass1/T72/corrected.grd"
+        },
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass2/T72/weights.grd",
+          "fit_bounds_wsen": [
+            45.83385716759002,
+            34.36886178583111,
+            46.48259949290124,
+            34.869161454440984
+          ],
+          "fit_grid_bounds_wsen": [
+            45.833888888888886,
+            34.368888888888904,
+            46.4825,
+            34.868888888888904
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 1303770,
+          "background_before": {
+            "rms_rad": 1.7138158274675765,
+            "std_rad": 1.6872343521225768,
+            "mean_rad": 0.3006741284112792
+          },
+          "background_after": {
+            "rms_rad": 1.5065963462288927,
+            "std_rad": 1.5065886093700116,
+            "mean_rad": -0.0048283109660527575
+          },
+          "background_rms_rad_before": 1.7138158274675765,
+          "background_rms_rad_after": 1.5065963462288927,
+          "pass_number": 2,
+          "input_phase": "preprocessing/pass1/T72/corrected.grd",
+          "corrected_phase": "preprocessing/pass2/T72/corrected.grd"
+        }
+      ]
+    },
+    {
+      "track": "T174",
+      "input_bounds": [
+        45.41166666666667,
+        33.66944444444446,
+        46.735,
+        35.49500000000001
+      ],
+      "processing_bounds": [
+        45.74,
+        34.110000000000014,
+        46.735,
+        35.11000000000001
+      ],
+      "output_bounds": [
+        45.833888888888886,
+        34.3688888888889,
+        46.482499999999995,
+        34.8688888888889
+      ],
+      "input_shape": [
+        6573,
+        4765
+      ],
+      "processing_shape": [
+        3601,
+        3583
+      ],
+      "output_shape": [
+        1801,
+        2336
+      ],
+      "cropped": true,
+      "covariance_phase": "data/T174.phs.grd",
+      "detection_pass": {
+        "command": [
+          "gmt",
+          "grdtrend",
+          "fit_input.grd",
+          "-N6r",
+          "-Wrobust_weights.grd",
+          "-Ttrend.grd",
+          "-Vi"
+        ],
+        "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/detection_pass/T174/weights.grd",
+        "fit_bounds_wsen": [
+          45.74,
+          34.11,
+          46.74,
+          35.11
+        ],
+        "fit_grid_bounds_wsen": [
+          45.74,
+          34.110000000000014,
+          46.735,
+          35.11000000000001
+        ],
+        "exclusion_bounds_wsen": [
+          45.99,
+          34.36,
+          46.49,
+          34.86
+        ],
+        "background_points": 7275615,
+        "background_before": {
+          "rms_rad": 14.82800359390294,
+          "std_rad": 2.2203836947952906,
+          "mean_rad": -14.660818081835874
+        },
+        "background_after": {
+          "rms_rad": 1.8261343887040666,
+          "std_rad": 1.8259164660687193,
+          "mean_rad": 0.028211071349639343
+        },
+        "background_rms_rad_before": 14.82800359390294,
+        "background_rms_rad_after": 1.8261343887040666,
+        "input_phase": "input/T174.phs.grd",
+        "corrected_phase": "preprocessing/detection_pass/T174/corrected.grd"
+      },
+      "shared_background_comparison": {
+        "bounds_wsen": [
+          45.83385716759002,
+          34.36886178583111,
+          46.48259949290124,
+          34.869161454440984
+        ],
+        "exclusion_bounds_wsen": [
+          45.92108935393216,
+          34.440979518886614,
+          46.395367306559095,
+          34.79704879259952
+        ],
+        "pixels": 2007614,
+        "raw": {
+          "rms_rad": 13.999060021066656,
+          "std_rad": 1.5853757484505266,
+          "mean_rad": -13.908999432369377
+        },
+        "pass1": {
+          "rms_rad": 1.1487938716956152,
+          "std_rad": 1.148506130318301,
+          "mean_rad": -0.02571046998176149
+        },
+        "pass2": {
+          "rms_rad": 1.022513311445373,
+          "std_rad": 1.0224674769234048,
+          "mean_rad": 0.009681462537712614
+        },
+        "outside_second_fit_window": {
+          "pixels": 6317797,
+          "pass1": {
+            "rms_rad": 1.9233034262101334,
+            "std_rad": 1.9227651480138932,
+            "mean_rad": 0.04550005334886729
+          },
+          "pass2": {
+            "rms_rad": 2.1660350188049757,
+            "std_rad": 2.149048285048618,
+            "mean_rad": -0.27073819682317957
+          }
+        }
+      },
+      "longwave_passes": [
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass1/T174/weights.grd",
+          "fit_bounds_wsen": [
+            45.74,
+            34.11,
+            46.74,
+            35.11
+          ],
+          "fit_grid_bounds_wsen": [
+            45.74,
+            34.110000000000014,
+            46.735,
+            35.11000000000001
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 8325411,
+          "background_before": {
+            "rms_rad": 14.740454014595139,
+            "std_rad": 2.195261779545987,
+            "mean_rad": -14.576069781517187
+          },
+          "background_after": {
+            "rms_rad": 1.7678597590453806,
+            "std_rad": 1.767632779789346,
+            "mean_rad": 0.02832813912314354
+          },
+          "background_rms_rad_before": 14.740454014595139,
+          "background_rms_rad_after": 1.7678597590453806,
+          "pass_number": 1,
+          "input_phase": "input/T174.phs.grd",
+          "corrected_phase": "preprocessing/pass1/T174/corrected.grd"
+        },
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass2/T174/weights.grd",
+          "fit_bounds_wsen": [
+            45.83385716759002,
+            34.36886178583111,
+            46.48259949290124,
+            34.869161454440984
+          ],
+          "fit_grid_bounds_wsen": [
+            45.833888888888886,
+            34.3688888888889,
+            46.482499999999995,
+            34.8688888888889
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 2007614,
+          "background_before": {
+            "rms_rad": 1.1487938716956152,
+            "std_rad": 1.148506130318301,
+            "mean_rad": -0.02571046998176149
+          },
+          "background_after": {
+            "rms_rad": 1.022513311445373,
+            "std_rad": 1.0224674769234048,
+            "mean_rad": 0.009681462537712614
+          },
+          "background_rms_rad_before": 1.1487938716956152,
+          "background_rms_rad_after": 1.022513311445373,
+          "pass_number": 2,
+          "input_phase": "preprocessing/pass1/T174/corrected.grd",
+          "corrected_phase": "preprocessing/pass2/T174/corrected.grd"
+        }
+      ]
+    },
+    {
+      "track": "T6",
+      "input_bounds": [
+        45.36277777777777,
+        33.59138888888891,
+        46.55055555555555,
+        35.39055555555557
+      ],
+      "processing_bounds": [
+        45.739999999999995,
+        34.110000000000014,
+        46.55055555555555,
+        35.110000000000014
+      ],
+      "output_bounds": [
+        45.83388888888888,
+        34.368888888888904,
+        46.48249999999999,
+        34.868888888888904
+      ],
+      "input_shape": [
+        6478,
+        4277
+      ],
+      "processing_shape": [
+        3601,
+        2919
+      ],
+      "output_shape": [
+        1801,
+        2336
+      ],
+      "cropped": true,
+      "covariance_phase": "data/T6.phs.grd",
+      "detection_pass": {
+        "command": [
+          "gmt",
+          "grdtrend",
+          "fit_input.grd",
+          "-N6r",
+          "-Wrobust_weights.grd",
+          "-Ttrend.grd",
+          "-Vi"
+        ],
+        "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/detection_pass/T6/weights.grd",
+        "fit_bounds_wsen": [
+          45.74,
+          34.11,
+          46.74,
+          35.11
+        ],
+        "fit_grid_bounds_wsen": [
+          45.739999999999995,
+          34.110000000000014,
+          46.55055555555555,
+          35.110000000000014
+        ],
+        "exclusion_bounds_wsen": [
+          45.99,
+          34.36,
+          46.49,
+          34.86
+        ],
+        "background_points": 5898033,
+        "background_before": {
+          "rms_rad": 11.236780475848217,
+          "std_rad": 2.0554323305621196,
+          "mean_rad": -11.047191199435431
+        },
+        "background_after": {
+          "rms_rad": 0.9358922282637409,
+          "std_rad": 0.9358922282636266,
+          "mean_rad": 4.623926627466972e-07
+        },
+        "background_rms_rad_before": 11.236780475848217,
+        "background_rms_rad_after": 0.9358922282637409,
+        "input_phase": "input/T6.phs.grd",
+        "corrected_phase": "preprocessing/detection_pass/T6/corrected.grd"
+      },
+      "shared_background_comparison": {
+        "bounds_wsen": [
+          45.83385716759002,
+          34.36886178583111,
+          46.48259949290124,
+          34.869161454440984
+        ],
+        "exclusion_bounds_wsen": [
+          45.92108935393216,
+          34.440979518886614,
+          46.395367306559095,
+          34.79704879259952
+        ],
+        "pixels": 1536051,
+        "raw": {
+          "rms_rad": 10.509559571428259,
+          "std_rad": 1.5825413985134906,
+          "mean_rad": -10.389725939955794
+        },
+        "pass1": {
+          "rms_rad": 0.8489600553656786,
+          "std_rad": 0.8483063495230042,
+          "mean_rad": 0.03330935252223838
+        },
+        "pass2": {
+          "rms_rad": 0.6623583866939626,
+          "std_rad": 0.6623583866939626,
+          "mean_rad": -5.63295636591466e-10
+        },
+        "outside_second_fit_window": {
+          "pixels": 4873886,
+          "pass1": {
+            "rms_rad": 0.9353070805600462,
+            "std_rad": 0.9352481599769001,
+            "mean_rad": -0.01049829536540986
+          },
+          "pass2": {
+            "rms_rad": 1.5858082904812034,
+            "std_rad": 1.5214811276231175,
+            "mean_rad": 0.4470828921414956
+          }
+        }
+      },
+      "longwave_passes": [
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass1/T6/weights.grd",
+          "fit_bounds_wsen": [
+            45.74,
+            34.11,
+            46.74,
+            35.11
+          ],
+          "fit_grid_bounds_wsen": [
+            45.739999999999995,
+            34.110000000000014,
+            46.55055555555555,
+            35.110000000000014
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 6409937,
+          "background_before": {
+            "rms_rad": 11.17337040560899,
+            "std_rad": 2.0599568998813838,
+            "mean_rad": -10.981838816499263
+          },
+          "background_after": {
+            "rms_rad": 0.9153576091999498,
+            "std_rad": 0.9153576091998578,
+            "mean_rad": -4.103869038367694e-07
+          },
+          "background_rms_rad_before": 11.17337040560899,
+          "background_rms_rad_after": 0.9153576091999498,
+          "pass_number": 1,
+          "input_phase": "input/T6.phs.grd",
+          "corrected_phase": "preprocessing/pass1/T6/corrected.grd"
+        },
+        {
+          "command": [
+            "gmt",
+            "grdtrend",
+            "fit_input.grd",
+            "-N6r",
+            "-Wrobust_weights.grd",
+            "-Ttrend.grd",
+            "-Vi"
+          ],
+          "weights_grid": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/preprocessing/pass2/T6/weights.grd",
+          "fit_bounds_wsen": [
+            45.83385716759002,
+            34.36886178583111,
+            46.48259949290124,
+            34.869161454440984
+          ],
+          "fit_grid_bounds_wsen": [
+            45.83388888888888,
+            34.368888888888904,
+            46.48249999999999,
+            34.868888888888904
+          ],
+          "exclusion_bounds_wsen": [
+            45.92108935393216,
+            34.440979518886614,
+            46.395367306559095,
+            34.79704879259952
+          ],
+          "background_points": 1536051,
+          "background_before": {
+            "rms_rad": 0.8489600553656786,
+            "std_rad": 0.8483063495230042,
+            "mean_rad": 0.03330935252223838
+          },
+          "background_after": {
+            "rms_rad": 0.6623583866939626,
+            "std_rad": 0.6623583866939626,
+            "mean_rad": -5.63295636591466e-10
+          },
+          "background_rms_rad_before": 0.8489600553656786,
+          "background_rms_rad_after": 0.6623583866939626,
+          "pass_number": 2,
+          "input_phase": "preprocessing/pass1/T6/corrected.grd",
+          "corrected_phase": "preprocessing/pass2/T6/corrected.grd"
+        }
+      ]
+    }
+  ]
+}

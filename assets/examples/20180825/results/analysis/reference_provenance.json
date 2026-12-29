@@ -1,8 +1,9 @@
 {
-  "run": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work",
+  "run": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work",
   "stages": {
     "preprocess": "complete",
     "covariance": "complete",
+    "preview": "complete",
     "downsample": "complete",
     "uniform": "complete",
     "bayesian": "complete",
@@ -11,8 +12,6 @@
     "report": "complete",
     "finalize": "complete"
   },
-  "report_sha256": "c34411120d81934dac2f04654e54ddb0ee3695a6cde688308a1c85aad0a236b5",
-  "selection_sha256": "ac67479a98b6ce639fc2f63f10c1ba8a0746d7e1f82ea7c27e0a7324c3ac7e4d",
-  "source_report_sha256": "39bb3403b4559b487ef41188954f1b2fb8816d4852c7a1ec15e5fd2ad84d6361",
-  "report_documentation_version": "1.0"
+  "report_sha256": "e6e27aacff40119414369598a3d3a54bbb3e7662083435176a9f4dcd486760da",
+  "selection_sha256": "f6c009d4aaf5b5326f8f187d28204f6b0ac0c45a099907b8f1e92001d7a7431a"
 }

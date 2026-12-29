@@ -1116,7 +1116,7 @@ def write_mod_files(inv, tf, ni, moddir=None, log=None):
 
 
 def run(cfgfile, seed=20261107, budget_sec=None, outdir=None, batch=64,
-        restarts=None, tag='', moddir=None, overrides=None):
+        restarts=None, tag='', moddir=None, overrides=None, inversion=None):
     """Run the full PSOKINV inversion. Returns 0 on success, 2 if the
     time budget ran out (checkpoint written; re-run to continue)."""
     cfgdir = os.path.dirname(os.path.abspath(cfgfile))
@@ -1141,7 +1141,7 @@ def run(cfgfile, seed=20261107, budget_sec=None, outdir=None, batch=64,
     outbase = os.path.splitext(os.path.basename(info['outpsoksar']))[0]
     outmat = os.path.splitext(os.path.basename(info['outmatf']))[0]
     ckpt_path = os.path.join(savedir, '%s%s_ckpt.pkl' % (outbase, tag))
-    inv = Inversion(info, cfgdir, batch=batch)
+    inv = Inversion(info, cfgdir, batch=batch) if inversion is None else inversion
     npara = len(inv.index)
     # ---- run log (console + <savedir>/<outbase>.log) ----
     import pslog
@@ -1238,6 +1238,7 @@ def run(cfgfile, seed=20261107, budget_sec=None, outdir=None, batch=64,
         np.savez(os.path.join(savedir, '%s%s_summary.npz' % (outmat, tag)),
                  outfpara=np.array([r['tfpara'] for r in results]),
                  outstd=outstd,
+                 objective=np.array([r['fvalsimp'] for r in results]),
                  fpara=inv.fpara0,
                  cinput=np.array(info['insfile'], object))
         try:

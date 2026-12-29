@@ -3,18 +3,18 @@
   "per_track": [
     {
       "track": "T72",
-      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg",
-      "sha256": "781598feee9455af76b95be58a4c2eec451b5fc4164143ffbf9ebd6b35b34263"
+      "config": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T72.cfg",
+      "sha256": "0ad66aa3011d91808a9164acd1fb4dc193920ae8e1968b50630cc713cf58c178"
     },
     {
       "track": "T174",
-      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg",
-      "sha256": "fb1cf9862b3323507b8de087fc2be729827006d0bd1d6a7905616f18f2f73d96"
+      "config": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T174.cfg",
+      "sha256": "3f2dcbcd02e810adb3b1abab8bada58869772c50f7655c53af24f37a00653c34"
     },
     {
       "track": "T6",
-      "config": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg",
-      "sha256": "4d99d81a340d7a5ec3125cad8a4534b11089bb9b04b545179ebde5363dd2d80f"
+      "config": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T6.cfg",
+      "sha256": "9a49b57799e4258a399c6b07987ead091c93610f92a384386ec065c6eb51e6f2"
     }
   ],
   "reason": "Tracks may have distinct native-lattice offsets; execute individual configs"

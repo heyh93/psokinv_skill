@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Per-track noise covariance and validated profile-posterior extension workflow.
 
-The two collected extension modules and the original forward/BVLS code are
-unchanged. This adapter fixes sampler scheduling, whitening/model export and
-diagnostics; it does not claim a fully marginalized slip posterior.
+The geometry branches share covariance whitening and the same profile slip
+solve. The Bayesian branch also adds complementary-ensemble sampling and
+diagnostics for the profile posterior.
 """
 from pathlib import Path
 import argparse
@@ -18,6 +18,7 @@ import numpy as np
 from scipy.linalg import block_diag
 from scipy.optimize import minimize
 from psokinv_workflow import BAYES_DEFAULT_BURNIN, BAYES_DEFAULT_STEPS
+from workflow_options import strike_search_angle
 
 
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8'))
@@ -82,40 +83,26 @@ def covariance(root):
     """Fit each native-grid noise model immediately after long-wave correction."""
     _, V, _, _ = modules(root)
     from pdsm import ll2utm, read_nc_grid
-    from preprocess_grids import event_location, rectangles
-    from pyproj import Geod
+    from preprocess_grids import box_mask
 
     case = read(root/'case.json')
     settings = case.get('bayesian', {})
-    pre = case['preprocessing']
-    bounds = pre.get('deformation_bounds')
-    radius = settings.get('noise_exclusion_radius_km')
-    if bounds is None and (pre['mode'] == 'longwave' or radius is None):
-        bounds, _ = rectangles(case, pre)
-    lon, lat = event_location(case)
-    geod = Geod(ellps='WGS84')
+    pre = read(root/'preprocessing/manifest.json')
+    bounds = pre['covariance_sampling_bounds']
+    exclusion = pre['covariance_exclusion_bounds']
+    phase_sources = {t['track']: t['covariance_phase'] for t in pre['tracks']}
     out = root/'covariance'
     out.mkdir(exist_ok=True)
     tracks = []
     for i, track in enumerate(case['tracks']):
         name = track['name']
-        phase_path = root/'data'/f'{name}.phs.grd'
+        phase_path = root/phase_sources[name]
         phase, (x, y) = read_nc_grid(phase_path)
-        valid = np.isfinite(phase)
-        if bounds is not None:
-            west, south, east, north = bounds
-            valid &= ~((y[:, None] >= south) & (y[:, None] <= north)
-                       & (x >= west) & (x <= east))
-        if radius is not None:
-            # The bounding box limits geodesic distance evaluation to nearby pixels.
-            in_y = np.flatnonzero(abs(y-lat) < radius/100)
-            in_x = np.flatnonzero(abs(x-lon) < radius/(100*max(np.cos(np.radians(lat)), .01)))
-            xx, yy = np.meshgrid(x[in_x], y[in_y])
-            _, _, distance = geod.inv(np.full(xx.shape, lon), np.full(yy.shape, lat), xx, yy)
-            valid[np.ix_(in_y, in_x)] &= distance >= radius*1000
+        valid = np.isfinite(phase) & box_mask(x, y, bounds) & ~box_mask(x, y, exclusion)
         total = int(valid.sum())
         if total < 50:
-            raise ValueError(f'{name}: fewer than 50 usable native far-field pixels; review the exclusion area')
+            raise ValueError(f'{name}: fewer than 50 usable native VCM pixels inside the sampling box '
+                             'and outside the detected deformation box')
         seed = settings.get('covariance_seed', 20261208) + i
         rr, cc = noise_pixels(valid, settings.get('max_noise_points_per_track', 1000), seed)
         e, n = ll2utm(x[cc], y[rr], case['utm_zone'])
@@ -127,16 +114,16 @@ def covariance(root):
         target = out/f'{name}_native_vcm.npz'
         np.savez_compressed(target, **fit, lon=x[cc], lat=y[rr], row0=rr, col0=cc)
         V.plot_variogram(fit, str(out/f'{name}_variogram'))
-        tracks.append(dict(track=name, native_far_field_pixels=total, noise_points=len(rr),
+        tracks.append(dict(track=name, phase_source=phase_sources[name], native_far_field_pixels=total, noise_points=len(rr),
                            phase_sha256=digest(phase_path), native_vcm_sha256=digest(target),
                            correlated_std_m=float(np.sqrt(fit['sigma_s2'])),
                            nugget_std_m=float(np.sqrt(fit['sigma_n2'])),
                            correlation_length_km=float(fit['a']), sill_m2=float(fit['sill'])))
         print('NATIVE_VCM', tracks[-1], flush=True)
     write(out/'native_manifest.json', dict(
-        noise_source='corrected native-grid LOS outside deformation mask, before inversion downsampling',
+        noise_source='corrected native-grid LOS inside the expanded window and outside the detected deformation box',
         covariance_model='exponential spatial component plus independent nugget',
-        exclusion_bounds=bounds, exclusion_center_lonlat=[lon, lat], exclusion_radius_km=radius,
+        sampling_bounds=bounds, exclusion_bounds=exclusion,
         tracks=tracks))
 
 
@@ -176,7 +163,7 @@ def quad_covariance(root, name, indices, data, case, sigma_s2, a, sigma_n2):
 
 
 def bind_vcm(root):
-    """Apply the stored native-grid covariance models to the Bayesian observations."""
+    """Bind both geometry branches to one ordered, spatially selected VCM subset."""
     _, V, _, _ = modules(root)
     c = read(root/'case.json')
     out = root/'covariance'
@@ -192,7 +179,7 @@ def bind_vcm(root):
         native_vcm = out/f'{name}_native_vcm.npz'
         model = models[name]
         if (digest(native_vcm) != model['native_vcm_sha256'] or
-                digest(root/'data'/f'{name}.phs.grd') != model['phase_sha256']):
+                digest(root/model['phase_source']) != model['phase_sha256']):
             raise ValueError(f'{name}: native VCM or source phase changed after estimation')
         idx = spatial_indices(data[:, :2], cap)
         points = data[idx]
@@ -219,33 +206,87 @@ def bind_vcm(root):
     cfg = (root/'configs/uniform.cfg').read_text(encoding='utf-8')
     for row in sample:
         cfg = cfg.replace(row['path'], str(out/f"{row['track']}.inp"))
-    (out/'bayesian.cfg').write_text(cfg, encoding='utf-8')
+    (out/'geometry.cfg').write_text(cfg, encoding='utf-8')
     write(out/'manifest.json', dict(tracks=manifests, cross_track_covariance='zero; independent tracks',
         sampling=c['sampling']['algorithm'], noise_source=native['noise_source'],
         native_manifest_sha256=digest(native_path), points=sum(r['subset_points'] for r in manifests),
-        joint_vcm_sha256=digest(out/'joint_vcm.npz'), config_sha256=digest(out/'bayesian.cfg')))
+        joint_vcm_sha256=digest(out/'joint_vcm.npz'), config_sha256=digest(out/'geometry.cfg')))
+
+
+def bounded_slip_batch(designs, observations, lower, upper):
+    """Solve box-constrained least squares for a batch of two-column designs."""
+    coefficients = np.full((len(designs), 2), np.nan)
+    residual_norms = np.full(len(designs), np.inf)
+    indices = np.flatnonzero(np.isfinite(designs).all(axis=(1, 2)))
+    if not indices.size:
+        return coefficients, residual_norms
+
+    # QR reduces each fit to two rows while preserving the constrained minimum.
+    orthogonal, triangular = np.linalg.qr(designs[indices], mode='reduced')
+    full_rank = np.linalg.matrix_rank(triangular) == 2
+    if not full_rank.any():
+        return coefficients, residual_norms
+    indices = indices[full_rank]
+    triangular = triangular[full_rank]
+    projected = orthogonal[full_rank].swapaxes(1, 2) @ observations
+    solution = np.linalg.solve(triangular, projected[..., None])[..., 0]
+
+    outside = np.any((solution < lower) | (solution > upper), axis=1)
+    if outside.any():
+        design = triangular[outside]
+        data = projected[outside]
+        edges = np.empty((len(design), 4, 2))
+        for fixed_column in range(2):
+            free_column = 1 - fixed_column
+            free_vector = design[:, :, free_column]
+            free_norm_sq = np.einsum('ni,ni->n', free_vector, free_vector)
+            for side, limit in enumerate((lower, upper)):
+                edge = edges[:, 2 * fixed_column + side, :]
+                edge[:, fixed_column] = limit[fixed_column]
+                remaining = data - design[:, :, fixed_column] * limit[fixed_column]
+                free = np.einsum('ni,ni->n', free_vector, remaining) / free_norm_sq
+                edge[:, free_column] = np.clip(free, lower[free_column], upper[free_column])
+        # Clipping the free coefficient includes the corners of the box.
+        errors = np.linalg.norm(edges @ design.swapaxes(1, 2) - data[:, None, :], axis=2)
+        solution[outside] = edges[np.arange(len(edges)), errors.argmin(axis=1)]
+
+    coefficients[indices] = solution
+    predicted = (designs[indices] @ solution[..., None])[..., 0]
+    residual_norms[indices] = np.linalg.norm(predicted - observations, axis=1)
+    return coefficients, residual_norms
 
 
 def adapter_class(B,P):
-    class ValidatedBayes(B.BayesInversion):
+    class WeightedGeometry(B.BayesInversion):
         """Same GLS equations, BLAS whitening and correct batch filtering/export."""
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            if self.nf == 1 and np.array_equal(self.rakecons[0], [-180, 180]):
+                # ±180° are the same Green column. Signed strike/dip slip spans all rakes.
+                self.rakecons[0] = [0, 90]
+                self.lb[:2] = -self.ub[:2]
+
         def set_vcm(self,W):
             W=np.asarray(W,float)
             if W.shape!=(len(self.D),len(self.D)) or not np.isfinite(W).all():
                 raise ValueError('Whitening must be finite square and match observation ordering')
             super().set_vcm(W);self.Dw=self.W@self.D
 
-        def _lsq_vobj(self,A3,tf):
-            if self.W is None:return super()._lsq_vobj(A3,tf)
-            n,md,S=A3.shape
-            A=(self.W@A3.reshape(n,-1)).reshape(n,md,S)
-            AA=np.einsum('nks,nls->kls',A,A);DD=np.einsum('nms,n->ms',A,self.Dw)
-            values=np.full(S,np.inf)
-            for s in range(S):
-                if not np.isfinite(AA[:,:,s]).all() or np.linalg.matrix_rank(AA[:,:,s])<self.m:continue
-                coeff,_,_=P.cgls_bvls(AA[:,:,s],DD[:,s],self.lb,self.ub)
-                values[s]=np.linalg.norm(self.Dw-A[:,:,s]@coeff)
-            return values
+        def x2fpara(self, X):
+            faults = super().x2fpara(X)
+            faults[..., 2] %= 360
+            return faults
+
+        def solve_weighted_slip(self, greens):
+            observations, _, _ = greens.shape
+            whitened = (self.W @ greens.reshape(observations, -1)).reshape(greens.shape)
+            return bounded_slip_batch(whitened.transpose(2, 0, 1), self.Dw, self.lb, self.ub)
+
+        def _lsq_vobj(self, A3, tf):
+            if self.W is None:
+                return super()._lsq_vobj(A3, tf)
+            _, residual_norms = self.solve_weighted_slip(A3)
+            return residual_norms
 
         def log_prob(self,X,sigma):
             X=np.atleast_2d(np.asarray(X,float));out=np.full(len(X),-np.inf)
@@ -257,18 +298,33 @@ def adapter_class(B,P):
 
         def final_gls_model(self,x):
             tf=self.x2fpara(np.asarray(x)[None,:])[0]
-            A=self._green_cols(tf[None,:,:])[:,:,0]
-            Aw=self.W@A if self.W is not None else A
-            D=self.Dw if self.W is not None else self.D
-            coeff,_,_=P.cgls_bvls(Aw.T@Aw,Aw.T@D,self.lb,self.ub)
+            greens = self._green_cols(tf[None, :, :])
+            if self.W is None:
+                design = greens[:, :, 0]
+                coeff, _, _ = P.cgls_bvls(design.T @ design, design.T @ self.D, self.lb, self.ub)
+                residual_norm = np.linalg.norm(design @ coeff - self.D)
+            else:
+                coefficients, residual_norms = self.solve_weighted_slip(greens)
+                coeff, residual_norm = coefficients[0], residual_norms[0]
+                if not np.isfinite(residual_norm):
+                    raise ValueError('Cannot export a geometry with a degenerate slip fit')
             tf[:,7:10]=0
             tf[:,7]=coeff[:self.nf]*np.cos(np.deg2rad(self.rakecons[:,0]))
             tf[:,8]=coeff[:self.nf]*np.sin(np.deg2rad(self.rakecons[:,0]))
             for j,k in enumerate(self.free):
                 tf[k,7]+=coeff[self.nf+j]*np.cos(np.deg2rad(self.rakecons[k,1]))
                 tf[k,8]+=coeff[self.nf+j]*np.sin(np.deg2rad(self.rakecons[k,1]))
-            return tf,float(np.sum((D-Aw@coeff)**2))
-    return ValidatedBayes
+            return tf, float(residual_norm**2)
+
+        def final_model(self, x):
+            """Return the GLS slip model and unweighted RMS on the VCM subset."""
+            tf, chi2 = self.final_gls_model(x)
+            if not np.isclose(chi2, self.obj_one(x)**2, rtol=1e-10, atol=1e-6):
+                raise ValueError('Exported GLS slip differs from profile objective')
+            rms = float(np.sqrt(np.mean((self.D-prediction(P, tf, self.input, self.alpha))**2)))
+            return tf, np.zeros(0), rms, rms
+
+    return WeightedGeometry
 
 
 def sampler_class(B):
@@ -319,9 +375,8 @@ def diagnostics(chains):
         caveat='Ensemble walkers are dependent; ESS is approximate. Multi-mode coverage and fixed covariance uncertainty are not established.')
 
 
-def sample(root):
-    B,V,U,P=modules(root)
-    c=read(root/'case.json');b=c['bayesian'];cov=root/'covariance';out=root/'bayesian';out.mkdir(exist_ok=True)
+def load_geometry_problem(root, B, U, P, batch, config):
+    cov = root/'covariance'
     manifest=read(cov/'manifest.json')
     for record in manifest['tracks']:
         track=record['track']
@@ -329,17 +384,36 @@ def sample(root):
             raise ValueError('VCM/subset changed after preparation: '+track)
     if digest(cov/'native_manifest.json') != manifest['native_manifest_sha256']:
         raise ValueError('Native VCM manifest changed after binding')
-    if digest(cov/'joint_vcm.npz')!=manifest['joint_vcm_sha256'] or digest(cov/'bayesian.cfg')!=manifest['config_sha256']:
-        raise ValueError('Joint covariance or Bayesian config changed')
-    inv=adapter_class(B,P)(U.read_config(str(cov/'bayesian.cfg')),str(cov),batch=b.get('nwalkers',40))
+    if digest(cov/'joint_vcm.npz')!=manifest['joint_vcm_sha256'] or digest(config)!=manifest['config_sha256']:
+        raise ValueError('Joint covariance or weighted geometry config changed')
+    inv=adapter_class(B,P)(U.read_config(str(config)),str(config.parent),batch=batch)
     expected=np.vstack([np.loadtxt(cov/f'{r["track"]}.inp',ndmin=2) for r in manifest['tracks']])
-    if not np.array_equal(inv.input,expected):raise ValueError('Bayesian observation order differs from the VCM order')
-    inv.set_vcm(np.load(cov/'joint_vcm.npz')['W'])
-    if inv.nf!=1 or inv.dm or np.any(inv.info['mwcoinfo'][:,3]!=0):
-        raise ValueError('Bayesian adapter supports one fault, background off, magnitude constraint off')
+    if not np.array_equal(inv.input,expected):raise ValueError('Geometry observation order differs from the VCM order')
+    with np.load(cov/'joint_vcm.npz') as joint:
+        inv.set_vcm(joint['W'])
+    if inv.nf != 1 or inv.m != 2 or inv.dm or np.any(inv.info['mwcoinfo'][:, 3] != 0):
+        raise ValueError('Weighted geometry requires one fault, two slip coefficients, and no background or magnitude constraint')
+    return inv
+
+
+def pso(root, search_dir, seed, batch):
+    B, _, U, P = modules(root)
+    config = search_dir/'geometry.cfg'
+    inv = load_geometry_problem(root, B, U, P, batch, config)
+    return U.run(str(config), seed=seed, batch=batch, outdir=str(search_dir/'result'),
+                 moddir=str(search_dir/'mod'), inversion=inv)
+
+
+def sample(root):
+    B,V,U,P=modules(root)
+    c=read(root/'case.json');b=c['bayesian'];out=root/'bayesian';out.mkdir(exist_ok=True)
+    inv = load_geometry_problem(root, B, U, P, b.get('nwalkers', 40), root/'covariance/geometry.cfg')
     base=np.load(root/'uniform/pso/best_uniform_full_precision.npy')
     start=base.ravel(order='F')[inv.index]
     lb,ub=inv.scale.T;span=ub-lb
+    labels = B.param_labels(inv)
+    strike = labels.index('strike(deg)')
+    start[strike] = strike_search_angle(start[strike], lb[strike], ub[strike])
     def cost(z):return float(inv.obj_batch((lb+np.asarray(z)*span)[None,:])[0]**2)
     z0=(start-lb)/span
     optima=[]
@@ -390,23 +464,28 @@ def sample(root):
     full=np.vstack([np.loadtxt(row['path'],ndmin=2) for row in read(root/'analysis/sampling.json')['samples']])
     pred=prediction(P,f,full,inv.alpha);rms=float(np.sqrt(np.mean((full[:,2]-pred)**2)))
     pso_pred=prediction(P,base,inv.input,inv.alpha);pso_chi=float(np.sum((inv.W@(inv.D-pso_pred))**2))
-    # Refit the P(S)O geometry with GLS slip for a fair weighted geometry comparison.
+    # Verify that both branches profile the same slip objective at the PSO geometry.
     _,pso_geom_chi=inv.final_gls_model(start)
+    pso_summary=read(root/'uniform/pso/best_uniform.json')
+    if not np.allclose([pso_chi, pso_geom_chi], pso_summary['weighted_chi2'], rtol=1e-9, atol=1e-6):
+        raise ValueError('PSO slip or weighted objective differs from the shared GLS calculation')
     diag=diagnostics(post)
     diag['acceptance_by_ensemble']=[float(a[burn:].mean()) for a in acceptances]
     values = flat.copy()
-    labels = B.param_labels(inv)
-    strike = labels.index('strike(deg)')
     strike_reference = None
-    if span[strike] >= 360 and np.ptp(values[:, strike]) > 180:
+    if ub[strike] > 360 or (span[strike] >= 360 and np.ptp(values[:, strike]) > 180):
         strike_reference = float(xmap[strike])
         values[:, strike] = strike_reference + (values[:, strike]-strike_reference+180)%360-180
+        values[:, strike] -= strike_reference - strike_reference % 360
+    displayed_map = xmap.copy()
+    displayed_map[strike] %= 360
     percentile = np.percentile(values, [2.5, 16, 50, 84, 97.5], axis=0)
     result=dict(method='VCM Gaussian profile likelihood with fixed plug-in covariance and uniform box geometry prior',
         sampler='two-half complementary affine-invariant stretch move; unchanged extension base class',
         subset_points=len(inv.D),full_sample_points=len(full),full_sample_rms_m=rms,weighted_chi2=chi2,
         baseline_pso_same_subset_chi2=pso_chi,baseline_pso_geometry_gls_chi2=pso_geom_chi,
-        map_geometry=xmap.tolist(), parameter_labels=labels, strike_quantile_reference_deg=strike_reference,
+        map_geometry=displayed_map.tolist(), parameter_labels=labels,
+        strike_quantile_reference_deg=None if strike_reference is None else strike_reference % 360,
         parameter_quantiles={label:dict(zip(['p2_5','p16','median','p84','p97_5'],percentile[:,k].tolist())) for k,label in enumerate(B.param_labels(inv))},
         diagnostics=diag,noise_hyperparameters_sampled=False,slip_parameters_sampled=False,
         posterior_scope='Local initialization around weighted MAP; fixed-covariance profile pseudo-posterior, not full slip marginalization',
@@ -414,7 +493,7 @@ def sample(root):
         source_extensions={name:digest(root/'runtime/extensions'/name) for name in ['insar_vcm.py','psokinv_bayes.py']})
     write(out/'result.json',result);np.savez_compressed(out/'posterior.npz',chain=chains,lnprob=lnps,flat=flat,flat_lnp=flatlp,labels=B.param_labels(inv))
     # Use the collected plotting helper, limiting only plotted points, not statistics.
-    B.plot_corner(B.param_labels(inv),flat[::max(1,len(flat)//12000)],str(out/'corner.png'))
+    B.plot_corner(labels,values[::max(1,len(values)//12000)],str(out/'corner.png'))
     plot_diagnostics(out,chains,lnps,burn,B.param_labels(inv),result)
     print(json.dumps(result,ensure_ascii=False),flush=True)
 
@@ -433,13 +512,20 @@ def plot_diagnostics(out,chains,lnps,burn,labels,result):
         q=result['parameter_quantiles'][label];table.append(f'|{label}|{result["map_geometry"][k]:.5g}|{q["median"]:.5g}|{q["p2_5"]:.5g}|{q["p97_5"]:.5g}|')
     status='通过预设混合诊断' if result['diagnostics']['converged'] else '未通过预设混合诊断；分位数仅为探索性结果，不能宣称可信区间已收敛'
     (out/'SUMMARY.md').write_text('# VCM + 贝叶斯几何反演\n\n'+status+'。\n\n'+'\n'.join(table)+
-        '\n\n采用固定估计协方差的剖面似然，滑动在每个几何下优化而非积分。不同轨道协方差相互独立；密集 VCM 使用覆盖性子集，完整采样点用于 PSO 基线、分布反演及 RMS 核验。分布反演仍为原版全样本无 VCM 条件解。\n',encoding='utf-8')
+        '\n\n采用固定估计协方差的剖面似然，每组几何下优化均匀滑动。PSO 与贝叶斯使用相同的逐轨独立 VCM 和空间覆盖子集。分布滑动与 RMS 核验使用全部采样点，分布滑动逐点同权。\n',encoding='utf-8')
 
 
 if __name__=='__main__':
     actions = {'covariance': covariance, 'bind-vcm': bind_vcm, 'sample': sample}
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices=actions)
+    ap.add_argument('action', choices=(*actions, 'pso'))
     ap.add_argument('--run-dir', required=True, type=Path)
+    ap.add_argument('--search-dir', type=Path)
+    ap.add_argument('--seed', type=int)
+    ap.add_argument('--batch', type=int)
     args = ap.parse_args()
+    if args.action == 'pso':
+        if args.search_dir is None or args.seed is None or args.batch is None:
+            ap.error('pso requires --search-dir, --seed and --batch')
+        sys.exit(pso(args.run_dir.resolve(), args.search_dir.resolve(), args.seed, args.batch))
     actions[args.action](args.run_dir.resolve())

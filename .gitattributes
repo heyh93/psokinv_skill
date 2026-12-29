@@ -1,0 +1,3 @@
+assets/runtime/**/*.py text eol=lf
+assets/runtime/original/pdsm.py text eol=crlf
+assets/runtime/original/pokada.py text eol=crlf

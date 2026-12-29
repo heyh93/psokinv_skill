@@ -1455,8 +1455,12 @@ def psmest(cfgfile, check=False):
         L = L[np.ix_(np.concatenate([np.arange(nsub), nsub + nz]),
                     np.concatenate([np.arange(nsub), nsub + nz]))]
 
-        # W (vcmtype 'cov', scalar vcm)
-        W = np.diag(dweight)
+        # G2.T @ W scales columns by the diagonal weights. Form the normal
+        # equations without allocating an observation-by-observation matrix.
+        weighted_transpose = G2.T * dweight
+        normal = weighted_transpose @ G2
+        D = weighted_transpose @ input_[:, 2]
+        del weighted_transpose
 
         if info['smoothing'] != 0:
             print('SIM_SMEST: Weighting Smoothing factor -> %s' % info['smoothing'])
@@ -1476,9 +1480,9 @@ def psmest(cfgfile, check=False):
         for ni in range(nalpha):
             al = alpha[ni]
             if al < 0:
-                A = G2.T @ W @ G2
+                A = normal
             else:
-                A = G2.T @ W @ G2 + al * cL
+                A = normal + al * cL
             if am.size:
                 nG = A.shape[0]
                 nABC = am.shape[1]
@@ -1488,7 +1492,6 @@ def psmest(cfgfile, check=False):
             else:
                 AA = A
             np_ = A.shape[0]
-            D = G2.T @ W @ input_[:, 2]
             if minscale != 0:
                 raise NotImplementedError('minscale != 0 not ported')
             if am.size:
@@ -1525,13 +1528,13 @@ def psmest(cfgfile, check=False):
             Rakeaslip = np.column_stack([slip_str, slip_dip, upSlip])
             #
             if am.size < 1:
-                res = W @ (G2 @ aslip_ - input_[:, 2])
+                res = dweight * (G2 @ aslip_ - input_[:, 2])
                 smest[ni, 1] = rms(res)
             else:
                 offsets = am @ outabc
                 simoffs = input_[:, 2] * 0.0
                 simoffs[:offsets.size] = offsets
-                smest[ni, 1] = rms(W @ (G2 @ aslip_ - input_[:, 2]) - simoffs)
+                smest[ni, 1] = rms(dweight * (G2 @ aslip_ - input_[:, 2]) - simoffs)
             slip_on_faults = Maslip[:Maslip.size - num_offsets]
             roug = np.abs(L @ slip_on_faults)
             roug = np.sort(roug)[::-1]

@@ -5,7 +5,7 @@ import re
 
 from psokinv_workflow import rsc_for
 
-GRID_NAME = re.compile(r'([A-Za-z0-9_-]+)\.(phs|inc|azi)\.(grd|nc|cdf|nc4)', re.IGNORECASE)
+GRID_NAME = re.compile(r'([A-Za-z0-9_-]+)\.(phs|inc|azi|cor)\.(grd|nc|cdf|nc4)', re.IGNORECASE)
 GRID_TYPES = {'phase': 'phs', 'incidence': 'inc', 'azimuth': 'azi'}
 LOOK_DIRECTIONS = {'R': 'right', 'RIGHT': 'right', 'L': 'left', 'LEFT': 'left'}
 DEGREES = {'DEG', 'DEGREE', 'DEGREES'}
@@ -81,6 +81,9 @@ def infer_case_inputs(root, requested_tracks, event_location):
                 unit = header.get('UNIT')
                 if unit and unit.lower() not in {'rad', 'radian', 'radians', 'none'}:
                     warnings.append(f'{name} phase UNIT={unit}; verify the input is in radians')
+        coherence = files.get(name, {}).get('cor', [])
+        if len(coherence) == 1:
+            track['coherence'] = coherence[0].name
         tracks.append(track)
         headers.append(phase_header)
 
@@ -130,7 +133,6 @@ def infer_case_inputs(root, requested_tracks, event_location):
         if not (-180 <= lon <= 180 and -80 <= lat <= 84):
             raise ValueError('--event-location expects longitude [-180,180] and latitude [-80,84] in degrees')
         detected['event_location'] = dict(longitude_deg=lon, latitude_deg=lat)
-        detected['utm_zone'] = utm_zone(lon, lat)
-    elif len(zones) == 1 and None not in zones:
+    if len(zones) == 1 and None not in zones:
         detected['utm_zone'] = zones.pop()
     return tracks, detected, warnings, footprints

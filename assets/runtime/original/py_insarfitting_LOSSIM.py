@@ -424,29 +424,24 @@ if True:
     data, lons, lats = grd_read_xr(ingrd)
     #
     #
-    mlon,mlat = np.mean(lons),np.mean(lats)
-    #
-    #
-    x0,y0,un,ul = utm_conversion.from_latlon(mlat,mlon)
-    #
     fpara = np.array(fpara)
+    rows_per_strip = max(1, 4_000_000 // len(lons))
     #
-    # create grid information for coordinates
-    glon,glat = np.meshgrid(lons,lats)
+    utm_cache = ingrd.split('.phs.')[0] + f'_UTM_{un}{ul}'
+    ux_file = utm_cache + '_ux.grd'
+    uy_file = utm_cache + '_uy.grd'
     #
-    # convert lonlats to km
-    ux,uy = np.copy(glon)*0, np.copy(glon)*0
-    #
-    ux_file = ingrd.split('.phs.')[0] + '_ux.grd'
-    uy_file = ingrd.split('.phs.')[0] + '_uy.grd'
-    #
-    if not os.path.exists(ux_file):
-      for i in range(glon.shape[0]):
-          #
-          cux,cuy = utm_conversion.lltoutm(glat[i,:],glon[i,:],force_zone_number=un,force_zone_letter=ul) 
-          ux[i,:] = cux/1000
-          uy[i,:] = cuy/1000
-          #
+    if not os.path.exists(ux_file) or not os.path.exists(uy_file):
+      ux = np.empty((len(lats), len(lons)), dtype=np.float64)
+      uy = np.empty_like(ux)
+      for start in range(0, len(lats), rows_per_strip):
+          stop = min(start + rows_per_strip, len(lats))
+          rows = slice(start, stop)
+          glon, glat = np.meshgrid(lons, lats[rows])
+          cux, cuy, _, _ = utm_conversion.from_latlon(
+              glat, glon, force_zone_number=un, force_zone_letter=ul)
+          ux[rows] = cux/1000
+          uy[rows] = cuy/1000
       #
       dis2grd(ux,lons,lats,ux_file)
       dis2grd(uy,lons,lats,uy_file)
@@ -496,8 +491,16 @@ if True:
 
          #alp = 0.5
          #
-         dx,dy,dz = pokada.dc2dfromfaults(fpara,ux, uy,alpha=alp,disp=True,
-                                          dtype=okada_dtype)
+         # Keep the full native grid while bounding the Okada work arrays.
+         for start in range(0, ux.shape[0], rows_per_strip):
+             stop = min(start + rows_per_strip, ux.shape[0])
+             rows = slice(start, stop)
+             print(' Computing native rows %d–%d of %d' % (start + 1, stop, ux.shape[0]), flush=True)
+             strip = pokada.dc2dfromfaults(
+                 fpara, ux[rows], uy[rows], alpha=alp, dtype=okada_dtype)
+             if start == 0:
+                 dx, dy, dz = (np.empty(ux.shape, dtype=values.dtype) for values in strip)
+             dx[rows], dy[rows], dz[rows] = strip
          #
          #
          dx[data==0] = 0

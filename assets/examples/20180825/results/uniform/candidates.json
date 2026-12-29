@@ -1,0 +1,98 @@
+[
+  {
+    "search": 1,
+    "seed": 20261111,
+    "restart": 1,
+    "weighted_chi2": 983.8187941406742,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005828786888824277
+  },
+  {
+    "search": 1,
+    "seed": 20261111,
+    "restart": 2,
+    "weighted_chi2": 983.8187941399058,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.0058287864434620985
+  },
+  {
+    "search": 1,
+    "seed": 20261111,
+    "restart": 3,
+    "weighted_chi2": 983.8187941397563,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005828786545352283
+  },
+  {
+    "search": 1,
+    "seed": 20261111,
+    "restart": 4,
+    "weighted_chi2": 983.8187941397346,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005828786727670994
+  },
+  {
+    "search": 2,
+    "seed": 20180825,
+    "restart": 1,
+    "weighted_chi2": 989.1226609862553,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005884485549960974
+  },
+  {
+    "search": 2,
+    "seed": 20180825,
+    "restart": 2,
+    "weighted_chi2": 989.0745896246021,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883021218913728
+  },
+  {
+    "search": 2,
+    "seed": 20180825,
+    "restart": 3,
+    "weighted_chi2": 989.0741676171909,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.0058836347890154515
+  },
+  {
+    "search": 2,
+    "seed": 20180825,
+    "restart": 4,
+    "weighted_chi2": 989.0741430099253,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883515315129638
+  },
+  {
+    "search": 3,
+    "seed": 20261112,
+    "restart": 1,
+    "weighted_chi2": 989.0751914790767,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883474269016542
+  },
+  {
+    "search": 3,
+    "seed": 20261112,
+    "restart": 2,
+    "weighted_chi2": 989.0741686531146,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883530551496475
+  },
+  {
+    "search": 3,
+    "seed": 20261112,
+    "restart": 3,
+    "weighted_chi2": 989.0741482768893,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883517307332494
+  },
+  {
+    "search": 3,
+    "seed": 20261112,
+    "restart": 4,
+    "weighted_chi2": 989.0741458940478,
+    "weighted_subset_points": 900,
+    "subset_rms_m": 0.005883546025254001
+  }
+]

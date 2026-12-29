@@ -3,76 +3,109 @@
   "stages": {
     "preprocess": {
       "state": "complete",
-      "started": "2026-12-22T02:14:50.075132+00:00",
-      "finished": "2026-12-22T02:14:50.075319+00:00"
+      "started": "2026-12-28T16:31:51.112244+00:00",
+      "finished": "2026-12-28T16:33:21.160240+00:00"
     },
     "covariance": {
       "state": "complete",
-      "started": "2026-12-22T02:14:50.076118+00:00",
-      "finished": "2026-12-22T02:14:55.649222+00:00"
+      "started": "2026-12-28T16:33:21.160656+00:00",
+      "finished": "2026-12-28T16:33:26.957711+00:00"
+    },
+    "preview": {
+      "state": "complete",
+      "started": "2026-12-28T16:33:26.958476+00:00",
+      "finished": "2026-12-28T16:33:29.663415+00:00"
     },
     "downsample": {
       "state": "complete",
-      "started": "2026-12-22T02:14:55.650382+00:00",
-      "finished": "2026-12-22T02:14:59.448620+00:00"
+      "started": "2026-12-28T16:33:30.854940+00:00",
+      "finished": "2026-12-28T16:33:35.003358+00:00"
     },
     "uniform": {
       "state": "complete",
-      "started": "2026-12-22T02:14:59.449063+00:00",
-      "finished": "2026-12-22T02:16:56.227827+00:00"
+      "started": "2026-12-28T16:33:35.003926+00:00",
+      "finished": "2026-12-28T16:36:53.370263+00:00"
     },
     "bayesian": {
       "state": "complete",
-      "started": "2026-12-22T02:16:56.228398+00:00",
-      "finished": "2026-12-22T02:26:15.770453+00:00"
+      "started": "2026-12-28T16:36:53.370806+00:00",
+      "finished": "2026-12-28T16:41:47.879731+00:00"
     },
     "distributed": {
       "state": "complete",
-      "started": "2026-12-22T02:26:15.771104+00:00",
-      "finished": "2026-12-22T02:27:09.942298+00:00"
+      "started": "2026-12-28T16:41:47.880384+00:00",
+      "finished": "2026-12-28T16:42:19.254948+00:00"
     },
     "forward": {
       "state": "complete",
-      "started": "2026-12-22T02:27:09.942763+00:00",
-      "finished": "2026-12-22T02:29:19.664567+00:00"
+      "started": "2026-12-28T16:42:19.255580+00:00",
+      "finished": "2026-12-28T16:44:03.804048+00:00"
     },
     "report": {
       "state": "complete",
-      "started": "2026-12-22T02:29:19.681322+00:00",
-      "finished": "2026-12-22T02:30:18.726708+00:00"
+      "started": "2026-12-28T16:44:03.846593+00:00",
+      "finished": "2026-12-28T16:45:42.659353+00:00"
     },
     "finalize": {
       "state": "complete",
-      "started": "2026-12-22T02:30:18.727816+00:00",
-      "finished": "2026-12-22T02:30:18.831541+00:00"
+      "started": "2026-12-28T16:45:42.662449+00:00",
+      "finished": "2026-12-28T16:45:43.623779+00:00"
     }
   },
   "commands": [
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
-        "covariance",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/preprocess_grids.py",
         "--run-dir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
       ],
-      "log": "logs/covariance.log",
-      "started": "2026-12-22T02:14:50.076293+00:00",
-      "pid": 3979582,
+      "log": "logs/preprocess.log",
+      "started": "2026-12-28T16:31:51.132471+00:00",
+      "pid": 1540672,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:55.648524+00:00"
+      "finished": "2026-12-28T16:33:21.071405+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
+        "covariance",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
+      ],
+      "log": "logs/covariance.log",
+      "started": "2026-12-28T16:33:21.161665+00:00",
+      "pid": 1541900,
+      "returncode": 0,
+      "finished": "2026-12-28T16:33:26.956842+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python3",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/preinvert_review.py",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
+      ],
+      "log": "logs/preview.log",
+      "started": "2026-12-28T16:33:26.958732+00:00",
+      "pid": 1541983,
+      "returncode": 0,
+      "finished": "2026-12-28T16:33:29.659775+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python3",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.phs.grd",
         "--inc",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.inc.grd",
         "--azi",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.azi.grd",
         "--alg",
         "UNIFORM",
         "--minb",
@@ -92,39 +125,39 @@
         "--outname",
         "T72",
         "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp",
         "-o",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T72.cfg"
       ],
       "log": "logs/dsm_generator_T72.log",
-      "started": "2026-12-22T02:14:55.650639+00:00",
-      "pid": 3979641,
+      "started": "2026-12-28T16:33:30.855289+00:00",
+      "pid": 1542032,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:55.769036+00:00"
+      "finished": "2026-12-28T16:33:30.983110+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T72.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T72.cfg"
       ],
       "log": "logs/downsample_T72.log",
-      "started": "2026-12-22T02:14:55.769395+00:00",
-      "pid": 3979645,
+      "started": "2026-12-28T16:33:30.983567+00:00",
+      "pid": 1542038,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:57.137774+00:00"
+      "finished": "2026-12-28T16:33:32.177975+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.phs.grd",
         "--inc",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.inc.grd",
         "--azi",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.azi.grd",
         "--alg",
         "UNIFORM",
         "--minb",
@@ -144,39 +177,39 @@
         "--outname",
         "T174",
         "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp",
         "-o",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T174.cfg"
       ],
       "log": "logs/dsm_generator_T174.log",
-      "started": "2026-12-22T02:14:57.139098+00:00",
-      "pid": 3979666,
+      "started": "2026-12-28T16:33:32.178748+00:00",
+      "pid": 1542081,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:57.264885+00:00"
+      "finished": "2026-12-28T16:33:32.302059+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T174.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T174.cfg"
       ],
       "log": "logs/downsample_T174.log",
-      "started": "2026-12-22T02:14:57.266221+00:00",
-      "pid": 3979670,
+      "started": "2026-12-28T16:33:32.302693+00:00",
+      "pid": 1542088,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:58.447596+00:00"
+      "finished": "2026-12-28T16:33:33.579784+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psdsmcfg.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/gen_psdsmcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.phs.grd",
         "--inc",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.inc.grd",
         "--azi",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.azi.grd",
         "--alg",
         "UNIFORM",
         "--minb",
@@ -196,39 +229,39 @@
         "--outname",
         "T6",
         "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp",
         "-o",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T6.cfg"
       ],
       "log": "logs/dsm_generator_T6.log",
-      "started": "2026-12-22T02:14:58.449027+00:00",
-      "pid": 3979699,
+      "started": "2026-12-28T16:33:33.580925+00:00",
+      "pid": 1542109,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:58.566877+00:00"
+      "finished": "2026-12-28T16:33:33.753327+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/pdsm.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/dsm_T6.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/pdsm.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/dsm_T6.cfg"
       ],
       "log": "logs/downsample_T6.log",
-      "started": "2026-12-22T02:14:58.568311+00:00",
-      "pid": 3979703,
+      "started": "2026-12-28T16:33:33.754862+00:00",
+      "pid": 1542117,
       "returncode": 0,
-      "finished": "2026-12-22T02:14:59.328493+00:00"
+      "finished": "2026-12-28T16:33:34.873679+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_psokinvcfg.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/uniform.cfg",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/gen_psokinvcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/uniform.cfg",
         "--inp",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T72_UNIFORM_UTM_38N.inp",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T174_UNIFORM_UTM_38N.inp",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/inp/T6_UNIFORM_UTM_38N.inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp/T72_UNIFORM_UTM_38N.inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp/T174_UNIFORM_UTM_38N.inp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/inp/T6_UNIFORM_UTM_38N.inp",
         "--zone",
         "38N",
         "--lamda",
@@ -246,8 +279,8 @@
         "--simplexiter",
         "2000",
         "--rake",
-        "-77.0",
-        "43.0",
+        "-77",
+        "43",
         "--mw",
         "5.501",
         "6.501",
@@ -257,32 +290,47 @@
         "Event.mat"
       ],
       "log": "logs/uniform_generator.log",
-      "started": "2026-12-22T02:14:59.449870+00:00",
-      "pid": 3979723,
+      "started": "2026-12-28T16:33:35.004496+00:00",
+      "pid": 1542208,
       "returncode": 0,
-      "finished": "2026-12-22T02:15:00.352723+00:00"
+      "finished": "2026-12-28T16:33:36.050771+00:00"
+    },
+    {
+      "command": [
+        "/home/wafeng/anaconda3/bin/python3",
+        "-u",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
+        "bind-vcm",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
+      ],
+      "log": "logs/bind_vcm.log",
+      "started": "2026-12-28T16:33:36.052073+00:00",
+      "pid": 1542236,
+      "returncode": 0,
+      "finished": "2026-12-28T16:33:37.494636+00:00"
     },
     {
       "search": 1,
       "seed": 20261111,
       "warm_start": false,
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/uniform.cfg",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
+        "pso",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work",
+        "--search-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_1",
         "--seed",
         "20261111",
         "--batch",
-        "32",
-        "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/result",
-        "--moddir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1/mod"
+        "32"
       ],
-      "pid": 3979734,
+      "pid": 1542318,
       "returncode": 0,
-      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_1",
+      "folder": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_1",
       "log": "logs/uniform_1.log"
     },
     {
@@ -290,22 +338,22 @@
       "seed": 20180825,
       "warm_start": false,
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/uniform.cfg",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
+        "pso",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work",
+        "--search-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_2",
         "--seed",
         "20180825",
         "--batch",
-        "32",
-        "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/result",
-        "--moddir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2/mod"
+        "32"
       ],
-      "pid": 3979735,
+      "pid": 1542319,
       "returncode": 0,
-      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_2",
+      "folder": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_2",
       "log": "logs/uniform_2.log"
     },
     {
@@ -313,537 +361,542 @@
       "seed": 20261112,
       "warm_start": false,
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psokinv.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/uniform.cfg",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
+        "pso",
+        "--run-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work",
+        "--search-dir",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_3",
         "--seed",
         "20261112",
         "--batch",
-        "32",
-        "--outdir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/result",
-        "--moddir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3/mod"
+        "32"
       ],
-      "pid": 3979736,
+      "pid": 1542320,
       "returncode": 0,
-      "folder": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform_searches/search_3",
+      "folder": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform_searches/search_3",
       "log": "logs/uniform_3.log"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
-        "bind-vcm",
-        "--run-dir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
-      ],
-      "log": "logs/bind_vcm.log",
-      "started": "2026-12-22T02:16:56.228948+00:00",
-      "pid": 3980680,
-      "returncode": 0,
-      "finished": "2026-12-22T02:16:57.735855+00:00"
-    },
-    {
-      "command": [
-        "/home/wafeng/anaconda3/bin/python",
-        "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/bayesian_workflow.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/bayesian_workflow.py",
         "sample",
         "--run-dir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
       ],
       "log": "logs/bayesian.log",
-      "started": "2026-12-22T02:16:57.736881+00:00",
-      "pid": 3980697,
+      "started": "2026-12-28T16:36:53.371263+00:00",
+      "pid": 1544084,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:15.767911+00:00"
+      "finished": "2026-12-28T16:41:47.877617+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/gen_smcfg.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/configs/slip_template.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/gen_smcfg.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/configs/slip_template.cfg"
       ],
       "log": "logs/slip_generator.log",
-      "started": "2026-12-22T02:26:15.771943+00:00",
-      "pid": 3987040,
+      "started": "2026-12-28T16:41:47.881321+00:00",
+      "pid": 1547358,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:16.615583+00:00"
+      "finished": "2026-12-28T16:41:48.639968+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_0.1.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/slip_alpha_0.1.cfg"
       ],
       "log": "logs/slip_pso_alpha_0.1.log",
-      "started": "2026-12-22T02:26:16.655134+00:00",
-      "pid": 3987055,
+      "started": "2026-12-28T16:41:48.668073+00:00",
+      "pid": 1547377,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:23.049929+00:00"
+      "finished": "2026-12-28T16:41:51.429018+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_0.5.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/slip_alpha_0.5.cfg"
       ],
       "log": "logs/slip_pso_alpha_0.5.log",
-      "started": "2026-12-22T02:26:23.065208+00:00",
-      "pid": 3987213,
+      "started": "2026-12-28T16:41:51.438964+00:00",
+      "pid": 1547388,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:32.596309+00:00"
+      "finished": "2026-12-28T16:41:54.495181+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_1.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/slip_alpha_1.cfg"
       ],
       "log": "logs/slip_pso_alpha_1.log",
-      "started": "2026-12-22T02:26:32.611989+00:00",
-      "pid": 3987341,
+      "started": "2026-12-28T16:41:54.508120+00:00",
+      "pid": 1547405,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:39.716860+00:00"
+      "finished": "2026-12-28T16:41:57.309755+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_3.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/slip_alpha_3.cfg"
       ],
       "log": "logs/slip_pso_alpha_3.log",
-      "started": "2026-12-22T02:26:39.732498+00:00",
-      "pid": 3987440,
+      "started": "2026-12-28T16:41:57.326431+00:00",
+      "pid": 1547417,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:44.227919+00:00"
+      "finished": "2026-12-28T16:41:59.567519+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/slip_alpha_10.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/slip_alpha_10.cfg"
       ],
       "log": "logs/slip_pso_alpha_10.log",
-      "started": "2026-12-22T02:26:44.243907+00:00",
-      "pid": 3987489,
+      "started": "2026-12-28T16:41:59.587702+00:00",
+      "pid": 1547482,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:48.590874+00:00"
+      "finished": "2026-12-28T16:42:02.547838+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_0.1.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/slip_alpha_0.1.cfg"
       ],
       "log": "logs/slip_bayes_alpha_0.1.log",
-      "started": "2026-12-22T02:26:51.060406+00:00",
-      "pid": 3987600,
+      "started": "2026-12-28T16:42:03.974424+00:00",
+      "pid": 1547541,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:54.385809+00:00"
+      "finished": "2026-12-28T16:42:06.507266+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_0.5.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/slip_alpha_0.5.cfg"
       ],
       "log": "logs/slip_bayes_alpha_0.5.log",
-      "started": "2026-12-22T02:26:54.391662+00:00",
-      "pid": 3987637,
+      "started": "2026-12-28T16:42:06.515361+00:00",
+      "pid": 1547550,
       "returncode": 0,
-      "finished": "2026-12-22T02:26:57.717311+00:00"
+      "finished": "2026-12-28T16:42:09.891572+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_1.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/slip_alpha_1.cfg"
       ],
       "log": "logs/slip_bayes_alpha_1.log",
-      "started": "2026-12-22T02:26:57.723917+00:00",
-      "pid": 3987666,
+      "started": "2026-12-28T16:42:09.902158+00:00",
+      "pid": 1547574,
       "returncode": 0,
-      "finished": "2026-12-22T02:27:01.047784+00:00"
+      "finished": "2026-12-28T16:42:12.262411+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_3.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/slip_alpha_3.cfg"
       ],
       "log": "logs/slip_bayes_alpha_3.log",
-      "started": "2026-12-22T02:27:01.057942+00:00",
-      "pid": 3987694,
+      "started": "2026-12-28T16:42:12.274507+00:00",
+      "pid": 1547606,
       "returncode": 0,
-      "finished": "2026-12-22T02:27:04.735121+00:00"
+      "finished": "2026-12-28T16:42:15.381673+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/psmest.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/slip_alpha_10.cfg"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/psmest.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/slip_alpha_10.cfg"
       ],
       "log": "logs/slip_bayes_alpha_10.log",
-      "started": "2026-12-22T02:27:04.749630+00:00",
-      "pid": 3987727,
+      "started": "2026-12-28T16:42:15.398429+00:00",
+      "pid": 1547640,
       "returncode": 0,
-      "finished": "2026-12-22T02:27:08.132214+00:00"
+      "finished": "2026-12-28T16:42:17.728517+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/pso/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T72_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_pso/T72_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_pso_T72.log",
-      "started": "2026-12-22T02:27:09.943265+00:00",
-      "pid": 3987769,
+      "started": "2026-12-28T16:42:19.257577+00:00",
+      "pid": 1547706,
       "returncode": 0,
-      "finished": "2026-12-22T02:27:34.641388+00:00"
+      "finished": "2026-12-28T16:42:22.109603+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/pso/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T174_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_pso/T174_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_pso_T174.log",
-      "started": "2026-12-22T02:27:34.642514+00:00",
-      "pid": 3987954,
+      "started": "2026-12-28T16:42:22.110569+00:00",
+      "pid": 1547744,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:05.841044+00:00"
+      "finished": "2026-12-28T16:42:25.664807+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/pso/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/pso/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_pso/T6_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_pso/T6_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_pso_T6.log",
-      "started": "2026-12-22T02:28:05.842239+00:00",
-      "pid": 3988189,
+      "started": "2026-12-28T16:42:25.666107+00:00",
+      "pid": 1547774,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:25.619765+00:00"
+      "finished": "2026-12-28T16:42:33.076284+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T72_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_pso/T72_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_pso_T72.log",
-      "started": "2026-12-22T02:28:25.621507+00:00",
-      "pid": 3988344,
+      "started": "2026-12-28T16:42:33.083288+00:00",
+      "pid": 1547814,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:34.320373+00:00"
+      "finished": "2026-12-28T16:42:45.750071+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T174_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_pso/T174_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_pso_T174.log",
-      "started": "2026-12-22T02:28:34.322896+00:00",
-      "pid": 3988433,
+      "started": "2026-12-28T16:42:45.752625+00:00",
+      "pid": 1547950,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:45.888875+00:00"
+      "finished": "2026-12-28T16:42:59.669868+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/pso/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/pso/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_pso/T6_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_pso/T6_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_pso_T6.log",
-      "started": "2026-12-22T02:28:45.899302+00:00",
-      "pid": 3988540,
+      "started": "2026-12-28T16:42:59.672430+00:00",
+      "pid": 1548085,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:52.610929+00:00"
+      "finished": "2026-12-28T16:43:12.942098+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/bayes/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T72_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_bayes/T72_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_bayes_T72.log",
-      "started": "2026-12-22T02:28:52.613704+00:00",
-      "pid": 3988616,
+      "started": "2026-12-28T16:43:12.944905+00:00",
+      "pid": 1548280,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:54.109042+00:00"
+      "finished": "2026-12-28T16:43:17.099188+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/bayes/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T174_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_bayes/T174_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_bayes_T174.log",
-      "started": "2026-12-22T02:28:54.111578+00:00",
-      "pid": 3988664,
+      "started": "2026-12-28T16:43:17.101925+00:00",
+      "pid": 1548319,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:56.125353+00:00"
+      "finished": "2026-12-28T16:43:21.333459+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/uniform/bayes/best_uniform.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/uniform/bayes/best_uniform.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/uniform_bayes/T6_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/uniform_bayes/T6_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_uniform_bayes_T6.log",
-      "started": "2026-12-22T02:28:56.127978+00:00",
-      "pid": 3988704,
+      "started": "2026-12-28T16:43:21.336250+00:00",
+      "pid": 1548354,
       "returncode": 0,
-      "finished": "2026-12-22T02:28:57.432129+00:00"
+      "finished": "2026-12-28T16:43:24.442314+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T72.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T72.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T72_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_bayes/T72_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_bayes_T72.log",
-      "started": "2026-12-22T02:28:57.434952+00:00",
-      "pid": 3988745,
+      "started": "2026-12-28T16:43:24.445271+00:00",
+      "pid": 1548392,
       "returncode": 0,
-      "finished": "2026-12-22T02:29:04.495399+00:00"
+      "finished": "2026-12-28T16:43:37.250240+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T174.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T174.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T174_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_bayes/T174_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_bayes_T174.log",
-      "started": "2026-12-22T02:29:04.498136+00:00",
-      "pid": 3988890,
+      "started": "2026-12-28T16:43:37.253061+00:00",
+      "pid": 1548544,
       "returncode": 0,
-      "finished": "2026-12-22T02:29:14.176110+00:00"
+      "finished": "2026-12-28T16:43:50.246612+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/runtime/original/py_insarfitting_LOSSIM.py",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.phs.grd",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/distributed/bayes/best_distributed.simp",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/runtime/original/py_insarfitting_LOSSIM.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.phs.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/distributed/bayes/best_distributed.simp",
         "-lookingdir",
         "right",
         "-wavelength",
         "0.05546576",
         "-incfile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.inc.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.inc.grd",
         "-azifile",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/data/T6.azi.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/data/T6.azi.grd",
         "-outsim",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work/forward/distributed_bayes/T6_SIM.grd",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/forward/distributed_bayes/T6_SIM.grd",
         "-alp",
         "0.5",
         "-fp64"
       ],
       "log": "logs/forward_distributed_bayes_T6.log",
-      "started": "2026-12-22T02:29:14.180169+00:00",
-      "pid": 3988982,
+      "started": "2026-12-28T16:43:50.249849+00:00",
+      "pid": 1548723,
       "returncode": 0,
-      "finished": "2026-12-22T02:29:19.661882+00:00"
+      "finished": "2026-12-28T16:44:03.798005+00:00"
     },
     {
       "command": [
-        "/home/wafeng/anaconda3/bin/python",
+        "/home/wafeng/anaconda3/bin/python3",
         "-u",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/skill/scripts/render_results.py",
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/gcmt_strike_update_0wwcSD/scripts/render_results.py",
         "--run-dir",
-        "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work"
+        "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work"
       ],
       "log": "logs/report.log",
-      "started": "2026-12-22T02:29:19.683742+00:00",
-      "pid": 3989054,
+      "started": "2026-12-28T16:44:03.849527+00:00",
+      "pid": 1548808,
       "returncode": 0,
-      "finished": "2026-12-22T02:30:18.219104+00:00"
+      "finished": "2026-12-28T16:45:37.390622+00:00"
     }
   ],
-  "created": "2026-12-22T02:14:49.951696+00:00",
-  "updated": "2026-12-22T02:30:18.831561+00:00",
-  "native_vcm_sha256": "7da3b304f9f2fecf031f0bcf28ccc9579c6bbecf09856648d01f4357bafe1dd5"
+  "created": "2026-12-28T16:31:50.159345+00:00",
+  "updated": "2026-12-28T16:45:43.623799+00:00",
+  "preprocessed_hashes": {
+    "data/T6.inc.rsc": "a4d93fa3d7c0225859e1ba186cf45a27b888c52d85e3e0f97a235c706cb0be8e",
+    "data/T174.azi.rsc": "94bb9d44516f557d41d60c3d365a708458eb413106a8642e5aee4f4ceb7992c5",
+    "data/T6.phs.rsc": "1fda93ac0b874323dafa66bedf2fc92eca0ab1fc591044dde891813e9895f9c3",
+    "data/T6.azi.rsc": "efd597bbc5e0cbc53e9e7b3e1f119dc43d6947a73a59928d6f3a21ffbf5787a2",
+    "data/T72.phs.grd": "d40902bcf0839de07aef906e5773858d94e63b84dbd1c72a598f589a7b8af631",
+    "data/T72.azi.grd": "66a23d4dcad712af194e2e9949aae50ca17db475ae2b4278b467ec5e3b0845fc",
+    "data/T72.azi.rsc": "80d02b2aa3312450d428d4507cf3725b7c41b550e67f0a6ecc2991e9506d3c39",
+    "data/T72.inc.grd": "4d084e8f114f6b64e8672a2e6137fd8bad09cadea45984c5c0e3482cacdfc3a8",
+    "data/T72.inc.rsc": "da87b787917a1d20f418be9102e253fd83dfca87317797461c56c57c546e1a60",
+    "data/T174.phs.grd": "780e7e6739c918abcb41e2a18843cd8675dac60ec45a1aebc825744c898a31ea",
+    "data/T6.phs.grd": "fc791357af1ccaf205c0e33d20cf6df82c0b95b22d019fd1f2e693761c3f28b1",
+    "data/T6.azi.grd": "7f48fa927038d2825e26bfab0a6ae6e986a8800df5f3437ebc1d15471b4b89c9",
+    "data/T174.inc.grd": "a1c739569859b2d95600ea4b9535730e404cc63f45b187275c2a9bc01601ac00",
+    "data/T174.phs.rsc": "0bf3b1314527304cea873c6a04b81ee6c57ed0e68b5fb23c949fe893df07a3cf",
+    "data/T174.inc.rsc": "dcb7473725ad6cb279662fb39fe36ec1d37640f20c5eb2ce1cb02038ebb31427",
+    "data/T6.inc.grd": "f323b0d1936a6e8792c2660a453138d74187b30b8e4b847545d3875271ad9b49",
+    "data/T72.phs.rsc": "8deb782b3fe671249ed8ddb7c9956bafe21d1de33714239a85b6b62ec880a299",
+    "data/T174.azi.grd": "cece65664bf861219d23adcd9654e7f51a164ab4657fd909b04d6ee18243743c"
+  },
+  "native_vcm_sha256": "de718fea59330177e40576b9be2bf01e385c737716784b4a1349e1eae623f612"
 }

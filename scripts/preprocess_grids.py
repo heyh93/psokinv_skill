@@ -1,16 +1,19 @@
-"""Apply one masked GMT long-wave correction and crop aligned InSAR grids."""
+"""Detect deformation, then restart detrending with a shared exclusion box."""
 from pathlib import Path
 import argparse
 import json
-import math
 import shutil
 import subprocess
 
 import numpy as np
 import xarray as xr
-from pyproj import CRS, Geod, Transformer
+from pyproj import Transformer
 
-CUT_HALF_WIDTH_KM = 25
+from workflow_options import geographic_box
+
+
+WIDE_HALF_WIDTH_DEG = 0.5
+DETECTION_HALF_WIDTH_DEG = 0.25
 
 
 def event_location(case):
@@ -24,37 +27,10 @@ def event_location(case):
         1000 * geometry['x'][0], 1000 * geometry['y'][0])
 
 
-def rectangles(case, config):
-    lon, lat = event_location(case)
-    geometry = case['uniform']['geometry']
-    radius = config.get('mask_radius_km', max(12, math.hypot(
-        geometry['length'][0] / 2,
-        geometry['width'][0] * math.cos(math.radians(geometry['dip'][0])))) + 5)
-    pad = config.get('crop_padding_km', 15)
-    local = CRS.from_proj4(f'+proj=aeqd +lat_0={lat} +lon_0={lon} +datum=WGS84 +units=m')
-    transform = Transformer.from_crs(local, 4326, always_xy=True)
-
-    def bounds(half_size):
-        distance = half_size * 1000
-        return transform.transform_bounds(-distance, -distance, distance, distance, densify_pts=21)
-
-    mask = config.get('deformation_bounds', bounds(radius))
-    west, south, east, north = mask
-    dx = pad / (111.32 * max(math.cos(math.radians(lat)), 0.01))
-    dy = pad / 110.57
-    crop = config.get('crop_bounds', [west-dx, south-dy, east+dx, north+dy])
-    return list(mask), list(crop)
-
-
-def epicenter_crop(lon, lat):
-    """Bounds of the native lon/lat window, 25 km along each cardinal axis."""
-    geod = Geod(ellps='WGS84')
-    distance = CUT_HALF_WIDTH_KM * 1000
-    west = geod.fwd(lon, lat, -90, distance)[0]
-    east = geod.fwd(lon, lat, 90, distance)[0]
-    south = geod.fwd(lon, lat, 180, distance)[1]
-    north = geod.fwd(lon, lat, 0, distance)[1]
-    return [west, south, east, north]
+def epicentral_box(center, longitude_half_width, latitude_half_width):
+    lon, lat = center
+    return geographic_box((lon-longitude_half_width, lat-latitude_half_width,
+                           lon+longitude_half_width, lat+latitude_half_width))
 
 
 def read_grid(path, dtype=np.float32):
@@ -106,40 +82,72 @@ def write_header(source, target, x, y):
                       encoding='utf-8')
 
 
-def correct_phase(root, track, x, y, values, registration, valid, mask, script):
-    values = np.where(valid, values, np.nan)
-    west, south, east, north = mask
-    inside = ((y[:, None] >= south) & (y[:, None] <= north)
-              & (x[None, :] >= west) & (x[None, :] <= east))
-    if not (valid & inside).any() or np.count_nonzero(valid & ~inside) < 100:
-        raise ValueError(f'{track} needs valid pixels inside and enough background outside '
-                         'the deformation mask. Set preprocessing.deformation_bounds to the case footprint.')
-    work = root / 'preprocessing' / track
+def box_indices(x, y, bounds):
+    west, south, east, north = bounds
+    lon = (x + 180) % 360 - 180
+    tol = 1e-9
+    rows = np.flatnonzero((y >= south-tol) & (y <= north+tol))
+    cols = np.flatnonzero((lon >= west-tol) & (lon <= east+tol))
+    if np.any(np.diff(cols) != 1):
+        raise ValueError('Window spans a longitude seam. Use a continuous longitude grid for this event.')
+    return rows, cols
+
+
+def box_mask(x, y, bounds):
+    rows, cols = box_indices(x, y, bounds)
+    mask = np.zeros((len(y), len(x)), dtype=bool)
+    mask[np.ix_(rows, cols)] = True
+    return mask
+
+
+def residual_metrics(values, mask):
+    z = values[mask].astype(np.float64)
+    return dict(rms_rad=float(np.sqrt(np.mean(z**2))), std_rad=float(np.std(z)),
+                mean_rad=float(np.mean(z)))
+
+
+def correct_phase(work, x, y, values, registration, fit_bounds, exclude_bounds):
+    valid = np.isfinite(values)
+    fit_rows, fit_cols = box_indices(x, y, fit_bounds)
+    if min(len(fit_rows), len(fit_cols)) < 3:
+        raise ValueError(f'{work.parent.name}/{work.name}: insufficient coverage within the fitting window')
+    background = valid & box_mask(x, y, fit_bounds) & ~box_mask(x, y, exclude_bounds)
+    if np.count_nonzero(background) < 100:
+        raise ValueError(f'{work.parent.name}/{work.name}: need at least 100 valid pixels inside the '
+                         f'fitting window {fit_bounds} and outside the exclusion box {exclude_bounds}')
     work.mkdir(parents=True, exist_ok=True)
     xi = np.argsort(x)
     yi = np.argsort(y)
-    write_grid(work/'input.grd', x[xi], y[yi], values[np.ix_(yi, xi)], registration, 'radian')
-    # Expand outward by a tiny fraction of a pixel so GMT includes nodes on the mask boundary.
-    epsilon = min(abs(x[1]-x[0]), abs(y[1]-y[0])) * 1e-3
-    region = f'{west-epsilon:.14g}/{east+epsilon:.14g}/{south-epsilon:.14g}/{north+epsilon:.14g}'
-    command = ['bash', str(script), '-i', 'input.grd', '-R', region,
-               '-N', '6', '-o', 'corrected.grd', '-t', 'trend.grd']
+    order = np.ix_(yi, xi)
+    write_grid(work/'weights.grd', x[xi], y[yi], background[order].astype(np.float32), registration, '1')
+    # GMT rewrites the supplied weights during robust fitting. Mask the fitting
+    # copy of the phase as well so zero-weight pixels cannot reenter the fit.
+    shutil.copyfile(work/'weights.grd', work/'robust_weights.grd')
+    fit_values = np.where(background, values, np.nan)
+    write_grid(work/'fit_input.grd', x[xi], y[yi], fit_values[order], registration, 'radian')
+    command = ['gmt', 'grdtrend', 'fit_input.grd', '-N6r', '-Wrobust_weights.grd', '-Ttrend.grd', '-Vi']
     with (work/'gmt.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(command, cwd=work, stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
-        raise RuntimeError(f'GMT failed for {track}. See {work / "gmt.log"}')
-    corrected = native_values(x, y, read_grid(work/'corrected.grd'))
+        raise RuntimeError(f'GMT failed. See {work / "gmt.log"}')
+    corrected = values - native_values(x, y, read_grid(work/'trend.grd'))
     if not np.array_equal(np.isfinite(corrected), valid):
-        raise ValueError(f'{track} corrected phase has a different valid-pixel mask')
-    background = valid & ~inside
-    details = dict(command=command, background_points=int(background.sum()),
-                   background_rms_rad_before=float(np.sqrt(np.mean(values[background]**2))),
-                   background_rms_rad_after=float(np.sqrt(np.mean(corrected[background]**2))))
-    return corrected, details, inside
+        raise ValueError(f'{work.parent.name}/{work.name}: corrected phase has a different valid-pixel mask')
+    write_grid(work/'corrected.grd', x, y, corrected, registration, 'radian')
+    before = residual_metrics(values, background)
+    after = residual_metrics(corrected, background)
+    details = dict(command=command, weights_grid=str(work/'weights.grd'), fit_bounds_wsen=fit_bounds,
+                   fit_grid_bounds_wsen=[x[fit_cols].min(), y[fit_rows].min(),
+                                         x[fit_cols].max(), y[fit_rows].max()],
+                   exclusion_bounds_wsen=exclude_bounds,
+                   background_points=int(background.sum()),
+                   background_before=before, background_after=after,
+                   background_rms_rad_before=before['rms_rad'],
+                   background_rms_rad_after=after['rms_rad'])
+    return corrected, details
 
 
-def preprocess_track(root, track, mask, crop, config, script):
-    source = root / 'input'
+def read_track(source, track, config):
     longwave = config['mode'] == 'longwave'
     dtype = np.float32 if longwave else None
     x, y, values, registration = read_grid(source / f'{track}.phs.grd', dtype)
@@ -150,32 +158,87 @@ def preprocess_track(root, track, mask, crop, config, script):
             raise ValueError(f'{track} phase and {suffix} grids must align')
         geometry[suffix] = grid
     valid = np.isfinite(values) & np.isfinite(geometry['inc']) & np.isfinite(geometry['azi'])
-    details = {}
-    if longwave:
-        values, details, inside = correct_phase(root, track, x, y, values, registration, valid, mask, script)
+    coherence_path = source/f'{track}.cor.grd'
+    if coherence_path.is_file():
+        coherence = native_values(x, y, read_grid(coherence_path))
+        valid &= np.isfinite(coherence) & (coherence >= config.get('detection', {}).get('coherence_min', 0.3))
+    return x, y, values, registration, geometry, valid
+
+
+def detection_longwave_pass(root, name, wide, initial_box, config):
+    x, y, phase, registration, _, valid = read_track(root/'input', name, config)
+    work = root/'preprocessing/detection_pass'/name
+    rows, cols = box_indices(x, y, wide)
+    if min(len(rows), len(cols)) < 3:
+        raise ValueError(f'{name}: insufficient coverage within the detection fitting window {wide}')
+    selection = np.ix_(rows, cols)
+    phase = np.where(valid[selection], phase[selection], np.nan)
+    _, details = correct_phase(work, x[cols], y[rows], phase, registration, wide, initial_box)
+    print(f'{name}: long-wavelength correction for detection complete', flush=True)
+    return dict(details, input_phase=f'input/{name}.phs.grd',
+                corrected_phase=str((work/'corrected.grd').relative_to(root)))
+
+
+def preprocess_track(root, track, bounds, crop, config, wide, sampling_bounds, detection_pass):
+    source = root/'input'
+    x, y, values, registration, geometry, valid = read_track(source, track, config)
+    input_bounds = [float(x.min()), float(y.min()), float(x.max()), float(y.max())]
+    input_shape = [len(y), len(x)]
+    passes = []
+    comparison = None
+    if detection_pass is not None:
+        # Evaluate the fitted trends over the sampling and requested output windows.
+        windows = [wide, sampling_bounds]
+        if crop is not None:
+            windows.append(crop)
+        west, south, east, north = zip(*windows)
+        coverage = [min(west), min(south), max(east), max(north)]
+        wide_rows, wide_cols = box_indices(x, y, coverage)
+        wide_selection = np.ix_(wide_rows, wide_cols)
+        x, y = x[wide_cols], y[wide_rows]
+        valid = valid[wide_selection]
+        observed = np.where(valid, values[wide_selection], np.nan)
+        geometry = {name: grid[wide_selection] for name, grid in geometry.items()}
+        work = root/'preprocessing/pass1'/track
+        values_first, first_pass = correct_phase(work, x, y, observed, registration, wide, bounds)
+        first_pass.update(pass_number=1, input_phase=f'input/{track}.phs.grd',
+                          corrected_phase=str((work/'corrected.grd').relative_to(root)))
+        print(f'{track}: first long-wavelength correction with shared exclusion complete', flush=True)
+        work = root/'preprocessing/pass2'/track
+        values, second_pass = correct_phase(work, x, y, values_first, registration, sampling_bounds, bounds)
+        second_pass.update(pass_number=2, input_phase=first_pass['corrected_phase'],
+                           corrected_phase=str((work/'corrected.grd').relative_to(root)))
+        passes = [first_pass, second_pass]
+        local_mask = box_mask(x, y, sampling_bounds)
+        background = valid & ~box_mask(x, y, bounds)
+        comparison = dict(bounds_wsen=sampling_bounds, exclusion_bounds_wsen=bounds,
+                          pixels=second_pass['background_points'],
+                          raw=residual_metrics(observed, background & local_mask),
+                          pass1=second_pass['background_before'], pass2=second_pass['background_after'])
+        outside = background & ~local_mask & box_mask(x, y, wide)
+        if outside.any():
+            comparison['outside_second_fit_window'] = dict(
+                pixels=int(outside.sum()), pass1=residual_metrics(values_first, outside),
+                pass2=residual_metrics(values, outside))
+    else:
+        values = np.where(valid, values, np.nan)
 
     actual = [float(x.min()), float(y.min()), float(x.max()), float(y.max())]
     rows, cols = np.arange(len(y)), np.arange(len(x))
-    if config.get('cut') == 'y':
-        west, south, east, north = crop
-        x_lon = (x + 180) % 360 - 180
-        in_lon = ((x_lon >= west) & (x_lon <= east) if west <= east
-                  else (x_lon >= west) | (x_lon <= east))
-        rows = np.flatnonzero((y >= south) & (y <= north))
-        cols = np.flatnonzero(in_lon)
-    elif longwave and 'cut' not in config and config.get('auto_crop', True):
-        wider = (actual[2]-actual[0] > 1.25*(crop[2]-crop[0])
-                 or actual[3]-actual[1] > 1.25*(crop[3]-crop[1]))
-        if wider or 'crop_bounds' in config:
-            rows = np.flatnonzero((y >= crop[1]) & (y <= crop[3]))
-            cols = np.flatnonzero((x >= crop[0]) & (x <= crop[2]))
-        if not (valid & inside)[np.ix_(rows, cols)].any():
-            raise ValueError(f'{track} crop does not retain the deformation pixels')
+    if crop is not None:
+        rows, cols = box_indices(x, y, crop)
     if min(len(rows), len(cols)) < 3 or not valid[np.ix_(rows, cols)].any():
         raise ValueError(f'{track} has insufficient valid pixels inside the crop. Check the center and input coverage.')
-    if np.any(np.diff(cols) != 1):
-        raise ValueError(f'{track} crop spans a longitude seam. Use a continuous longitude grid for this event.')
     cx, cy = x[cols], y[rows]
+    vcm_rows, vcm_cols = box_indices(x, y, sampling_bounds)
+    if min(len(vcm_rows), len(vcm_cols)) < 3:
+        raise ValueError(f'{track}: insufficient coverage inside the VCM sampling box {sampling_bounds}')
+    covariance_phase = root/'data'/f'{track}.phs.grd'
+    if not (np.array_equal(rows, vcm_rows) and np.array_equal(cols, vcm_cols)):
+        covariance_phase = root/'preprocessing/vcm'/f'{track}.phs.grd'
+        covariance_phase.parent.mkdir(parents=True, exist_ok=True)
+        write_grid(covariance_phase, x[vcm_cols], y[vcm_rows], values[np.ix_(vcm_rows, vcm_cols)],
+                   registration, 'radian')
     arrays = dict(phs=values, **geometry)
     for suffix, grid in arrays.items():
         target = root/'data'/f'{track}.{suffix}.grd'
@@ -183,10 +246,14 @@ def preprocess_track(root, track, mask, crop, config, script):
                    'radian' if suffix == 'phs' else 'degree')
         write_header(source/f'{track}.{suffix}.rsc', target.with_suffix('.rsc'), cx, cy)
     print(f'{track}: preprocessing complete, {len(cx)} × {len(cy)} pixels', flush=True)
-    return dict(track=track, input_bounds=actual,
+    return dict(track=track, input_bounds=input_bounds, processing_bounds=actual,
                 output_bounds=[float(cx.min()), float(cy.min()), float(cx.max()), float(cy.max())],
-                cropped=len(rows) != len(y) or len(cols) != len(x),
-                **details)
+                input_shape=input_shape, processing_shape=[len(y), len(x)], output_shape=[len(cy), len(cx)],
+                cropped=[len(cy), len(cx)] != input_shape,
+                covariance_phase=str(covariance_phase.relative_to(root)),
+                detection_pass=detection_pass,
+                shared_background_comparison=comparison,
+                longwave_passes=passes)
 
 
 def main():
@@ -197,24 +264,32 @@ def main():
     case = json.loads((root/'case.json').read_text(encoding='utf-8'))
     config = case['preprocessing']
     longwave = config['mode'] == 'longwave'
-    if longwave and (not shutil.which('gmt') or not shutil.which('bash')):
-        raise RuntimeError('One-pass preprocessing requires GMT and Bash on PATH')
-    mask, crop = rectangles(case, config) if longwave else (None, None)
-    cut = config.get('cut')
-    manifest = dict(mode=config['mode'], passes=int(longwave), trend='GMT N6r' if longwave else None,
-                    deformation_bounds=mask)
-    if cut == 'y':
-        center = event_location(case)
-        crop = epicenter_crop(*center)
-        manifest.update(cut=cut, crop_half_width_km=CUT_HALF_WIDTH_KM,
-                        crop_center_lon_lat=center,
-                        crop_center_source='event_location' if 'event_location' in case else 'initial fault location')
-    elif cut == 'n':
-        crop = None
-        manifest['cut'] = cut
-    script = Path(__file__).resolve().with_name('gmt_detrend_v2.sh')
-    tracks = [preprocess_track(root, track['name'], mask, crop, config, script)
-              for track in case['tracks']]
+    if longwave and not shutil.which('gmt'):
+        raise RuntimeError('Long-wavelength correction requires GMT on PATH')
+    from deformation_preprocess import WINDOW_PADDING_KM, detect_input
+    names = [track['name'] for track in case['tracks']]
+    center = event_location(case) if longwave else None
+    wide = epicentral_box(center, WIDE_HALF_WIDTH_DEG, WIDE_HALF_WIDTH_DEG) if longwave else None
+    initial = epicentral_box(center, DETECTION_HALF_WIDTH_DEG, DETECTION_HALF_WIDTH_DEG) if longwave else None
+    detection_passes = {name: detection_longwave_pass(root, name, wide, initial, config)
+                        for name in names} if longwave else {}
+    phase_sources = {name: detection_passes.get(name, {}).get('corrected_phase', f'input/{name}.phs.grd')
+                     for name in names}
+    mask, crop, detection = detect_input(root, case, phase_sources, initial)
+    sampling_bounds = detection['expanded_bounds_wsen']
+    manifest = dict(mode=config['mode'], passes=2 if longwave else 0,
+                    trend='GMT N6r' if longwave else None,
+                    processing_bounds=wide,
+                    initial_exclusion_bounds=initial,
+                    first_fit_half_width_deg=WIDE_HALF_WIDTH_DEG if longwave else None,
+                    window_padding_km=WINDOW_PADDING_KM,
+                    second_fit_bounds=sampling_bounds if longwave else None,
+                    deformation_bounds=mask, cut=config.get('cut', 'auto'),
+                    covariance_sampling_bounds=sampling_bounds,
+                    covariance_exclusion_bounds=mask,
+                    exclusion_source=detection['exclusion_source'])
+    tracks = [preprocess_track(root, name, mask, crop, config, wide, sampling_bounds, detection_passes.get(name))
+              for name in names]
     manifest.update(crop_bounds=crop, tracks=tracks)
     folder = root/'preprocessing'
     folder.mkdir(exist_ok=True)

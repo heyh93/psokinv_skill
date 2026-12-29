@@ -52,20 +52,23 @@
     {
       "path": "original/psmest.py",
       "source": "archive/psokinv_python_20261207/psmest.py",
-      "sha256": "6b149b140c0f289bb2b1dbd863bb48895e0913028da12079dc8155dfd3ed65c9",
-      "variant": "original_collected_20261207"
+      "sha256": "91c1ba8aa0a8ea182d55863448ae2e0ec6a0a95bc2ff4eda7fb6445a6978aa1b",
+      "upstream_sha256": "6b149b140c0f289bb2b1dbd863bb48895e0913028da12079dc8155dfd3ed65c9",
+      "variant": "1.1: apply diagonal observation weights by scaling, without materializing a dense matrix"
     },
     {
       "path": "original/psokinv.py",
       "source": "archive/psokinv_python_20261207/psokinv.py",
-      "sha256": "e0f5c172fee9b717e88c8562c057d8256c35e3da7221af6d6b9488febe31902b",
-      "variant": "original_collected_20261207"
+      "sha256": "b60e1612862c923c717fa6419d252c73cfebe6b0857365f112317521b42254df",
+      "upstream_sha256": "e0f5c172fee9b717e88c8562c057d8256c35e3da7221af6d6b9488febe31902b",
+      "variant": "1.0 update: weighted geometry adapter entry and restart objective"
     },
     {
       "path": "original/py_insarfitting_LOSSIM.py",
       "source": "archive/psokinv_python_20261207/py_insarfitting_LOSSIM.py",
-      "sha256": "b9e558daf433abafc2eaed3e38e09893f0d1f0190f398ea48876efed26a44b99",
-      "variant": "original_collected_20261207"
+      "sha256": "d68bd096a30f2966e978b3f37d2ab3937d009419a976c223fcc4cc40aae6082a",
+      "upstream_sha256": "b9e558daf433abafc2eaed3e38e09893f0d1f0190f398ea48876efed26a44b99",
+      "variant": "1.1: project into the SIMP UTM zone and evaluate native-resolution Okada forward simulations in bounded row strips"
     },
     {
       "path": "original/utm_conversion.py",

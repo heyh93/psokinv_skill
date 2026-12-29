@@ -14,14 +14,18 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT/'scripts'))
 from psokinv_workflow import BRANCHES, FIT_MODELS, STAGES
 from export_results import export_results
+from preinvert_review import review_text, usable_planes
+from workflow_options import add_cut_argument, add_nodal_plane_argument, nodal_plane_option
 
 WORKFLOW = ROOT/'scripts/psokinv_workflow.py'
+REVIEW = ROOT/'scripts/preinvert_review.py'
 EXAMPLE = ROOT/'assets/examples/20180825/case.json'
 LABELS = {
-    'preprocess': 'Long-wave correction',
+    'preprocess': 'Deformation detection and preprocessing',
     'covariance': 'Native-grid VCM estimation',
+    'preview': 'Pre-inversion LOS and rake reference',
     'downsample': 'Downsampling by track',
-    'uniform': 'PSO uniform-slip inversion',
+    'uniform': 'VCM-weighted PSO uniform-slip inversion',
     'bayesian': 'Bayesian geometry inversion',
     'distributed': 'Subfault sizing and smoothing search',
     'forward': 'LOS forward modeling',
@@ -45,6 +49,8 @@ def stage_detail(stage, root, status, case):
         done = sum(log.startswith('logs/downsample_') for log in completed)
         return f'{done}/{tracks} tracks complete'
     if stage == 'uniform':
+        if 'logs/bind_vcm.log' not in completed:
+            return 'Binding covariance to the shared geometry samples'
         done = sum(log.startswith('logs/uniform_') and log != 'logs/uniform_generator.log'
                    for log in completed)
         return f'{done}/{len(case["uniform"]["seeds"])} PSO searches complete'
@@ -58,7 +64,7 @@ def stage_detail(stage, root, status, case):
         if progress:
             group = seeds.index(progress['seed'])+1
             return f'Ensemble {group}/{len(seeds)}, step {progress["step"]:,}/{progress["total"]:,}'
-        return 'Building the sample covariance matrix and finding an initial MAP estimate'
+        return 'Finding an initial MAP estimate'
     if stage == 'distributed':
         total = len(case['distributed']['alphas'])
         return ', '.join(
@@ -87,7 +93,7 @@ def monitor(run, process, progress_message):
                 pre = case['preprocessing']
                 if pre['mode'] == 'prepared':
                     label = 'Use prepared grids'
-                if pre.get('cut') == 'y':
+                if pre.get('cut', 'auto') != 'n':
                     label += ' and crop'
             tag = {'running': 'Running', 'complete': 'Complete', 'failed': 'Failed'}[state]
             detail = ''
@@ -117,9 +123,12 @@ def main():
     parser.add_argument('--case', type=Path, help='Case JSON (default: bundled 2018-08-25 example)')
     parser.add_argument('--run-dir', type=Path, help='Results directory (use the same path with --resume)')
     parser.add_argument('--resume', action='store_true', help='Resume a previously prepared experiment')
+    add_cut_argument(parser)
+    parser.add_argument('--preprocess-only', action='store_true', help='Stop after the LOS and GCMT review')
+    add_nodal_plane_argument(parser)
     args = parser.parse_args()
-    if args.resume and (args.run_dir is None or args.case is not None):
-        parser.error('--resume requires --run-dir and uses the saved case')
+    if args.resume and (args.run_dir is None or args.case is not None or args.cut is not None):
+        parser.error('--resume requires --run-dir and uses the saved case and crop')
     destination = (args.run_dir or Path.home()/'psokinv_runs'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')).expanduser().resolve()
     run = destination.with_name(destination.name + '.work')
     env = dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1', MPLBACKEND='Agg')
@@ -142,7 +151,12 @@ def main():
         initial_message = f'Checking inputs and preparing the run directory\n{run}'
         print(initial_message, flush=True)
         for action, extra in [('inspect', []), ('prepare', ['--run-dir', str(run)])]:
-            result = subprocess.run(base+[action, '--case', str(case), *extra], env=env,
+            cut = args.cut
+            if isinstance(cut, list):
+                west, south, east, north = cut
+                cut = ','.join(map(str, (west, east, south, north)))
+            cut_args = [] if cut is None else [f'--cut={cut}']
+            result = subprocess.run(base+[action, '--case', str(case), *cut_args, *extra], env=env,
                                     capture_output=True, text=True, encoding='utf-8')
             if result.returncode:
                 print(result.stdout+result.stderr, file=sys.stderr)
@@ -155,6 +169,48 @@ def main():
             print(message, flush=True)
             print(message, file=terminal, flush=True)
 
+        status = read_json(run/'status.json')
+        if status['stages'].get('preview', {}).get('state') != 'complete':
+            with subprocess.Popen(base+['run','--run-dir',str(run),'--through','preview'], env=env,
+                                  stdout=log, stderr=subprocess.STDOUT) as process:
+                code, status = monitor(run, process, progress_message)
+            if code:
+                progress_message(f'Preprocessing stopped. See {output} and {run/"logs"}.')
+                return code
+        review = read_json(run/'analysis/rake_reference.json')
+        progress_message(review_text(run, review))
+        if sys.platform in ('win32', 'darwin') or os.environ.get('DISPLAY'):
+            try:
+                subprocess.Popen([sys.executable, str(REVIEW), '--run-dir', str(run), '--show-los'],
+                                 env=env, stdin=subprocess.DEVNULL)
+            except OSError as exc:
+                progress_message(f'Could not open the LOS window ({exc}). Use the saved PNG.')
+        else:
+            progress_message('No graphical display in this session. Open the saved LOS PNG or use SSH X11 forwarding.')
+        if args.preprocess_only:
+            progress_message(f'Preview complete. Continue with --resume --run-dir {destination}.')
+            return 0
+        planes = usable_planes(review)
+        selection = read_json(run/'analysis/rake_selection.json', {})
+        plane = args.nodal_plane or selection.get('nodal_plane') or review.get('requested_plane')
+        allowed = {*planes, 'none'}
+        while planes and plane not in allowed:
+            if not sys.stdin.isatty():
+                progress_message(f'Resume with --run-dir {destination} --resume --nodal-plane NP1, NP2 or None.')
+                return 0
+            try:
+                plane = nodal_plane_option(input('Select GCMT nodal plane（NP1/NP2/None）：').strip())
+            except argparse.ArgumentTypeError as exc:
+                progress_message(str(exc))
+            except EOFError:
+                progress_message(f'Resume with --run-dir {destination} --resume --nodal-plane NP1, NP2 or None.')
+                return 0
+        if review['mode'] == 'gcmt' and plane in allowed and selection.get('nodal_plane') != plane:
+            check = subprocess.run(base+['select-rake','--run-dir',str(run),'--nodal-plane',str(plane)], env=env)
+            if check.returncode:
+                return check.returncode
+        if review['mode'] == 'gcmt' and plane == 'none':
+            progress_message('GCMT reference: None. Using full strike [0°, 360°] and rake [-180°, 180°] ranges.')
         with subprocess.Popen(base+['run','--run-dir',str(run)], env=env,
                               stdout=log, stderr=subprocess.STDOUT) as process:
             code, status = monitor(run, process, progress_message)

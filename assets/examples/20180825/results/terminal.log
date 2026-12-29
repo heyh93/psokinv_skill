@@ -1,50 +1,52 @@
 Checking inputs and preparing the run directory
-/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work
-[1/9] Use prepared grids - Complete
-[2/9] Native-grid VCM estimation - Running
-[2/9] Native-grid VCM estimation - Complete
-[3/9] Downsampling by track - Running
-  0/3 tracks complete
+/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work
+[1/10] Deformation detection and preprocessing and crop - Running
+  Deformation detection and preprocessing is still running
+  Deformation detection and preprocessing is still running
+[1/10] Deformation detection and preprocessing and crop - Complete
+[2/10] Native-grid VCM estimation - Running
+[2/10] Native-grid VCM estimation - Complete
+[3/10] Pre-inversion LOS and rake reference - Running
+[3/10] Pre-inversion LOS and rake reference - Complete
+Pre-inversion LOS: /mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/analysis/pre_inversion_los.png
+Deformation detection: /mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work/analysis/deformation_detection.png
+No graphical display in this session. Open the saved LOS PNG or use SSH X11 forwarding.
+[1/10] Deformation detection and preprocessing and crop - Complete
+[2/10] Native-grid VCM estimation - Complete
+[3/10] Pre-inversion LOS and rake reference - Complete
+[4/10] Downsampling by track - Running
   1/3 tracks complete
-[3/9] Downsampling by track - Complete (3/3 tracks complete)
-[4/9] PSO uniform-slip inversion - Running
+  2/3 tracks complete
+[4/10] Downsampling by track - Complete (3/3 tracks complete)
+[5/10] VCM-weighted PSO uniform-slip inversion - Running
+  Binding covariance to the shared geometry samples
   0/3 PSO searches complete
-  PSO uniform-slip inversion is still running
-  PSO uniform-slip inversion is still running
-  PSO uniform-slip inversion is still running
+  VCM-weighted PSO uniform-slip inversion is still running
+  VCM-weighted PSO uniform-slip inversion is still running
+  VCM-weighted PSO uniform-slip inversion is still running
+  VCM-weighted PSO uniform-slip inversion is still running
   1/3 PSO searches complete
   2/3 PSO searches complete
-  3/3 PSO searches complete
-[4/9] PSO uniform-slip inversion - Complete (3/3 PSO searches complete)
-[5/9] Bayesian geometry inversion - Running
-  Building the sample covariance matrix and finding an initial MAP estimate
+  VCM-weighted PSO uniform-slip inversion is still running
+  VCM-weighted PSO uniform-slip inversion is still running
+[5/10] VCM-weighted PSO uniform-slip inversion - Complete (3/3 PSO searches complete)
+[6/10] Bayesian geometry inversion - Running
+  Finding an initial MAP estimate
   Bayesian geometry inversion is still running
-  Ensemble 1/2, step 1,000/12,000
-  Ensemble 1/2, step 2,000/12,000
-  Ensemble 1/2, step 3,000/12,000
-  Ensemble 1/2, step 4,000/12,000
-  Ensemble 1/2, step 5,000/12,000
-  Ensemble 1/2, step 6,000/12,000
-  Ensemble 1/2, step 7,000/12,000
-  Ensemble 1/2, step 8,000/12,000
-  Ensemble 1/2, step 9,000/12,000
-  Ensemble 1/2, step 10,000/12,000
-  Ensemble 1/2, step 11,000/12,000
-  Ensemble 1/2, step 12,000/12,000
-  Ensemble 2/2, step 1,000/12,000
-  Ensemble 2/2, step 2,000/12,000
-  Ensemble 2/2, step 3,000/12,000
-  Ensemble 2/2, step 4,000/12,000
-  Ensemble 2/2, step 5,000/12,000
-  Ensemble 2/2, step 6,000/12,000
-  Ensemble 2/2, step 7,000/12,000
-  Ensemble 2/2, step 8,000/12,000
-  Ensemble 2/2, step 9,000/12,000
-  Ensemble 2/2, step 10,000/12,000
-  Ensemble 2/2, step 11,000/12,000
+  Ensemble 1/2, step 1,000/6,000
+  Ensemble 1/2, step 2,000/6,000
+  Ensemble 1/2, step 3,000/6,000
+  Ensemble 1/2, step 4,000/6,000
+  Ensemble 1/2, step 5,000/6,000
+  Ensemble 1/2, step 6,000/6,000
+  Ensemble 2/2, step 1,000/6,000
+  Ensemble 2/2, step 2,000/6,000
+  Ensemble 2/2, step 3,000/6,000
+  Ensemble 2/2, step 4,000/6,000
+  Ensemble 2/2, step 5,000/6,000
   2/2 ensembles complete
-[5/9] Bayesian geometry inversion - Complete (2/2 ensembles complete)
-[6/9] Subfault sizing and smoothing search - Running
+[6/10] Bayesian geometry inversion - Complete (2/2 ensembles complete)
+[7/10] Subfault sizing and smoothing search - Running
   PSO 0/5 smoothing weights, BAYES 0/5 smoothing weights
   PSO 1/5 smoothing weights, BAYES 0/5 smoothing weights
   PSO 2/5 smoothing weights, BAYES 0/5 smoothing weights
@@ -56,23 +58,26 @@ Checking inputs and preparing the run directory
   PSO 5/5 smoothing weights, BAYES 3/5 smoothing weights
   PSO 5/5 smoothing weights, BAYES 4/5 smoothing weights
   PSO 5/5 smoothing weights, BAYES 5/5 smoothing weights
-[6/9] Subfault sizing and smoothing search - Complete (PSO 5/5 smoothing weights, BAYES 5/5 smoothing weights)
-[7/9] LOS forward modeling - Running
+[7/10] Subfault sizing and smoothing search - Complete (PSO 5/5 smoothing weights, BAYES 5/5 smoothing weights)
+[8/10] LOS forward modeling - Running
   0/12 model and track combinations complete
   1/12 model and track combinations complete
   2/12 model and track combinations complete
   3/12 model and track combinations complete
   4/12 model and track combinations complete
   5/12 model and track combinations complete
+  6/12 model and track combinations complete
   7/12 model and track combinations complete
   8/12 model and track combinations complete
   9/12 model and track combinations complete
   10/12 model and track combinations complete
   11/12 model and track combinations complete
-[7/9] LOS forward modeling - Complete (12/12 model and track combinations complete)
-[8/9] Grid residuals, maps, and report - Running
+[8/10] LOS forward modeling - Complete (12/12 model and track combinations complete)
+[9/10] Grid residuals, maps, and report - Running
   Grid residuals, maps, and report is still running
-[8/9] Grid residuals, maps, and report - Complete
-[9/9] Input and result verification - Complete
+  Grid residuals, maps, and report is still running
+  Grid residuals, maps, and report is still running
+[9/10] Grid residuals, maps, and report - Complete
+[10/10] Input and result verification - Complete
 Bayesian sampling did not pass the mixing diagnostics. Treat posterior intervals as exploratory.
-Selected slip model - Bayesian MAP, sampled LOS RMS 0.593988 cm
+Selected slip model - PSO, sampled LOS RMS 0.545911 cm

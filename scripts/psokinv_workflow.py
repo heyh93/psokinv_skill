@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Version-pinned PSOKINV workflow; numerical programs remain separate processes."""
 from pathlib import Path
+from workflow_options import rake_midpoint, strike_search_angle, strike_search_bounds
 import argparse
 import contextlib
 import datetime
@@ -19,13 +20,13 @@ import traceback
 
 SKILL = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
-STAGES = ['preprocess', 'covariance', 'downsample', 'uniform', 'bayesian', 'distributed', 'forward', 'report', 'finalize']
+STAGES = ['preprocess', 'covariance', 'preview', 'downsample', 'uniform', 'bayesian', 'distributed', 'forward', 'report', 'finalize']
 BRANCHES = ('pso', 'bayes')
 FIT_MODELS = tuple(f'{kind}_{branch}' for branch in BRANCHES for kind in ('uniform', 'distributed'))
 GEOMETRY = ['x', 'y', 'strike', 'dip', 'top_depth', 'width', 'length']
 SMOOTHING_ALPHAS = (0.1, 0.5, 1, 3, 10)
 SMOOTHING_RMS_TOLERANCE = 0.002
-BAYES_DEFAULT_STEPS = 12000
+BAYES_DEFAULT_STEPS = 6000
 BAYES_DEFAULT_BURNIN = 3000
 
 
@@ -74,15 +75,12 @@ def validate_case(c):
         value = b.get(key, default)
         if type(value) is not int or value < minimum:
             raise ValueError(f'bayesian.{key} must be an integer >= {minimum}')
-    radius = b.get('noise_exclusion_radius_km')
-    if radius is not None and (not math.isfinite(radius) or radius <= 0):
-        raise ValueError('bayesian.noise_exclusion_radius_km must be positive and finite')
     for key,default in [('nwalkers',40),('nsteps',BAYES_DEFAULT_STEPS),('burnin',BAYES_DEFAULT_BURNIN),('max_points_per_track',300),('map_starts',3),('map_max_iterations',1800)]:
         value=b.get(key,default)
         if not isinstance(value,int) or value< (0 if key=='burnin' else 1):
             raise ValueError('bayesian.'+key+' must be an integer in its valid range')
     if b.get('max_points_per_track', 300) < 30 or b.get('max_points_per_track',300)>2000:
-        raise ValueError('Bayesian dense covariance needs 30..2000 points per track')
+        raise ValueError('Dense geometry covariance needs 30..2000 points per track')
     if b.get('nwalkers',40) < 16 or b.get('nwalkers',40)%2:
         raise ValueError('Use an even nwalkers >=16 for seven-parameter ensemble sampling')
     if not 0 <= b.get('burnin',BAYES_DEFAULT_BURNIN) < b.get('nsteps',BAYES_DEFAULT_STEPS):
@@ -91,8 +89,8 @@ def validate_case(c):
         raise ValueError('At least two independent Bayesian ensembles are required for diagnostics')
     if len(set(b.get('seeds',[20261208,20261209])))!=len(b.get('seeds',[20261208,20261209])):
         raise ValueError('Bayesian independent ensemble seeds must differ')
-    if c.get('preprocessing', {}).get('cut', 'n') not in ('y', 'n'):
-        raise ValueError('preprocessing.cut must be y or n')
+    if c.get('preprocessing', {}).get('cut', 'auto') not in ('y', 'n', 'auto'):
+        raise ValueError('preprocessing.cut must be auto or n')
     if c.get('schema_version') != 2 or c.get('implementation') != 'original':
         raise ValueError('Use schema_version=2 and implementation=original for this original-source skill')
     missing = [key for key in ('event','event_utc','utm_zone','looking_direction','wavelength_m','mu_pa','lambda_pa')
@@ -115,15 +113,30 @@ def validate_case(c):
         raise ValueError('Track names must be unique safe identifiers')
     for name in GEOMETRY:
         values = c['uniform']['geometry'][name]
-        if len(values) != 3 or any(v is None for v in values) or not all(math.isfinite(v) for v in values) or not values[1] <= values[0] <= values[2] or values[1] >= values[2]:
+        if len(values) != 3 or any(v is None for v in values) or not all(math.isfinite(v) for v in values):
             raise ValueError(f'Geometry {name} must be [initial,min,max] with finite ordered bounds')
+        if name == 'strike' and not all(0 <= v <= 360 for v in values):
+            raise ValueError('Geometry strike angles must all be in [0, 360]')
+        initial, lower, upper = strike_search_bounds(values) if name == 'strike' else values
+        if not lower <= initial <= upper or lower >= upper:
+            raise ValueError(f'Geometry {name} initial value must lie within its search bounds')
     u, d, sampling = c['uniform'], c['distributed'], c['sampling']
     if u['rake_flag'] != 1:
         raise ValueError('This runner implements the reference original constrained rake flag=1 profile')
     if u.get('background_mode') != 'disabled':
         raise ValueError('This original-source profile requires background_mode=disabled')
-    if len(u['rake_basis_deg']) != 2 or not all(math.isfinite(v) for v in u['rake_basis_deg']):
-        raise ValueError('Two finite rake basis angles are required')
+    rake_bounds = u['rake_basis_deg']
+    if len(rake_bounds) != 2 or not all(-180 <= angle <= 180 for angle in rake_bounds):
+        raise ValueError('Two rake basis angles in [-180°, 180°] are required')
+    rake_start, rake_end = rake_bounds
+    full_rake = (rake_start, rake_end) == (-180, 180)
+    rake_span = (rake_end - rake_start) % 360
+    if not full_rake and not 0 < rake_span < 180:
+        raise ValueError('Use a directed rake arc narrower than 180° or the full [-180°, 180°] interval')
+    rake_initial = u.get('rake_initial_deg', rake_midpoint(rake_bounds))
+    if not -180 <= rake_initial <= 180 or (
+            not full_rake and (rake_initial - rake_start) % 360 > rake_span):
+        raise ValueError('rake_initial_deg must be in the rake basis interval')
     if len(u.get('magnitude_range', [])) != 2 or u['magnitude_range'][0] > u['magnitude_range'][1]:
         raise ValueError('magnitude_range requires two ordered values; its constraint remains disabled')
     for key in ['particles', 'restarts', 'pso_iterations', 'simplex_iterations', 'batch']:
@@ -215,6 +228,8 @@ def runtime_check(runtime):
 
 
 def resolved_case(args):
+    from workflow_options import apply_crop_option, geographic_box
+
     c = read_json(args.case)
     c['distributed']['alphas'] = list(SMOOTHING_ALPHAS)
     # Earlier cases may contain switches for what are now mandatory stages.
@@ -226,19 +241,15 @@ def resolved_case(args):
             c['preprocessing'] = {'mode': 'longwave'}
     option = getattr(args, 'preprocessing', None)
     config = c.setdefault('preprocessing', {})
+    apply_crop_option(config, getattr(args, 'cut', None))
     if option:
         config['mode'] = option
     mode = config.setdefault('mode', 'longwave')
     if mode not in ('longwave', 'prepared'):
         raise ValueError('preprocessing.mode must be longwave or prepared')
-    for name in ('mask_radius_km', 'crop_padding_km'):
-        if name in config and (not math.isfinite(config[name]) or config[name] <= 0):
-            raise ValueError(f'preprocessing.{name} must be positive')
-    for name in ('deformation_bounds', 'crop_bounds'):
+    for name in ('deformation_bounds', 'crop_bounds', 'historical_bounds'):
         if name in config:
-            west, south, east, north = config[name]
-            if not (-180 <= west < east <= 180 and -90 <= south < north <= 90):
-                raise ValueError(f'preprocessing.{name} must be [west, south, east, north]')
+            config[name] = geographic_box(config[name])
     if getattr(args, 'warm_start', None):
         c['uniform']['warm_start_simp'] = str(Path(args.warm_start).resolve())
     base = Path(args.case).resolve().parent
@@ -267,12 +278,16 @@ def source_files(c):
         raise ValueError('Original PSOKINV text configurations require data paths without whitespace')
     files = []
     for track in c['tracks']:
-        for key, extension in [('phase', 'phs'), ('incidence', 'inc'), ('azimuth', 'azi')]:
+        for key, extension in [('phase', 'phs'), ('incidence', 'inc'), ('azimuth', 'azi'), ('coherence', 'cor')]:
+            if key == 'coherence' and not track.get(key):
+                continue
             p = (root / track[key]).resolve()
             if not p.is_relative_to(root) or not p.is_file():
                 raise FileNotFoundError(f'Missing or outside data_root: {p}')
             dest = f"{track['name']}.{extension}.grd"
-            files.extend([(p, dest), (rsc_for(p), str(Path(dest).with_suffix('.rsc')))])
+            files.append((p, dest))
+            if key != 'coherence':
+                files.append((rsc_for(p), str(Path(dest).with_suffix('.rsc'))))
             if key == 'phase':
                 header = dict(line.split(None, 1) for line in rsc_for(p).read_text(encoding='utf-8').splitlines() if len(line.split(None, 1)) == 2)
                 if 'WAVELENGTH' not in header or not math.isclose(float(header['WAVELENGTH']), c['wavelength_m'], rel_tol=1e-7, abs_tol=1e-10):
@@ -287,7 +302,7 @@ def inspect(args):
     c = resolved_case(args)
     runtime = runtime_check(SKILL / 'assets/runtime')
     files = source_files(c)
-    dependencies = {name: importlib.util.find_spec(name) is not None for name in ['numpy', 'scipy', 'netCDF4', 'xarray', 'pyproj', 'matplotlib']}
+    dependencies = {name: importlib.util.find_spec(name) is not None for name in ['numpy', 'scipy', 'netCDF4', 'xarray', 'pyproj', 'matplotlib', 'rasterio']}
     info = dict(event=c['event'], tracks=[t['name'] for t in c['tracks']], input_files=len(files),
                 pinned_runtime_files=len(runtime['files']), dependencies=dependencies,
                 sampling_requested=c['sampling']['algorithm'], sampling_actual_cli=c['sampling']['algorithm'],
@@ -333,10 +348,8 @@ def prepare(args):
     run.mkdir(parents=True)
     for name in ['data', 'inp', 'configs', 'logs', 'uniform', 'distributed', 'forward', 'analysis']:
         (run / name).mkdir()
-    target_dir = run/'data'
-    if c['preprocessing']['mode'] == 'longwave' or c['preprocessing'].get('cut') == 'y':
-        target_dir = run/'input'
-        target_dir.mkdir()
+    target_dir = run/'input'
+    target_dir.mkdir()
     shutil.copytree(SKILL/'assets/catalogs', run/'catalogs')
     shutil.copytree(SKILL / 'assets/runtime', run / 'runtime')
     records = []
@@ -385,7 +398,7 @@ class Workflow:
             if sha(r['copy']) != r['sha256']:
                 raise ValueError('Prepared input changed: ' + r['copy'])
         for name, digest in self.state.get('preprocessed_hashes', {}).items():
-            if sha(self.root/'data'/name) != digest:
+            if sha(self.root/name) != digest:
                 raise ValueError('Preprocessed grid changed: ' + name)
         native_digest = self.state.get('native_vcm_sha256')
         if native_digest and sha(self.root/'covariance/native_manifest.json') != native_digest:
@@ -441,6 +454,9 @@ class Workflow:
         ix = STAGES.index(name)
         if ix and self.state['stages'].get(STAGES[ix-1], {}).get('state') != 'complete':
             raise RuntimeError('Complete the preceding stage first: ' + STAGES[ix-1])
+        if ix > STAGES.index('preview'):
+            from preinvert_review import apply_resolved_rake
+            apply_resolved_rake(self.root, self.case)
         self.state.update(stage=name)
         self.state['stages'][name] = dict(state='running', started=now()); self.save()
         try:
@@ -453,17 +469,18 @@ class Workflow:
             self.state['stage'] = 'failed'; self.save(); raise
 
     def preprocess(self):
-        config = self.case['preprocessing']
-        if config['mode'] == 'longwave' or config.get('cut') == 'y':
-            self.command([SKILL/'scripts/preprocess_grids.py', '--run-dir', self.root],
-                         'preprocess.log')
-            self.state['preprocessed_hashes'] = {
-                p.name: sha(p) for p in (self.root/'data').iterdir() if p.is_file()}
+        self.command([SKILL/'scripts/preprocess_grids.py', '--run-dir', self.root], 'preprocess.log')
+        self.state['preprocessed_hashes'] = {
+            str(p.relative_to(self.root)): sha(p)
+            for directory in ('data', 'preprocessing/vcm') for p in (self.root/directory).glob('*') if p.is_file()}
 
     def covariance(self):
         self.command([SKILL/'scripts/bayesian_workflow.py', 'covariance', '--run-dir', self.root],
                      'covariance.log')
         self.state['native_vcm_sha256'] = sha(self.root/'covariance/native_manifest.json')
+
+    def preview(self):
+        self.command([SKILL/'scripts/preinvert_review.py', '--run-dir', self.root], 'preview.log')
 
     def downsample(self):
         c, s = self.case, self.case['sampling']
@@ -514,25 +531,43 @@ class Workflow:
             if ' f(1,' in line:
                 tok = line.split(); j = int(tok[4].split(',')[1].split(')')[0])-1
                 a, lo, hi = u['geometry'][GEOMETRY[j]]
+                if GEOMETRY[j] == 'strike':
+                    a, lo, hi = strike_search_bounds((a, lo, hi))
                 lines[i] = f'{a:.12g} {lo:.12g} {hi:.12g} 1 {tok[4]} {tok[5]}'
             elif any(r['path'] in line for r in samples):
                 tok = line.split(); tok[1:4] = ['0', '0', '0']; lines[i] = ' '.join(tok)
             elif 'RakeCons' in line:
-                lines[i] = f"0 {u['rake_basis_deg'][0]} {u['rake_basis_deg'][1]} 1 RakeCons Rake(degree)"
+                # The two boundary directions span the short arc with nonnegative slip coefficients.
+                rake_start, rake_end = u['rake_basis_deg']
+                rake_initial = u.get('rake_initial_deg', rake_midpoint(u['rake_basis_deg']))
+                lines[i] = f'{rake_initial} {rake_start} {rake_end} 1 RakeCons Rake(degree)'
         cfg.write_text('\n'.join(lines)+'\n', encoding='utf-8')
         return cfg
 
     def uniform(self):
         import numpy as np
-        u = self.case['uniform']; cfg = self.uniform_config(); children=[]; streams=[]; jobs=[]
+
+        u = self.case['uniform']
+        self.uniform_config()
+        adapter = SKILL/'scripts/bayesian_workflow.py'
+        self.command([adapter, 'bind-vcm', '--run-dir', self.root], 'bind_vcm.log')
+        cfg = self.root/'covariance/geometry.cfg'
+        children=[]; streams=[]; jobs=[]
         try:
             for i, seed in enumerate(u['seeds']):
                 warm = bool(u.get('warm_start_simp')) and i == len(u['seeds'])-1
                 dest = self.root/'uniform_searches'/f'search_{i+1}'; dest.mkdir(parents=True, exist_ok=True)
-                local_cfg = dest/'uniform.cfg'; shutil.copy2(cfg, local_cfg)
-                if warm: np.savetxt(dest/'initialONE.inp', np.loadtxt(self.root/'configs/warm_start.simp', ndmin=2)[0, :7])
-                command = [sys.executable, '-u', str(self.original('psokinv.py')), str(local_cfg), '--seed', str(seed),
-                    '--batch', str(u['batch']), '--outdir', str(dest/'result'), '--moddir', str(dest/'mod')]
+                shutil.copy2(cfg, dest/'geometry.cfg')
+                initial = [u['geometry'][key][0] for key in GEOMETRY]
+                if warm:
+                    initial = np.loadtxt(self.root/'configs/warm_start.simp', ndmin=2)[0, :7]
+                _, strike_lower, strike_upper = strike_search_bounds(u['geometry']['strike'])
+                initial[2] = strike_search_angle(initial[2], strike_lower, strike_upper)
+                if not strike_lower <= initial[2] <= strike_upper:
+                    initial[2] = strike_search_bounds(u['geometry']['strike'])[0]
+                np.savetxt(dest/'initialONE.inp', initial)
+                command = [sys.executable, '-u', str(adapter), 'pso', '--run-dir', str(self.root),
+                    '--search-dir', str(dest), '--seed', str(seed), '--batch', str(u['batch'])]
                 stream = (self.root/'logs'/f'uniform_{i+1}.log').open('w'); streams.append(stream)
                 child = subprocess.Popen(command, cwd=dest, env=self.env, stdout=stream, stderr=subprocess.STDOUT); children.append(child)
                 job = dict(search=i+1, seed=seed, warm_start=warm, command=command, pid=child.pid, returncode=None,
@@ -549,14 +584,28 @@ class Workflow:
                 if child.poll() is None: child.terminate(); child.wait()
             for stream in streams: stream.close()
         candidates=[]; models=[]
+        points = read_json(self.root/'covariance/manifest.json')['points']
         for job in jobs:
-            z=np.load(Path(job['folder'])/'result/Event_summary.npz')
-            for i,f in enumerate(z['outfpara']):
-                candidates.append(dict(search=job['search'],seed=job['seed'],restart=i+1,rms_m=float(z['outstd'][i,0]),fault_only_rms_m=float(z['outstd'][i,1])))
-                models.append(f)
-        selected=int(np.argmin([r['rms_m'] for r in candidates])); f=models[selected]
+            with np.load(Path(job['folder'])/'result/Event_summary.npz') as z:
+                for i,f in enumerate(z['outfpara']):
+                    chi2 = float(z['objective'][i])**2
+                    if not math.isfinite(chi2):
+                        raise ValueError('PSO search produced a non-finite weighted objective')
+                    candidates.append(dict(search=job['search'], seed=job['seed'], restart=i+1,
+                        weighted_chi2=chi2, weighted_subset_points=points, subset_rms_m=float(z['outstd'][i,0])))
+                    models.append(f)
+        selected = min(range(len(candidates)), key=lambda i: candidates[i]['weighted_chi2'])
+        f = models[selected]
+        sys.path.insert(0, str(self.runtime/'original'))
+        from psmest import oksargreen
+        samples = read_json(self.root/'analysis/sampling.json')['samples']
+        data = np.vstack([np.loadtxt(row['path'], ndmin=2) for row in samples])
+        alpha = self.case['lambda_pa'] / (self.case['lambda_pa'] + self.case['mu_pa'])
+        pred = oksargreen(f, data, alpha) @ f[0, 7:9]
+        rms = float(np.sqrt(np.mean((data[:, 2] - pred)**2)))
         self.write('uniform/candidates.json',candidates)
-        self.save_uniform('pso', f, dict(candidates[selected], model_source='PSO + simplex', rake_flag=1))
+        self.save_uniform('pso', f, dict(candidates[selected], rms_m=rms, fault_only_rms_m=rms,
+            model_source='VCM-weighted PSO + simplex', rake_flag=1))
 
     def save_uniform(self, branch, f, info):
         import numpy as np
@@ -569,7 +618,12 @@ class Workflow:
         row=f[0]; slip=np.hypot(row[7],row[8]); mo=float(np.sum(self.case['mu_pa']*f[:,5]*f[:,6]*1e6*np.hypot(f[:,7],f[:,8])))
         near=[]
         for i,n in enumerate(GEOMETRY):
-            _,lo,hi=self.case['uniform']['geometry'][n]; q=(row[i]-lo)/(hi-lo)
+            _, lo, hi = self.case['uniform']['geometry'][n]
+            angle = row[i]
+            if n == 'strike':
+                _, lo, hi = strike_search_bounds((angle, lo, hi))
+                angle = strike_search_angle(angle, lo, hi)
+            q = (angle - lo) / (hi - lo)
             if q<.02 or q>.98:near.append(n)
         info.update(strike_deg=float(row[2]),dip_deg=float(row[3]),top_depth_km=float(row[4]),width_km=float(row[5]),length_km=float(row[6]),
             slip_m=float(slip),rake_deg=float(np.degrees(np.arctan2(row[8],row[7]))),moment_nm=mo,mw=float((np.log10(mo)-9.1)/1.5) if mo>0 else None,near_bounds=near,background_mode='disabled',background_estimated=False)
@@ -578,8 +632,6 @@ class Workflow:
     def bayesian(self):
         import numpy as np
 
-        self.command([SKILL/'scripts/bayesian_workflow.py', 'bind-vcm', '--run-dir', self.root],
-                     'bind_vcm.log')
         self.command([SKILL/'scripts/bayesian_workflow.py', 'sample', '--run-dir', self.root],
                      'bayesian.log')
         result = read_json(self.root/'bayesian/result.json')
@@ -705,23 +757,38 @@ class Workflow:
 
 
 def main():
+    from workflow_options import add_cut_argument, add_nodal_plane_argument
+
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='action',required=True)
     for action in ['inspect','prepare']:
         cmd=sub.add_parser(action);cmd.add_argument('--case',required=True);cmd.add_argument('--data-root');cmd.add_argument('--warm-start')
         cmd.add_argument('--preprocessing', choices=['longwave', 'prepared'])
+        add_cut_argument(cmd)
         cmd.add_argument('--gcmt-dir')
         cmd.add_argument('--usgs-dir')
         if action=='prepare':cmd.add_argument('--run-dir',required=True)
     for action in ['run','stage','status']:
         cmd=sub.add_parser(action);cmd.add_argument('--run-dir',required=True)
         if action=='stage':cmd.add_argument('--name',choices=STAGES,required=True)
+        if action=='run':cmd.add_argument('--through',choices=STAGES,default=STAGES[-1])
+    choice = sub.add_parser('select-rake')
+    choice.add_argument('--run-dir', required=True)
+    add_nodal_plane_argument(choice, required=True)
     args=ap.parse_args()
     if args.action=='inspect':return inspect(args)
     if args.action=='prepare':return prepare(args)
     if args.action=='status':print(json.dumps(read_json(Path(args.run_dir)/'status.json'),ensure_ascii=False,indent=2));return
     flow=Workflow(args.run_dir)
     with flow.lock():
-        for name in STAGES if args.action=='run' else [args.name]:flow.stage(name)
+        if args.action == 'select-rake':
+            from preinvert_review import choose_rake
+            if flow.state['stages'].get('preview', {}).get('state') != 'complete':
+                raise ValueError('Complete the preview stage before choosing a nodal plane')
+            if 'downsample' in flow.state['stages']:
+                raise ValueError('A nodal plane must be chosen before downsampling starts')
+            return choose_rake(flow.root, args.nodal_plane)
+        for name in STAGES[:STAGES.index(args.through)+1] if args.action=='run' else [args.name]:
+            flow.stage(name)
 
 
 if __name__=='__main__':

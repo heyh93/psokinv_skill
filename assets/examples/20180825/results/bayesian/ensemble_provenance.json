@@ -1,19 +1,19 @@
 {
-  "run": "/mnt/sar4/usrs/home/yhhe/New_2017Iran/inversion/intf2/release_0.6.8/reference_20180825/run01.work",
+  "run": "/mnt/sar4/usrs/home/yhhe/psokinv_test/skill-1.2-vcm-20180825/example_era5_pad8_exact_bvls_6000.work",
   "chains": {
     "ensemble_20261208.npz": {
-      "sha256": "d91885b9edde3e56bc4f9563077e2b07130825746fb6cd26fb9422f51af3e74b",
+      "sha256": "8c187d062dabe47ab431e9d9c13d6ab54eb75e8371fb8761aeb1f321d9a44853",
       "shape": [
-        12000,
+        6000,
         40,
         7
       ],
       "burnin": 3000
     },
     "ensemble_20261209.npz": {
-      "sha256": "d0f009d2d2ac70932a2e3a063fad2c9cce9f3b5096dd27119d813fe0fab09c05",
+      "sha256": "c87cc6129fc3c3f14e5b6c86cb3e6e8d05447907cd2dce5a2dc3de15b3c38b93",
       "shape": [
-        12000,
+        6000,
         40,
         7
       ],

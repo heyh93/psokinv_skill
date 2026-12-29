@@ -5,6 +5,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from psokinv_workflow import BAYES_DEFAULT_BURNIN, BAYES_DEFAULT_STEPS, BRANCHES, STAGES, read_json, sha, write_json
+from preinvert_review import apply_resolved_rake
 
 
 def export_results(work, destination):
@@ -15,9 +16,9 @@ def export_results(work, destination):
     ) or not qa['passed']:
         raise ValueError('Only completed and verified results can be exported')
 
-    case = read_json(work/'case.json')
+    case = apply_resolved_rake(work, read_json(work/'case.json'))
     files = ['REPORT.md', 'case.json', 'preparation.json', 'status.json', 'terminal.log',
-             'analysis/catalog_comparison.md', 'covariance/bayesian.cfg',
+             'analysis/catalog_comparison.md', 'covariance/geometry.cfg', 'uniform/candidates.json',
              'covariance/manifest.json', 'covariance/native_manifest.json',
              'bayesian/SUMMARY.md', 'bayesian/result.json', 'bayesian/optimization.json',
              'bayesian/progress.json', 'bayesian/corner.png', 'bayesian/trace.png',
@@ -54,6 +55,7 @@ def export_results(work, destination):
             target = staged/name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(work/name, target)
+        write_json(staged/'case.json', case)
         write_json(staged/'analysis/reference_provenance.json', {
             'run': str(work),
             'stages': {name: status['stages'][name]['state'] for name in STAGES},

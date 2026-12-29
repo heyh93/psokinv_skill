@@ -35,8 +35,8 @@
   },
   "uniform": {
     "rake_basis_deg": [
-      null,
-      null
+      -180,
+      180
     ],
     "rake_flag": 1,
     "particles": 320,
@@ -55,7 +55,8 @@
       null,
       null
     ],
-    "background_mode": "disabled"
+    "background_mode": "disabled",
+    "rake_initial_deg": 0
   },
   "distributed": {
     "background_mode": "disabled",
@@ -91,7 +92,7 @@
   "implementation": "original",
   "preprocessing": {
     "mode": "longwave",
-    "cut": "n"
+    "cut": "auto"
   },
   "catalogs": {
     "online": true
@@ -102,10 +103,9 @@
     "max_points_per_track": 300,
     "max_noise_points_per_track": 1000,
     "variogram_bins": 24,
-    "noise_exclusion_radius_km": 10,
     "covariance_seed": 20261208,
     "nwalkers": 40,
-    "nsteps": 12000,
+    "nsteps": 6000,
     "burnin": 3000,
     "seeds": [
       20261208,
@@ -114,5 +114,8 @@
     "map_starts": 3,
     "map_max_iterations": 1800,
     "initial_spread_fraction": 0.003
+  },
+  "rake_reference": {
+    "mode": "gcmt"
   }
 }

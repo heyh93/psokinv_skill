@@ -53,7 +53,7 @@ def main():
             ds.createDimension('lat',len(y));ds.createDimension('lon',len(x))
             vx=ds.createVariable('lon','f8',('lon',));vx[:]=x;vx.units='degrees_east'
             vy=ds.createVariable('lat','f8',('lat',));vy[:]=y;vy.units='degrees_north'
-            v=ds.createVariable('z','f4',('lat','lon'),fill_value=np.nan,zlib=True);v[:]=z;v.units='m'
+            v=ds.createVariable('z','f8',('lat','lon'),fill_value=np.nan,zlib=True);v[:]=z;v.units='m'
 
     def metrics(obs,pred):
         residual=obs-pred
@@ -160,16 +160,51 @@ def main():
                           + ' | '.join(f"{grid_metrics[model][track]['rms_m']*100:.5f}" for model in FIT_MODELS)
                           + ' |' for track in tracks)
     warning_text = '\n'.join('- '+w for w in warnings) or '通过预设核验。'
-    pre = ('输入为已做长波校正的相位网格。' if c['preprocessing']['mode']=='prepared'
-           else '输入已执行一次形变区屏蔽的 GMT N6r 长波校正。')
-    if c['preprocessing'].get('cut') == 'y':
-        pre += '按事件位置沿南北东西各 25 km 裁剪，VCM 与后续步骤均使用裁剪后的网格。参见[裁剪记录](preprocessing/manifest.json)。'
+    preprocessing = load(root/'preprocessing/manifest.json')
+    if preprocessing['mode'] == 'longwave':
+        padding = preprocessing['window_padding_km']
+        pre = ('先在震中经纬度各 ±0.5° 的窗口内预校正，排除各 ±0.25° 的矩形。'
+               '用预校正残差检测形变，合并后的掩膜默认缓冲 1 km 得到绿线。'
+               '绿线包围矩形的四边各外扩 1 km 得到黑框。'
+               '从输入相位重新做两轮 GMT N6r，均用黑框赋零权重。'
+               f'第一轮拟合范围为经纬度各 ±0.5°，第二轮拟合窗口为黑框四边各外扩 {padding:g} km。'
+               '两轮趋势均在覆盖第一轮和第二轮拟合窗的网格上扣除。')
+    else:
+        pre = '形变检测使用已有校正的全幅相位。'
+    if preprocessing['crop_bounds'] is not None:
+        pre += '降采样和反演采用裁剪后的网格。'
+    pre += ('原生 VCM 在外扩窗口内、黑框外的有效像元中取样。'
+            '参见[检测图](analysis/deformation_detection.png)、[预处理记录](preprocessing/manifest.json)'
+            '和[反演前 LOS](analysis/pre_inversion_los.png)。')
+    residual_report = ''
+    if preprocessing['mode'] == 'longwave':
+        to_cm = c['wavelength_m'] * 100 / (4*np.pi)
+        residual_rows = []
+        for track in preprocessing['tracks']:
+            first = track['longwave_passes'][0]
+            shared = track['shared_background_comparison']
+            fit_rms = ' → '.join(f"{first[key]*to_cm:.3f}" for key in (
+                'background_rms_rad_before', 'background_rms_rad_after'))
+            shared_rms = ' → '.join(f"{shared[key]['rms_rad']*to_cm:.3f}"
+                                    for key in ('raw', 'pass1', 'pass2'))
+            outer = shared.get('outside_second_fit_window')
+            outer_std = ' → '.join(f"{outer[key]['std_rad']*to_cm:.3f}"
+                                   for key in ('pass1', 'pass2')) if outer else '—'
+            residual_rows.append(f"| {track['track']} | {fit_rms} | {shared_rms} | {outer_std} |")
+        residual_report = (
+            '\n## 长波校正残差\n\n'
+            '数值用 LOS cm。每列在固定像元上比较，窗口外统计限于第一轮窗口内、黑框外的有效像元。\n\n'
+            '| 轨道 | 第一轮拟合区 RMS：原始 → 第一轮 | 第二轮拟合区 RMS：原始 → 第一轮 → 第二轮 | '
+            '第二轮窗口外标准差：第一轮 → 第二轮 |\n'
+            '|---|---:|---:|---:|\n' + '\n'.join(residual_rows) + '\n'
+        )
     purpose = ('安装自检采用抽稀数据和缩减搜索。' if c.get('case_purpose')=='installation-smoke-test' else '')
     report = f'''# {c['event']} · PSO 与贝叶斯反演
 
 {purpose}
 
 {c['data_preparation']}。{pre}降采样前估计逐轨 VCM。参见[噪声模型](covariance/native_manifest.json)。
+{residual_report}
 
 ## 滑动分布选取
 
@@ -204,7 +239,7 @@ def main():
 
 ## 贝叶斯诊断与核验
 
-贝叶斯几何用逐轨 VCM 对 {bayes_result['subset_points']:,} 个观测点加权。模型采用固定协方差的剖面似然，每组几何下优化均匀滑动。两套分布滑动都使用原版 psmest 的逐点同权解。
+PSO 和贝叶斯几何使用同一逐轨 VCM，对 {bayes_result['subset_points']:,} 个观测点加权。PSO 按加权 χ² 选解（{summaries['pso']['weighted_chi2']:.3f}），贝叶斯采用固定协方差的剖面似然（MAP χ² = {bayes_result['weighted_chi2']:.3f}）。两套分布滑动都使用原版 psmest 的逐点同权解。
 
 {warning_text}
 

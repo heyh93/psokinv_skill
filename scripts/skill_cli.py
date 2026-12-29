@@ -17,6 +17,7 @@ import shutil
 sys.dont_write_bytecode = True
 SKILL = Path(__file__).resolve().parents[1]
 WORKFLOW = SKILL/'scripts/psokinv_workflow.py'
+from workflow_options import add_cut_argument, add_nodal_plane_argument, apply_crop_option
 
 
 def save(path, value):
@@ -27,7 +28,7 @@ def doctor(output=None):
     from psokinv_workflow import runtime_check
     runtime = runtime_check(SKILL/'assets/runtime')
     packages = {}
-    for distribution in ('numpy','scipy','matplotlib','xarray','netCDF4','pyproj'):
+    for distribution in ('numpy','scipy','matplotlib','xarray','netCDF4','pyproj','rasterio'):
         try:
             importlib.import_module(distribution if distribution != 'matplotlib' else 'matplotlib.figure')
             packages[distribution] = importlib.metadata.version(distribution)
@@ -74,13 +75,13 @@ def init_case(args):
     tracks, detected, warnings, footprints = infer_case_inputs(root, names, args.event_location)
     case = json.loads((SKILL/'assets/templates/new-event.case.json').read_text(encoding='utf-8'))
     case.update(detected, event=args.event, event_utc=args.event_utc, data_root=str(data_root), tracks=tracks)
-    case['preprocessing']['cut'] = args.cut
+    apply_crop_option(case['preprocessing'], args.cut)
     if args.preprocessing:
         case['preprocessing']['mode'] = args.preprocessing
     if args.data_preparation:
         case['data_preparation'] = args.data_preparation
     populate_defaults(case, target.parent, SKILL/'assets/catalogs', footprints, args, warnings)
-    resolve_geometry(case, initializing=True)
+    resolve_geometry(case, footprints=footprints)
     if warnings:
         case['initialization_warnings'] = warnings
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -88,28 +89,19 @@ def init_case(args):
     missing = [key for key in ('wavelength_m', 'looking_direction', 'utm_zone') if case[key] is None]
     print(f'Successfully generated configuration file {target.name}!')
     filled = [key for key in ('wavelength_m', 'looking_direction', 'utm_zone') if case[key] is not None]
-    fields = ['track files', 'rake interval', 'elastic parameters',
-              'magnitude range', 'processing notes', 'exclusion area', *filled]
+    fields = ['track files', 'elastic parameters', 'magnitude range', 'processing notes', *filled]
     print('Prefilled where available and editable: ' + ', '.join(fields) + '.')
+    if case['rake_reference']['mode'] == 'gcmt':
+        print('The strike and rake ranges are resolved at the pre-inversion GCMT review.')
     geometry = case['uniform']['geometry']
     if 'x' in geometry and 'y' in geometry:
         print(f'Fault search center: UTM {case["utm_zone"]}, x={geometry["x"][0]:.3f} km, '
               f'y={geometry["y"][0]:.3f} km. See parameter_sources for its origin.')
     else:
         print('The x/y search center will be derived from the phase grid footprints at run time.')
-    if 'uniform.geometry.strike' in case['parameter_sources']:
-        print(f'GCMT nodal plane {args.nodal_plane} supplies geometry search bounds. '
-              'See parameter_sources for each field.')
-    else:
-        print('Strike, dip, top depth, width and length use the standard search bounds.')
-    if args.cut == 'y':
-        center = 'the epicenter' if 'event_location' in case else 'the initial fault location'
-        when = 'on the prepared grids' if case['preprocessing']['mode'] == 'prepared' else 'after long-wave correction'
-        print(f'Crop: 25 km north, south, east and west of {center}, {when}.')
-        if 'event_location' not in case:
-            print('Use --event-location LON LAT when the epicenter is known.')
-    else:
-        print('Crop: off.')
+    print('Dip, top depth, width and length use the standard search bounds.')
+    crop = case['preprocessing'].get('crop_bounds', case['preprocessing']['cut'])
+    print(f'Crop: {crop if crop != "n" else "off"}.')
     if missing:
         print('Still to fill: ' + ', '.join(missing) + '.')
     if warnings:
@@ -132,17 +124,21 @@ def smoke(work):
     case.pop('reference_experiment',None)
     for track in case['tracks']:
         track.pop('expected_samples',None)
-        for key in ('phase','incidence','azimuth'):
+        for key in ('phase','incidence','azimuth','coherence'):
+            if not track.get(key):
+                continue
             filename = track[key]
             x,y,z,registration = read_grid(example/'data'/filename)
-            write_grid(data/filename,x[::16],y[::16],z[::16,::16],registration,'radian' if key=='phase' else 'degree')
+            units = {'phase': 'radian', 'incidence': 'degree', 'azimuth': 'degree', 'coherence': '1'}
+            write_grid(data/filename,x[::16],y[::16],z[::16,::16],registration,units[key])
             write_header((example/'data'/filename).with_suffix('.rsc'),(data/filename).with_suffix('.rsc'),x[::16],y[::16])
-    case['data_preparation'] = 'Installation test only: every 16th node of the prepared reference grids. Not a full-resolution inversion.'
+    case['data_preparation'] = 'Installation test only: every 16th native node of the raw full-frame reference grids.'
+    case['preprocessing']['deformation_bounds'] = [45.82, 34.36, 46.48, 34.88]
     case['catalogs']['online'] = False
     case['bayesian'].update(nwalkers=16, nsteps=250, burnin=50,
                             max_points_per_track=30, map_starts=1, map_max_iterations=50)
     case['uniform'].update(particles=24,restarts=1,pso_iterations=4,simplex_iterations=40,seeds=[20180825],
-                           warm_start_simp=str(example/'warm_start.simp'))
+                           warm_start_simp=str(SKILL/'assets/templates/smoke_warm_start.simp'))
     case['sampling'].update(algorithm='UNIFORM',min_block=8,max_block=8,stride_rows=8,stride_columns=8,offset_pixels=[4,4])
     for track in case['tracks']:
         track.pop('sampling_offset_pixels',None);track.pop('original_pixel_origin',None)
@@ -165,7 +161,7 @@ def smoke(work):
 
 
 def main():
-    if len(sys.argv)>1 and sys.argv[1] in ('inspect','prepare','run','stage','status'):
+    if len(sys.argv)>1 and sys.argv[1] in ('inspect','prepare','run','stage','status','select-rake'):
         return subprocess.call([sys.executable,str(WORKFLOW),*sys.argv[1:]])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action',required=True)
@@ -176,13 +172,11 @@ def main():
     p.add_argument('--data-root', default='data', help='Input directory relative to the output case, or an absolute path')
     p.add_argument('--event-location', nargs=2, type=float, metavar=('LON', 'LAT'),
                    help='Known earthquake coordinates in degrees, also used to suggest a UTM zone')
-    p.add_argument('--event-mw', type=float, help='Known moment magnitude for the magnitude field and exclusion estimate')
+    p.add_argument('--event-mw', type=float, help='Known moment magnitude for the reference magnitude field')
     p.add_argument('--rake-deg', type=float, help='Center of the uniform-inversion rake interval in degrees')
-    p.add_argument('--nodal-plane', type=int, choices=(1, 2), default=1,
-                   help='Catalog nodal plane used for geometry and rake defaults (default: 1)')
+    add_nodal_plane_argument(p)
     p.add_argument('--preprocessing', choices=['longwave', 'prepared'])
-    p.add_argument('--cut', choices=['y', 'n'], required=True,
-                   help='y: crop 25 km north, south, east and west of the epicenter after long-wave correction; n: skip cropping')
+    add_cut_argument(p)
     p.add_argument('--data-preparation', help='Describe previous processing and masks')
     p.add_argument('--out', required=True)
     args=parser.parse_args()
